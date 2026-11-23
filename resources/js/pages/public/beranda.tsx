@@ -2,85 +2,137 @@ import { Berita } from '@/types/berita';
 import { JalurPendaftaran } from '@/types/jalur-pendaftaran';
 import { Prodi } from '@/types/prodi';
 import { Tahap, TahapRegistrasi } from '@/types/tahap-registrasi';
-import { Head } from '@inertiajs/react';
-import { AnimatePresence, motion, type PanInfo } from 'motion/react';
+import { Head, Link } from '@inertiajs/react';
+import {
+    AnimatePresence,
+    motion,
+    useReducedMotion,
+    type PanInfo,
+} from 'motion/react';
 import { BookOpen, ClipboardList } from 'lucide-react';
-import { useCallback, useEffect, useState, type ReactNode } from 'react';
+import {
+    Fragment,
+    useCallback,
+    useEffect,
+    useRef,
+    useState,
+    type ReactNode,
+} from 'react';
+import { Fakultas } from '@/types/fakultas';
+import fakultasUrl from '@/routes/fakultas';
+import { ProgramAkademik } from '@/types/program-akademik';
+import PageBackground from '@/components/page-background';
+import { Beasiswa } from '@/types/beasiswa';
 
-/* ------------------------------------------------------------------ */
-/*  DATA — ganti semua isi di bagian ini dengan data resmi kampus      */
-/*  (jangan tampilkan biaya/akreditasi/tanggal sebelum dikonfirmasi)   */
-/* ------------------------------------------------------------------ */
-
-const WA_NUMBER = '6285810279040'; // TODO: nomor WhatsApp panitia, format 62...
+const JUDUL = 'PMB UCA'; // TODO: sesuaikan nama singkat kampus
+const SUBJUDUL = 'Sistem Informasi Penerimaan Mahasiswa Baru';
+const NAMA_KAMPUS = 'Universitas Cendekia Abditama';
+const WA_NUMBER = '6285810279040';
 const WA_LINK = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent('Halo, saya ingin bertanya tentang PMB.')}`;
-const DAFTAR_URL = '/app'; // TODO: URL portal pendaftaran
+const VIDEO_SRC = '/Profil_UCA_2025.mp4';
+const DAFTAR_URL = 'https://uca.ecampuz.com/eadmisi/';
+const PERIODE_AKADEMIK = 'Gasal 2027/2028';
+
+type StatusJalur = 'dibuka' | 'segera' | 'ditutup';
+
+interface JalurJadwal {
+    nama: string;
+    mulai: string; // format YYYY-MM-DD
+    selesai: string;
+}
+
+interface GrupJadwal {
+    jenjang: string;
+    icon: string; // nama ikon di ICONS
+    jalur: JalurJadwal[];
+}
+
+const jadwalPendaftaran: GrupJadwal[] = [
+    {
+        jenjang: 'Sarjana',
+        icon: 'cap',
+        jalur: [
+            { nama: 'TES', mulai: '2026-12-01', selesai: '2027-08-31' },
+            { nama: 'RAPORT', mulai: '2027-01-01', selesai: '2027-08-31' },
+            { nama: 'PINDAHAN', mulai: '2026-12-01', selesai: '2027-08-31' },
+            { nama: 'BEASISWA*', mulai: '2027-01-01', selesai: '2027-08-31' },
+            { nama: 'RPL-TK', mulai: '2026-12-01', selesai: '2027-08-31' },
+            { nama: 'PRL-PK', mulai: '2026-12-01', selesai: '2027-08-31' },
+        ],
+    },
+    {
+        jenjang: 'Profesi',
+        icon: 'briefcase',
+        jalur: [
+            { nama: 'TES', mulai: '2026-12-01', selesai: '2027-06-30' },
+            { nama: 'PINDAHAN', mulai: '2026-12-01', selesai: '2027-06-30' },
+        ],
+    },
+    {
+        jenjang: 'Magister',
+        icon: 'book',
+        jalur: [
+            { nama: 'TES', mulai: '2026-12-01', selesai: '2027-08-31' },
+            { nama: 'BEASISWA*', mulai: '2026-12-01', selesai: '2027-08-31' },
+        ],
+    },
+];
+
+const formatTanggal = (iso: string) =>
+    new Intl.DateTimeFormat('id-ID', {
+        day: '2-digit',
+        month: 'long',
+        year: 'numeric',
+        timeZone: 'UTC',
+    }).format(new Date(iso));
+
+const hitungStatus = (mulai: string, selesai: string): StatusJalur => {
+    const now = Date.now();
+    if (now < new Date(mulai).getTime()) return 'segera';
+    if (now > new Date(`${selesai}T23:59:59`).getTime()) return 'ditutup';
+    return 'dibuka';
+};
+
+const hitungProgress = (mulai: string, selesai: string) => {
+    const a = new Date(mulai).getTime();
+    const b = new Date(selesai).getTime();
+    return Math.min(100, Math.max(0, ((Date.now() - a) / (b - a)) * 100));
+};
+
+const STATUS_STYLE: Record<
+    StatusJalur,
+    { label: string; badge: string; dot: string; bar: string }
+> = {
+    dibuka: {
+        label: 'Dibuka',
+        badge: 'bg-[#0f7134]/10 text-[#0f7134]',
+        dot: 'bg-[#0f7134]',
+        bar: 'bg-[#0f7134]',
+    },
+    segera: {
+        label: 'Segera',
+        badge: 'bg-[#ffb652]/25 text-[#8a4a00]',
+        dot: 'bg-[#c96517]',
+        bar: 'bg-[#c96517]',
+    },
+    ditutup: {
+        label: 'Ditutup',
+        badge: 'bg-neutral-200 text-neutral-600',
+        dot: 'bg-neutral-400',
+        bar: 'bg-neutral-400',
+    },
+};
 
 interface Props {
-    prodi: Prodi[];
+    fakultas: Fakultas[];
     berita: Berita[];
     jalurPendaftaran: JalurPendaftaran[];
     tahapRegistrasi: TahapRegistrasi;
+    programAkademik: ProgramAkademik[];
+    beasiswa: Beasiswa[];
 }
 
-const slides = [
-    {
-        src: '/pmb/gambar5.jpeg',
-        judul: 'Selamat Datang',
-        deskripsi: 'Mulai perjalanan akademikmu bersama kami.',
-    },
-    {
-        src: '/pmb/gambar2.jpeg',
-        judul: 'Fasilitas Modern',
-        deskripsi: 'Lingkungan belajar yang nyaman dan lengkap.',
-    },
-    {
-        src: '/pmb/gambar3.jpeg',
-        judul: 'Kehidupan Kampus',
-        deskripsi: 'Tumbuh bersama komunitas yang suportif.',
-    },
-    {
-        src: '/pmb/gambar4.jpeg',
-        judul: 'Daftar Sekarang',
-        deskripsi: 'Penerimaan mahasiswa baru telah dibuka.',
-    },
-];
-
-const alur = [
-    {
-        judul: 'Buat akun',
-        isi: 'Daftar di portal PMB dengan email dan nomor HP aktif.',
-    },
-    {
-        judul: 'Isi formulir',
-        isi: 'Lengkapi data diri, pilihan program studi, dan unggah berkas.',
-    },
-    {
-        judul: 'Bayar pendaftaran',
-        isi: 'Lakukan pembayaran sesuai petunjuk di portal.',
-    },
-    {
-        judul: 'Ikuti seleksi',
-        isi: 'Ikuti tes atau verifikasi berkas sesuai jalur yang dipilih.',
-    },
-    { judul: 'Lihat pengumuman', isi: 'Cek hasil seleksi di akun PMB kamu.' },
-    {
-        judul: 'Daftar ulang',
-        isi: 'Selesaikan daftar ulang agar resmi menjadi mahasiswa.',
-    },
-];
-
-// const gelombang = [
-//     { nama: 'Gelombang 1', tanggal: 'Isi tanggal', status: 'Segera hadir' },
-//     { nama: 'Gelombang 2', tanggal: 'Isi tanggal', status: 'Segera hadir' },
-//     { nama: 'Gelombang 3', tanggal: 'Isi tanggal', status: 'Segera hadir' },
-// ]; // TODO: jadwal resmi
-
-const beasiswa = [
-    'Beasiswa prestasi akademik',
-    'Beasiswa prestasi non-akademik',
-    'Keringanan biaya untuk keluarga kurang mampu',
-]; // TODO: samakan dengan skema beasiswa resmi
+const slides = ['/hero/hero1.jpeg', '/hero/hero2.jpeg', '/hero/hero3.jpeg'];
 
 const faq = [
     {
@@ -105,10 +157,6 @@ const faq = [
     },
 ];
 
-/* ------------------------------------------------------------------ */
-/*  Komponen kecil                                                     */
-/* ------------------------------------------------------------------ */
-
 const DURASI = 5000;
 
 const slideVariants = {
@@ -131,6 +179,50 @@ const ICONS: Record<string, string> = {
     chat: 'M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z',
     cap: 'M2 9l10-5 10 5-10 5zM6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5',
 };
+
+/* Teks putih dengan sorotan oranye yang mengikuti kursor */
+function SpotlightText({
+    text,
+    as: Tag = 'p',
+    radius = 160,
+    className = '',
+}: {
+    text: string;
+    as?: 'h1' | 'p';
+    radius?: number;
+    className?: string;
+}) {
+    const ref = useRef<HTMLHeadingElement & HTMLParagraphElement>(null);
+
+    const onMove = (e: React.PointerEvent) => {
+        const el = ref.current;
+        if (!el) return;
+        const r = el.getBoundingClientRect();
+        el.style.setProperty('--x', `${e.clientX - r.left}px`);
+        el.style.setProperty('--y', `${e.clientY - r.top}px`);
+    };
+
+    const onLeave = () => {
+        const el = ref.current;
+        if (!el) return;
+        el.style.setProperty('--x', '-999px');
+        el.style.setProperty('--y', '-999px');
+    };
+
+    return (
+        <Tag
+            ref={ref}
+            onPointerMove={onMove}
+            onPointerLeave={onLeave}
+            className={`bg-clip-text text-transparent drop-shadow-[0_2px_8px_rgba(0,0,0,0.45)] ${className}`}
+            style={{
+                backgroundImage: `radial-gradient(${radius}px circle at var(--x, -999px) var(--y, -999px), #ffb652 0%, #ffd9a0 35%, #ffffff 100%)`,
+            }}
+        >
+            {text}
+        </Tag>
+    );
+}
 
 function Icon({
     name,
@@ -173,12 +265,12 @@ function Section({
             id={id}
             className={`px-6 py-20 md:px-16 md:py-28 ${className}`}
         >
-            <div className="mx-auto max-w-6xl">
+            <div className="mx-auto max-w-full">
                 <h2 className="max-w-2xl text-3xl leading-tight font-bold tracking-tight md:text-5xl">
                     {judul}
                 </h2>
                 {sub && (
-                    <p className="mt-4 max-w-2xl text-base text-current/70 md:text-lg">
+                    <p className="mt-4 max-w-2xl text-base text-current/70 md:text-2xl">
                         {sub}
                     </p>
                 )}
@@ -222,19 +314,238 @@ function Faq({ q, a }: { q: string; a: string }) {
     );
 }
 
+const containerVariants = {
+    hidden: {},
+    show: { transition: { staggerChildren: 0.07 } },
+};
+
+const rowVariants = {
+    hidden: { opacity: 0, x: -28 },
+    show: {
+        opacity: 1,
+        x: 0,
+        transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] as const },
+    },
+};
+
+function JadwalPendaftaran() {
+    const [aktif, setAktif] = useState('Semua');
+    const tabs = ['Semua', ...jadwalPendaftaran.map((g) => g.jenjang)];
+
+    const data =
+        aktif === 'Semua'
+            ? jadwalPendaftaran
+            : jadwalPendaftaran.filter((g) => g.jenjang === aktif);
+
+    return (
+        <div>
+            {/* Tab filter */}
+            <div className="mb-6 flex flex-wrap gap-2">
+                {tabs.map((t) => (
+                    <button
+                        key={t}
+                        onClick={() => setAktif(t)}
+                        className="relative rounded-full px-5 py-2 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0f7134] md:text-base"
+                    >
+                        {aktif === t && (
+                            <motion.span
+                                layoutId="tab-jadwal"
+                                className="absolute inset-0 rounded-full bg-[#0f7134]"
+                                transition={{
+                                    type: 'spring',
+                                    stiffness: 400,
+                                    damping: 32,
+                                }}
+                            />
+                        )}
+                        <span
+                            className={`relative z-10 ${
+                                aktif === t ? 'text-white' : 'text-[#0f7134]'
+                            }`}
+                        >
+                            {t}
+                        </span>
+                    </button>
+                ))}
+            </div>
+
+            {/* Tabel */}
+            <motion.div
+                initial={{ opacity: 0, y: 40 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.6 }}
+                className="overflow-x-auto rounded-3xl border border-[#e8decd] bg-white shadow-xl shadow-[#0f7134]/10"
+            >
+                <table className="w-full min-w-[760px] border-collapse">
+                    <thead>
+                        <tr className="bg-gradient-to-r from-[#07381a] via-[#0f7134] to-[#1a8a45] text-left text-white">
+                            <th className="px-6 py-5 text-center text-base font-bold md:text-lg">
+                                Jenjang / Program
+                            </th>
+                            <th className="px-6 py-5 text-center text-base font-bold md:text-lg">
+                                Jalur
+                            </th>
+                            <th className="px-6 py-5 text-center text-base font-bold md:text-lg">
+                                <span className="mr-2 rounded-full bg-[#ffb652] px-3 py-1 text-sm text-[#3b1d00]">
+                                    {PERIODE_AKADEMIK}
+                                </span>
+                                Waktu Pendaftaran
+                            </th>
+                            <th className="px-6 py-5 text-base font-bold md:text-lg">
+                                Status
+                            </th>
+                        </tr>
+                    </thead>
+
+                    {/* key={aktif} membuat animasi stagger diulang tiap ganti tab */}
+                    <motion.tbody
+                        key={aktif}
+                        variants={containerVariants}
+                        initial="hidden"
+                        animate="show"
+                    >
+                        {data.map((grup) =>
+                            grup.jalur.map((j, i) => {
+                                const status = hitungStatus(j.mulai, j.selesai);
+                                const s = STATUS_STYLE[status];
+                                const progress = hitungProgress(
+                                    j.mulai,
+                                    j.selesai,
+                                );
+                                const terakhir = i === grup.jalur.length - 1;
+
+                                return (
+                                    <motion.tr
+                                        key={`${grup.jenjang}-${j.nama}`}
+                                        variants={rowVariants}
+                                        whileHover={{
+                                            backgroundColor: '#f3f6f5',
+                                        }}
+                                        className={`group ${
+                                            terakhir
+                                                ? 'border-b-4 border-[#e8decd]/70 last:border-b-0'
+                                                : 'border-b border-[#e8decd]'
+                                        }`}
+                                    >
+                                        {i === 0 && (
+                                            <td
+                                                rowSpan={grup.jalur.length}
+                                                className="border-r border-[#e8decd] bg-gradient-to-b from-white to-[#f3f6f5] px-6 py-4 text-center align-middle"
+                                            >
+                                                <motion.div
+                                                    whileHover={{
+                                                        scale: 1.08,
+                                                        rotate: -3,
+                                                    }}
+                                                    transition={{
+                                                        type: 'spring',
+                                                        stiffness: 300,
+                                                    }}
+                                                    className="mx-auto flex w-fit flex-col items-center gap-2"
+                                                >
+                                                    <span className="grid h-14 w-14 place-items-center rounded-2xl bg-[#0f7134] text-white shadow-lg shadow-[#0f7134]/30">
+                                                        <Icon
+                                                            name={grup.icon}
+                                                            className="h-7 w-7"
+                                                        />
+                                                    </span>
+                                                    <span className="text-xl font-bold text-[#0f7134]">
+                                                        {grup.jenjang}
+                                                    </span>
+                                                </motion.div>
+                                            </td>
+                                        )}
+
+                                        <td className="px-6 py-4">
+                                            <span className="justfiy-center inline-flex items-center rounded-lg bg-[#e8decd]/50 px-3 py-1 text-sm font-bold tracking-wide text-neutral-800 transition group-hover:bg-[#ffb652] group-hover:text-[#3b1d00]">
+                                                {j.nama}
+                                            </span>
+                                        </td>
+
+                                        <td className="px-6 py-4">
+                                            <p className="font-medium text-neutral-700">
+                                                {formatTanggal(j.mulai)}
+                                                <span className="mx-2 text-[#c96517]">
+                                                    →
+                                                </span>
+                                                {formatTanggal(j.selesai)}
+                                            </p>
+
+                                            {/* Progress bar waktu berjalan */}
+                                            <div className="mt-2 h-1.5 w-full max-w-xs overflow-hidden rounded-full bg-[#e8decd]/60">
+                                                <motion.div
+                                                    initial={{ width: 0 }}
+                                                    whileInView={{
+                                                        width: `${progress}%`,
+                                                    }}
+                                                    viewport={{ once: true }}
+                                                    transition={{
+                                                        duration: 1,
+                                                        delay: 0.3,
+                                                        ease: 'easeOut',
+                                                    }}
+                                                    className={`h-full rounded-full ${s.bar}`}
+                                                />
+                                            </div>
+                                        </td>
+
+                                        <td className="px-6 py-4">
+                                            <span
+                                                className={`inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-sm font-semibold ${s.badge}`}
+                                            >
+                                                <span className="relative flex h-2.5 w-2.5">
+                                                    {status === 'dibuka' && (
+                                                        <span
+                                                            className={`absolute inline-flex h-full w-full animate-ping rounded-full opacity-60 ${s.dot}`}
+                                                        />
+                                                    )}
+                                                    <span
+                                                        className={`relative inline-flex h-2.5 w-2.5 rounded-full ${s.dot}`}
+                                                    />
+                                                </span>
+                                                {s.label}
+                                            </span>
+                                        </td>
+                                    </motion.tr>
+                                );
+                            }),
+                        )}
+                    </motion.tbody>
+                </table>
+            </motion.div>
+
+            <motion.p
+                initial={{ opacity: 0 }}
+                whileInView={{ opacity: 1 }}
+                viewport={{ once: true }}
+                transition={{ delay: 0.5 }}
+                className="mt-4 text-sm text-neutral-600"
+            >
+                *Sesuai dengan Ketentuan dan Kuota yang berlaku
+            </motion.p>
+        </div>
+    );
+}
+
 /* ------------------------------------------------------------------ */
 /*  Halaman                                                            */
 /* ------------------------------------------------------------------ */
 
 export default function Beranda({
-    prodi,
+    fakultas,
     berita,
     jalurPendaftaran,
     tahapRegistrasi,
+    programAkademik,
+    beasiswa,
 }: Props) {
     const [index, setIndex] = useState(0);
     const [filter, setFilter] = useState('Semua');
     const [direction, setDirection] = useState(1);
+
+    const [videoReady, setVideoReady] = useState(false);
+    const reduceMotion = useReducedMotion();
 
     const next = useCallback(
         () => setIndex((i) => (i + 1) % slides.length),
@@ -270,12 +581,6 @@ export default function Beranda({
     };
 
     const slide = slides[index];
-    const jenjang = [
-        'Semua',
-        ...Array.from(new Set(prodi.map((p) => p.jenjang))),
-    ];
-    const prodiTampil =
-        filter === 'Semua' ? prodi : prodi.filter((p) => p.jenjang === filter);
 
     const normalisasi = (item: Tahap | string): Tahap =>
         typeof item === 'string' ? { judul: item, deskripsi: '' } : item;
@@ -286,131 +591,163 @@ export default function Beranda({
         <>
             <Head title="Penerimaan Mahasiswa Baru" />
 
-            <div className="bg-[#fafafa] font-sans text-neutral-900">
-                {/* ============ HERO / SLIDER ============ */}
-                <section className="relative isolate h-[calc(100dvh-4rem)] min-h-[560px] w-full overflow-hidden bg-[#0f7134] text-white">
-                    <AnimatePresence initial={false} custom={direction}>
+            <PageBackground>
+                {/* ============ HERO / JUMBOTRON ============ */}
+                <section className="relative isolate flex min-h-[calc(100dvh-4rem)] w-full items-center overflow-hidden bg-[#07381a] text-white">
+                    {/* Gambar cadangan (tampil saat video loading / reduce motion) */}
+                    <img
+                        src={slides[0]}
+                        alt=""
+                        aria-hidden="true"
+                        className="absolute inset-0 h-full w-full object-cover"
+                    />
+
+                    {/* Background video lokal */}
+                    {!reduceMotion && (
+                        <video
+                            src={VIDEO_SRC}
+                            poster={slides[0]}
+                            autoPlay
+                            muted
+                            loop
+                            playsInline
+                            preload="auto"
+                            aria-hidden="true"
+                            onCanPlay={() => setVideoReady(true)}
+                            className={`pointer-events-none absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 ${
+                                videoReady ? 'opacity-100' : 'opacity-0'
+                            }`}
+                        />
+                    )}
+
+                    {/* Overlay agar teks tetap terbaca */}
+                    <div className="pointer-events-none absolute inset-0 bg-black/45" />
+
+                    {/* Dekorasi */}
+                    <div className="pointer-events-none absolute -top-32 -left-32 h-96 w-96 rounded-full bg-[#ffb652]/15 blur-3xl" />
+                    <div className="pointer-events-none absolute -right-24 -bottom-24 h-96 w-96 rounded-full bg-[#c96517]/20 blur-3xl" />
+
+                    {/* Konten Hero */}
+                    <div className="relative z-10 mx-auto flex w-full flex-col items-center gap-3 px-5 py-12 text-center sm:px-8 md:mt-[-50px] md:gap-2 md:py-16">
+                        {/* Judul utama */}
                         <motion.div
-                            key={index}
-                            custom={direction}
-                            variants={slideVariants}
-                            initial="enter"
-                            animate="center"
-                            exit="exit"
-                            transition={{
-                                duration: 0.7,
-                                ease: [0.77, 0, 0.175, 1],
-                            }}
-                            className="absolute inset-0 cursor-grab active:cursor-grabbing"
-                            drag="x"
-                            dragConstraints={{ left: 0, right: 0 }}
-                            dragElastic={0.2}
-                            onDragEnd={onDragEnd}
+                            initial={{ opacity: 0, y: 24 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ duration: 0.7, delay: 0.1 }}
+                            className="w-full"
                         >
-                            <img
-                                src={slide.src}
-                                alt={slide.judul}
-                                draggable={false}
-                                className="h-full w-full object-cover"
+                            <SpotlightText
+                                as="h1"
+                                text={JUDUL}
+                                radius={170}
+                                className="text-4xl leading-none font-extrabold tracking-tight sm:text-5xl md:text-6xl"
                             />
                         </motion.div>
-                    </AnimatePresence>
 
-                    <div className="pointer-events-none absolute inset-0 bg-black/50" />
-
-                    {/* Caption + CTA */}
-                    <div className="absolute inset-0 flex items-center justify-center px-6 pb-12 md:px-16">
-                        <div className="mx-auto w-full max-w-6xl text-center">
-                            <AnimatePresence mode="wait">
-                                <motion.div
-                                    key={index}
-                                    initial={{ opacity: 0, y: 24 }}
-                                    animate={{ opacity: 1, y: 0 }}
-                                    exit={{ opacity: 0, y: -12 }}
-                                    transition={{ duration: 0.6, delay: 0.15 }}
-                                    className="pointer-events-none mx-auto max-w-3xl"
-                                >
-                                    <span className="mb-4 inline-block rounded-full bg-[#ffb652] px-3 py-1 text-xs font-semibold text-[#3b1d00]">
-                                        Penerimaan Mahasiswa Baru
-                                    </span>
-                                    <h1 className="text-4xl leading-[1.05] font-bold tracking-tight text-shadow-lg/30 md:text-7xl">
-                                        {slide.judul}
-                                    </h1>
-                                    <p className="mt-4 text-base text-white/90 text-shadow-lg/30 md:text-xl">
-                                        {slide.deskripsi}
-                                    </p>
-                                </motion.div>
-                            </AnimatePresence>
-
-                            <div className="mt-8 flex flex-wrap justify-center gap-3">
-                                <a
-                                    href={DAFTAR_URL}
-                                    className="inline-flex items-center gap-2 rounded-full bg-[#ffb652] px-7 py-3.5 font-semibold text-[#3b1d00] transition hover:bg-[#ffc574] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-                                >
-                                    Daftar sekarang
-                                    <Icon name="arrow" className="h-5 w-5" />
-                                </a>
-                                <a
-                                    href="#prodi"
-                                    className="inline-flex items-center rounded-full border border-white/50 bg-white/10 px-7 py-3.5 font-semibold backdrop-blur transition hover:bg-white/25 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-                                >
-                                    Lihat program studi
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-
-                    {/* Panah */}
-                    {(['kiri', 'kanan'] as const).map((arah) => (
-                        <button
-                            key={arah}
-                            onClick={arah === 'kiri' ? prev : next}
-                            aria-label={
-                                arah === 'kiri'
-                                    ? 'Slide sebelumnya'
-                                    : 'Slide berikutnya'
-                            }
-                            className={`absolute top-1/2 z-10 hidden -translate-y-1/2 rounded-full border border-white/30 bg-white/10 p-3 backdrop-blur transition hover:scale-110 hover:bg-white/25 md:block ${
-                                arah === 'kiri' ? 'left-6' : 'right-6'
-                            }`}
+                        {/* Subjudul dan nama kampus */}
+                        <motion.div
+                            initial={{ opacity: 0, y: 20 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ duration: 0.7, delay: 0.2 }}
+                            className="flex flex-col items-center"
                         >
-                            <Icon name={arah === 'kiri' ? 'left' : 'right'} />
-                        </button>
-                    ))}
+                            <SpotlightText
+                                as="p"
+                                text={SUBJUDUL}
+                                radius={110}
+                                className="text-sm leading-snug font-medium sm:text-base md:text-3xl"
+                            />
 
-                    {/* Progress bar */}
-                    <div className="absolute inset-x-0 bottom-6 z-10 flex justify-center gap-3 px-6 pb-[env(safe-area-inset-bottom)]">
-                        {slides.map((s, i) => (
-                            <button
-                                key={s.src}
-                                onClick={() => goTo(i)}
-                                aria-label={`Ke slide ${i + 1}`}
-                                className="relative h-1.5 w-12 overflow-hidden rounded-full bg-white/30 md:w-20"
-                            >
-                                {i === index && (
-                                    <motion.span
+                            <SpotlightText
+                                as="p"
+                                text={NAMA_KAMPUS}
+                                radius={130}
+                                className="text-base leading-snug font-medium sm:text-lg md:text-3xl"
+                            />
+                        </motion.div>
+
+                        {/* Banner slider */}
+                        <motion.div
+                            initial={{ opacity: 0, scale: 0.97 }}
+                            animate={{ opacity: 1, scale: 1 }}
+                            transition={{ duration: 0.8, delay: 0.3 }}
+                            className="w-full max-w-[2100px]"
+                        >
+                            <div className="relative aspect-[21/9] w-full overflow-hidden md:my-[-60px] transition-opacity duration-300 hover:opacity-30">
+                                <AnimatePresence
+                                    initial={false}
+                                    custom={direction}
+                                >
+                                    <motion.div
                                         key={index}
-                                        className="absolute inset-y-0 left-0 rounded-full bg-[#ffb652]"
-                                        initial={{ width: '0%' }}
-                                        animate={{ width: '100%' }}
+                                        custom={direction}
+                                        variants={slideVariants}
+                                        initial="enter"
+                                        animate="center"
+                                        exit="exit"
                                         transition={{
-                                            duration: DURASI / 1000,
-                                            ease: 'linear',
+                                            duration: 0.7,
+                                            ease: [0.77, 0, 0.175, 1],
                                         }}
-                                    />
-                                )}
-                                {i < index && (
-                                    <span className="absolute inset-0 rounded-full bg-white/80" />
-                                )}
-                            </button>
-                        ))}
+                                        className="absolute inset-0 cursor-grab active:cursor-grabbing"
+                                        drag="x"
+                                        dragConstraints={{
+                                            left: 0,
+                                            right: 0,
+                                        }}
+                                        dragElastic={0.2}
+                                        onDragEnd={onDragEnd}
+                                    >
+                                        <a
+                                            href="https://uca.ecampuz.com/eadmisi/"
+                                            target="__blank"
+                                        >
+                                            <img
+                                                src={slide}
+                                                alt="Suasana kampus Universitas Cendekia Abditama"
+                                                draggable={false}
+                                                className="h-full max-h-[900px] w-full object-contain"
+                                            />
+                                        </a>
+                                    </motion.div>
+                                </AnimatePresence>
+                            </div>
+                        </motion.div>
+
+                        {/* Tombol pendaftaran */}
+                        <motion.div
+                            initial={{ opacity: 0, y: 24 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ duration: 0.7, delay: 0.4 }}
+                            className="flex flex-wrap justify-center gap-3 pt-1"
+                        >
+                            <a
+                                href={DAFTAR_URL}
+                                target="__blank"
+                                className="group inline-flex items-center gap-2 rounded-full bg-[#ffb652] px-7 py-3 text-xl font-bold text-[#3b1d00] shadow-lg shadow-[#ffb652]/30 transition hover:-translate-y-0.5 hover:bg-[#ffc574] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white md:px-8 md:py-3.5"
+                            >
+                                Daftar sekarang
+                                <Icon
+                                    name="arrow"
+                                    className="h-5 w-5 transition group-hover:translate-x-1"
+                                />
+                            </a>
+
+                            <Link
+                                href={fakultasUrl.public.url()}
+                                className="inline-flex items-center rounded-full border border-white/50 bg-white/10 px-7 py-3 text-xl font-semibold backdrop-blur transition hover:-translate-y-0.5 hover:bg-white/25 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white md:px-8 md:py-3.5"
+                                viewTransition
+                            >
+                                Lihat Program Studi
+                            </Link>
+                        </motion.div>
                     </div>
                 </section>
 
                 {/* ============ INFO CEPAT ============ */}
                 <div className="relative z-10 mx-auto -mt-1 max-w-6xl px-6 md:px-16">
                     <div className="overflow-hidden rounded-b-3xl bg-white px-8 py-6 shadow-xl shadow-[#0f7134]/10">
-                        <p className="text-md text-center font-bold text-neutral-500">
+                        <p className="text-center text-3xl font-bold text-neutral-500">
                             Jenis Pendaftaran
                         </p>
 
@@ -419,7 +756,7 @@ export default function Beranda({
                                 (jalur) => (
                                     <p
                                         key={jalur}
-                                        className="rounded-xl bg-[#f3f6f5] px-5 py-3 text-center text-lg font-bold text-[#0f7134]"
+                                        className="rounded-xl bg-[#f3f6f5] px-5 py-3 text-center text-2xl font-bold text-[#0f7134]"
                                     >
                                         {jalur}
                                     </p>
@@ -428,6 +765,54 @@ export default function Beranda({
                         </div>
                     </div>
                 </div>
+
+                {programAkademik.length > 0 && (
+                    <section className="md:px-16 md:py-28">
+                        <div className="mx-auto">
+                            <div
+                                className="grid justify-items-center gap-6"
+                                style={{
+                                    gridTemplateColumns: `repeat(${Math.min(programAkademik.length, 4)}, minmax(0, 1fr))`,
+                                }}
+                            >
+                                {programAkademik.map((item, index) => (
+                                    <motion.div
+                                        key={item.id}
+                                        initial={{ opacity: 0, y: 40 }}
+                                        whileInView={{ opacity: 1, y: 0 }}
+                                        viewport={{
+                                            once: true,
+                                            amount: 0.3,
+                                        }}
+                                        transition={{
+                                            duration: 0.6,
+                                            delay: index * 0.15,
+                                        }}
+                                        className="group relative w-full max-w-[700px] overflow-hidden rounded-xl"
+                                    >
+                                        <a href={fakultasUrl.public.url()}>
+                                            <img
+                                                src={`/storage/${item.gambar}`}
+                                                alt="jalur pendaftaran"
+                                                className="block w-full transition-transform duration-500 ease-out group-hover:scale-110"
+                                            />
+                                        </a>
+                                        <div className="pointer-events-none" />
+
+                                        {/* Overlay gelap */}
+                                        {item.status === 'Nonaktif' && (
+                                            <div className="absolute inset-0 bg-black/30" />
+                                        )}
+                                    </motion.div>
+                                ))}
+                            </div>
+                        </div>
+                    </section>
+                )}
+
+                <h1 className="text-center text-4xl font-bold text-[#20673d] text-shadow-lg/10">
+                    Jalur Pendaftaran Program Sarjana
+                </h1>
 
                 {jalurPendaftaran.length > 0 && (
                     <section className="md:px-16 md:py-28">
@@ -438,109 +823,115 @@ export default function Beranda({
                                     gridTemplateColumns: `repeat(${Math.min(jalurPendaftaran.length, 4)}, minmax(0, 1fr))`,
                                 }}
                             >
-                                {jalurPendaftaran.map((item) => (
-                                    <img
+                                {jalurPendaftaran.map((item, index) => (
+                                    <motion.div
                                         key={item.id}
-                                        src={`/storage/${item.gambar}`}
-                                        alt="jalur pendaftaran"
-                                        className="w-full max-w-[500px] rounded-xl"
-                                    />
+                                        initial={{ opacity: 0, y: 40 }}
+                                        whileInView={{ opacity: 1, y: 0 }}
+                                        viewport={{
+                                            once: true,
+                                            amount: 0.3,
+                                        }}
+                                        transition={{
+                                            duration: 0.6,
+                                            delay: index * 0.15,
+                                        }}
+                                        className="group relative w-full max-w-[500px] overflow-hidden rounded-xl"
+                                    >
+                                        <img
+                                            src={`/storage/${item.gambar}`}
+                                            alt="jalur pendaftaran"
+                                            className="block w-full transition-transform duration-500 ease-out group-hover:scale-110"
+                                        />
+                                        <div className="pointer-events-none" />
+
+                                        {/* Overlay gelap */}
+                                        {item.status === 'Nonaktif' && (
+                                            <div className="absolute inset-0 bg-black/30" />
+                                        )}
+                                    </motion.div>
                                 ))}
                             </div>
                         </div>
                     </section>
                 )}
 
-                {/* ============ PROGRAM STUDI ============ */}
+                {/* ============ FAKULTAS ============ */}
                 <Section
-                    id="prodi"
-                    judul="Pilih program studi yang sesuai minatmu"
-                    sub="Filter berdasarkan jenjang untuk melihat pilihan yang tersedia."
+                    id="fakultas"
+                    judul="Kenali fakultas kami"
+                    sub="Temukan fakultas yang sesuai dengan minat dan bidang keilmuan yang ingin kamu tekuni."
                     className="bg-[#f3f6f5]"
                 >
-                    {prodi.length > 0 ? (
-                        <>
-                            <div
-                                className="flex flex-wrap gap-2"
-                                role="tablist"
-                                aria-label="Filter jenjang"
-                            >
-                                {jenjang.map((j) => (
-                                    <button
-                                        key={j}
-                                        role="tab"
-                                        aria-selected={filter === j}
-                                        onClick={() => setFilter(j)}
-                                        className={`rounded-full px-5 py-2 text-sm font-semibold transition ${
-                                            filter === j
-                                                ? 'bg-[#0f7134] text-white'
-                                                : 'bg-white text-neutral-700 hover:bg-[#e8decd]'
-                                        }`}
-                                    >
-                                        {j}
-                                    </button>
-                                ))}
+                    {fakultas.length > 0 ? (
+                        <motion.div layout className="flex gap-6">
+                            {fakultas.map((item) => (
+                                <motion.div
+                                    layout
+                                    key={item.id}
+                                    initial={{ opacity: 0, y: 40 }}
+                                    whileInView={{ opacity: 1, y: 0 }}
+                                    viewport={{
+                                        once: true,
+                                        amount: 0.3,
+                                    }}
+                                    transition={{
+                                        duration: 0.6,
+                                        delay: index * 0.15,
+                                    }}
+                                    className="group flex flex-col overflow-hidden rounded-2xl bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-[#0f7134]/10"
+                                >
+                                    {/* Gambar Fakultas */}
+                                    <div className="aspect-[16/10] w-full overflow-hidden bg-[#e8efea]">
+                                        <img
+                                            src={`/storage/${item.gambar}`}
+                                            alt={item.nm_fakultas}
+                                            className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-105"
+                                            loading="lazy"
+                                        />
+                                    </div>
+
+                                    {/* Informasi Fakultas */}
+                                    <div className="flex flex-1 flex-col p-6">
+                                        <h3 className="text-3xl font-bold text-neutral-800">
+                                            Fakultas {item.nm_fakultas}
+                                        </h3>
+
+                                        <div className="mt-auto pt-5">
+                                            <Link
+                                                className="inline-flex items-center gap-2 text-xl font-semibold text-[#0f7134] transition group-hover:text-[#c96517]"
+                                                href={fakultasUrl.public.url()}
+                                                viewTransition
+                                            >
+                                                Kenali fakultas
+                                                <Icon
+                                                    name="arrow"
+                                                    className="h-6 w-6 transition-transform group-hover:translate-x-1"
+                                                />
+                                            </Link>
+                                        </div>
+                                    </div>
+                                </motion.div>
+                            ))}
+                        </motion.div>
+                    ) : (
+                        <div className="flex flex-col items-center justify-center rounded-3xl border border-dashed border-[#e8decd] bg-white px-6 py-16 text-center">
+                            <div className="flex h-20 w-20 items-center justify-center rounded-full bg-[#0f7134]/10 text-[#0f7134]">
+                                <BookOpen
+                                    className="h-12 w-12"
+                                    strokeWidth={1.8}
+                                />
                             </div>
 
-                            <motion.div
-                                layout
-                                className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3"
-                            >
-                                <AnimatePresence mode="popLayout">
-                                    {prodiTampil.map((p) => (
-                                        <motion.a
-                                            layout
-                                            key={p.nm_prodi}
-                                            href={DAFTAR_URL}
-                                            initial={{
-                                                opacity: 0,
-                                                scale: 0.95,
-                                            }}
-                                            animate={{ opacity: 1, scale: 1 }}
-                                            exit={{ opacity: 0, scale: 0.95 }}
-                                            className="group flex items-start gap-4 rounded-2xl bg-white p-6 transition hover:shadow-lg hover:shadow-[#0f7134]/10"
-                                        >
-                                            <div className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-[#ffb652]/25 text-[#c96517]">
-                                                <Icon name="cap" />
-                                            </div>
-                                            <div className="flex-1">
-                                                <p className="text-sm text-neutral-500">
-                                                    {p.fakultas?.nm_fakultas}
-                                                </p>
-                                                <h3 className="mt-0.5 text-lg font-bold">
-                                                    {p.nm_prodi}
-                                                </h3>
-                                                <span className="mt-3 inline-block rounded-full bg-[#0f7134]/10 px-3 py-1 text-xs font-semibold text-[#0f7134]">
-                                                    {p.jenjang}
-                                                </span>
-                                            </div>
-                                            <Icon
-                                                name="arrow"
-                                                className="h-5 w-5 text-neutral-300 transition group-hover:translate-x-1 group-hover:text-[#c96517]"
-                                            />
-                                        </motion.a>
-                                    ))}
-                                </AnimatePresence>
-                            </motion.div>
-                        </>
-                    ) : (
-                        <>
-                            <div className="flex flex-col items-center justify-center rounded-3xl border border-dashed border-[#e8decd] bg-white px-6 py-16 text-center">
-                                <div className="flex h-16 w-16 items-center justify-center rounded-full bg-[#0f7134]/10 text-[#0f7134]">
-                                    <BookOpen
-                                        className="h-8 w-8"
-                                        strokeWidth={1.8}
-                                    />
-                                </div>
-                                <h3 className="mt-5 text-xl font-bold text-neutral-800">
-                                    Belum ada Program Studi
-                                </h3>
-                                <p className="mt-2 max-w-md text-neutral-600">
-                                    Program studi baru akan tampil di sini.
-                                    Silakan kembali lagi nanti.
-                                </p>
-                            </div>
-                        </>
+                            <h3 className="mt-5 text-2xl font-bold text-neutral-800">
+                                Belum ada Fakultas
+                            </h3>
+
+                            <p className="mt-2 max-w-md text-2xl text-neutral-600">
+                                Informasi fakultas akan segera ditampilkan di
+                                sini. Silakan kembali lagi nanti.
+                            </p>
+                        </div>
                     )}
                 </Section>
 
@@ -660,15 +1051,15 @@ export default function Beranda({
                                 ))}
                             </div>
 
-                            <div className="mt-10 text-center">
+                            {/* <div className="mt-10 text-center">
                                 <a
-                                    href="/berita"
+                                    href={index}
                                     className="inline-flex items-center gap-2 rounded-full border border-[#0f7134] px-7 py-3 font-semibold text-[#0f7134] transition hover:bg-[#0f7134] hover:text-white"
                                 >
                                     Lihat semua berita
                                     <Icon name="arrow" className="h-5 w-5" />
                                 </a>
-                            </div>
+                            </div> */}
                         </>
                     )}
                 </Section>
@@ -680,75 +1071,51 @@ export default function Beranda({
                     sub="Seluruh proses dilakukan online lewat portal pendaftaran."
                     className="bg-[#e8decd]/45"
                 >
-                    {tahapRegistrasi ? (
-                        <>
+                    {saved.length > 0 ? (
+                        <ol className="grid gap-x-10 gap-y-8 md:grid-cols-2 lg:grid-cols-3">
                             {saved.map((a, i) => (
-                                <ol className="grid gap-x-10 gap-y-8 md:grid-cols-2 lg:grid-cols-3">
-                                    <li key={i} className="flex gap-5">
-                                        <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-[#c96517] text-lg font-bold text-white">
-                                            {i + 1}
-                                        </span>
-                                        <div>
-                                            <h3 className="text-lg font-bold">
-                                                {a?.judul}
-                                            </h3>
-                                            <p className="mt-1 text-neutral-700">
-                                                {a.deskripsi}
-                                            </p>
-                                        </div>
-                                    </li>
-                                </ol>
+                                <li key={i} className="flex gap-5">
+                                    <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-[#c96517] text-lg font-bold text-white">
+                                        {i + 1}
+                                    </span>
+                                    <div>
+                                        <h3 className="text-lg font-bold">
+                                            {a.judul}
+                                        </h3>
+                                        <p className="mt-1 text-neutral-700">
+                                            {a.deskripsi}
+                                        </p>
+                                    </div>
+                                </li>
                             ))}
-                        </>
+                        </ol>
                     ) : (
-                        <>
-                            <div className="flex flex-col items-center justify-center rounded-3xl border border-dashed border-[#e8decd] bg-white px-6 py-16 text-center">
-                                <div className="flex h-16 w-16 items-center justify-center rounded-full bg-[#0f7134]/10 text-[#0f7134]">
-                                    <ClipboardList
-                                        className="h-8 w-8"
-                                        strokeWidth={1.8}
-                                    />
-                                </div>
-                                <h3 className="mt-5 text-xl font-bold text-neutral-800">
-                                    Belum ada langkah registrasi
-                                </h3>
-                                <p className="mt-2 max-w-md text-neutral-600">
-                                    Langkah registrasi akan tampil di sini.
-                                    Silakan kembali lagi nanti.
-                                </p>
+                        <div className="flex flex-col items-center justify-center rounded-3xl border border-dashed border-[#e8decd] bg-white px-6 py-16 text-center">
+                            <div className="flex h-16 w-16 items-center justify-center rounded-full bg-[#0f7134]/10 text-[#0f7134]">
+                                <ClipboardList
+                                    className="h-8 w-8"
+                                    strokeWidth={1.8}
+                                />
                             </div>
-                        </>
+                            <h3 className="mt-5 text-xl font-bold text-neutral-800">
+                                Belum ada langkah registrasi
+                            </h3>
+                            <p className="mt-2 max-w-md text-neutral-600">
+                                Langkah registrasi akan tampil di sini. Silakan
+                                kembali lagi nanti.
+                            </p>
+                        </div>
                     )}
                 </Section>
 
                 {/* ============ JADWAL ============ */}
-                {/* <Section
+                <Section
                     id="jadwal"
-                    judul="Jadwal gelombang pendaftaran"
-                    sub="Daftar lebih awal supaya persiapanmu lebih tenang."
+                    judul="Masa / Waktu Pendaftaran Mahasiswa Baru"
+                    sub="Program Sarjana, Profesi dan Magister. Daftar lebih awal supaya persiapanmu lebih tenang."
                 >
-                    <div className="divide-y divide-[#e8decd] overflow-hidden rounded-3xl border border-[#e8decd] bg-white">
-                        {gelombang.map((g, i) => (
-                            <div
-                                key={g.nama}
-                                className="flex flex-wrap items-center justify-between gap-4 px-6 py-6 md:px-10"
-                            >
-                                <div className="flex items-center gap-4">
-                                    <span
-                                        className={`h-3 w-3 rounded-full ${i === 0 ? 'bg-[#0f7134]' : 'bg-[#e8decd]'}`}
-                                    />
-                                    <h3 className="text-lg font-bold">
-                                        {g.nama}
-                                    </h3>
-                                </div>
-                                <p className="text-neutral-600">{g.tanggal}</p>
-                                <span className="rounded-full bg-[#f3f6f5] px-4 py-1.5 text-sm font-semibold text-[#0f7134]">
-                                    {g.status}
-                                </span>
-                            </div>
-                        ))}
-                    </div>
-                </Section> */}
+                    <JadwalPendaftaran />
+                </Section>
 
                 {/* ============ BIAYA & BEASISWA ============ */}
                 <Section
@@ -781,7 +1148,7 @@ export default function Beranda({
                             <ul className="mt-6 space-y-4">
                                 {beasiswa.map((b) => (
                                     <li
-                                        key={b}
+                                        key={b.id}
                                         className="flex items-start gap-3"
                                     >
                                         <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-[#ffb652] text-[#3b1d00]">
@@ -790,7 +1157,7 @@ export default function Beranda({
                                                 className="h-3.5 w-3.5"
                                             />
                                         </span>
-                                        {b}
+                                        {b.nm_beasiswa}
                                     </li>
                                 ))}
                             </ul>
@@ -800,7 +1167,7 @@ export default function Beranda({
 
                 {/* ============ FAQ ============ */}
                 <Section id="faq" judul="Pertanyaan yang sering diajukan">
-                    <div className="max-w-3xl border-t border-[#e8decd]">
+                    <div className="mx-auto max-w-[1500px] border-t border-[#e8decd]">
                         {faq.map((f) => (
                             <Faq key={f.q} {...f} />
                         ))}
@@ -850,7 +1217,7 @@ export default function Beranda({
                 >
                     <Icon name="chat" className="h-7 w-7" />
                 </a>
-            </div>
+            </PageBackground>
         </>
     );
 }

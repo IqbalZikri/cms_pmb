@@ -1,12 +1,14 @@
 import { Fakultas } from './fakultas';
 
-export type Prodi = {
+export interface Prodi {
     id: number;
     fakultas_id: number;
-    fakultas?: Fakultas;
+    fakultas: Fakultas;
     nm_prodi: string;
     jenjang: string;
-    deskripsi: string;
     akreditasi: string;
-    url: string;
-};
+    tersedia_reguler: boolean;
+    tersedia_rpl: boolean;
+    tersedia_kelas_reguler: boolean;
+    tersedia_hybrid: boolean;
+}

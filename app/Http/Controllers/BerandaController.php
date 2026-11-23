@@ -2,9 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Beasiswa;
 use App\Models\Berita;
+use App\Models\Fakultas;
 use App\Models\JalurPendaftaran;
-use App\Models\Prodi;
+use App\Models\ProgramAkademik;
 use App\Models\TahapRegistrasi;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
@@ -13,16 +15,20 @@ class BerandaController extends Controller
 {
     public function index()
     {
-        $jalurPendaftaran = JalurPendaftaran::where('status', 'Aktif')->get();
-        $prodi = Prodi::with('fakultas')->get();
+        $programAkademik = ProgramAkademik::get();
+        $jalurPendaftaran = JalurPendaftaran::get();
+        $fakultas = Fakultas::get();
         $berita = Berita::latest()->with('kategori')->get();
         $tahapRegistrasi = TahapRegistrasi::first();
-        
+        $beasiswa = Beasiswa::get();
+
         return Inertia::render('public/beranda', [
+            'programAkademik' => $programAkademik,
             'jalurPendaftaran' => $jalurPendaftaran,
-            'prodi' => $prodi,
+            'fakultas' => $fakultas,
             'berita' => $berita,
-            'tahapRegistrasi' => $tahapRegistrasi
+            'tahapRegistrasi' => $tahapRegistrasi,
+            'beasiswa' => $beasiswa,
         ]);
     }
 }

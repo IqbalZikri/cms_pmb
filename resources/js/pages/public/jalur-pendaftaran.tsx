@@ -3,127 +3,53 @@ import { Link } from '@inertiajs/react';
 import {
     ArrowRight,
     ArrowUpRight,
+    ArrowLeftRight,
     Check,
     CheckCircle2,
     ChevronDown,
-    ClipboardCheck,
-    FileText,
     GraduationCap,
-    MessageCircle,
-    ShieldCheck,
+    Laptop,
+    Award,
     Wallet,
+    FileText,
+    MessageCircle,
 } from 'lucide-react';
 import { AnimatePresence, motion, MotionConfig } from 'motion/react';
 
-const jalurPendaftaran = [
-    {
-        number: '01',
-        title: 'Jalur Reguler',
-        label: 'Pendaftaran Umum',
-        description:
-            'Jalur penerimaan mahasiswa baru bagi lulusan SMA, SMK, MA, atau sederajat yang ingin melanjutkan pendidikan tinggi.',
-        icon: GraduationCap,
-        requirements: [
-            'Lulusan SMA, SMK, MA, atau sederajat',
-            'Mengisi formulir pendaftaran',
-            'Melengkapi dokumen persyaratan',
-        ],
-        href: '/pmb/daftar?jalur=reguler',
-    },
-    {
-        number: '02',
-        title: 'Jalur Prestasi',
-        label: 'Apresiasi Pencapaian',
-        description:
-            'Kesempatan bagi calon mahasiswa yang memiliki pencapaian akademik maupun nonakademik untuk melanjutkan pendidikan.',
-        icon: ShieldCheck,
-        requirements: [
-            'Memiliki prestasi akademik atau nonakademik',
-            'Melampirkan bukti atau sertifikat prestasi',
-            'Mengikuti ketentuan seleksi kampus',
-        ],
-        href: '/pmb/daftar?jalur=prestasi',
-    },
-    {
-        number: '03',
-        title: 'Jalur Beasiswa',
-        label: 'Kesempatan Pendidikan',
-        description:
-            'Kesempatan memperoleh bantuan biaya pendidikan melalui program beasiswa sesuai dengan ketentuan yang berlaku.',
-        icon: Wallet,
-        requirements: [
-            'Memenuhi kriteria program beasiswa',
-            'Melengkapi dokumen pendukung',
-            'Mengikuti proses seleksi beasiswa',
-        ],
-        href: '/pmb/daftar?jalur=beasiswa',
-    },
-];
+// ========================================
+// TYPES
+// ========================================
 
-const tahapanPendaftaran = [
-    {
-        number: '01',
-        title: 'Pilih Jalur Pendaftaran',
-        description:
-            'Tentukan jalur pendaftaran yang sesuai dengan kualifikasi dan kondisi kamu.',
-        icon: GraduationCap,
-    },
-    {
-        number: '02',
-        title: 'Isi Formulir Pendaftaran',
-        description:
-            'Lengkapi informasi pribadi, data pendidikan, dan pilihan program studi.',
-        icon: ClipboardCheck,
-    },
-    {
-        number: '03',
-        title: 'Lengkapi Dokumen',
-        description:
-            'Unggah dokumen persyaratan yang dibutuhkan sesuai jalur pendaftaran.',
-        icon: FileText,
-    },
-    {
-        number: '04',
-        title: 'Proses Seleksi',
-        description:
-            'Ikuti proses seleksi dan tahapan berikutnya sesuai ketentuan kampus.',
-        icon: ShieldCheck,
-    },
-    {
-        number: '05',
-        title: 'Pengumuman Hasil',
-        description:
-            'Periksa hasil seleksi melalui sistem informasi penerimaan mahasiswa baru.',
-        icon: CheckCircle2,
-    },
-];
+type DetailSection = {
+    title: string;
+    items?: string[];
+    description?: string;
+};
 
-const dokumenPersyaratan = [
-    'Ijazah terakhir atau Surat Keterangan Lulus (SKL)',
-    'Kartu Tanda Penduduk (KTP) atau identitas diri',
-    'Kartu Keluarga (KK)',
-    'Pas foto terbaru',
-    'Dokumen tambahan sesuai jalur pendaftaran',
-];
+type ScholarshipDetail = {
+    title: string;
+    items: string[];
+};
 
-const faqs = [
-    {
-        question: 'Siapa saja yang dapat mendaftar?',
-        answer: 'Calon mahasiswa yang telah lulus SMA, SMK, MA, atau sederajat dapat mendaftarkan diri sesuai dengan ketentuan penerimaan mahasiswa baru.',
-    },
-    {
-        question: 'Apakah pendaftaran dapat dilakukan secara online?',
-        answer: 'Ya, proses pendaftaran dapat dilakukan melalui sistem PMB online. Calon mahasiswa dapat mengisi formulir dan melengkapi dokumen melalui sistem tersebut.',
-    },
-    {
-        question: 'Apakah setiap jalur memiliki persyaratan berbeda?',
-        answer: 'Setiap jalur dapat memiliki persyaratan tambahan yang berbeda. Pastikan kamu membaca ketentuan masing-masing jalur sebelum melakukan pendaftaran.',
-    },
-    {
-        question: 'Bagaimana cara mengetahui hasil seleksi?',
-        answer: 'Informasi hasil seleksi dapat diperiksa melalui akun pendaftaran atau kanal informasi resmi kampus.',
-    },
-];
+type ScholarshipGroupData = {
+    title: string;
+    description?: string;
+    children: ScholarshipDetail[];
+};
+
+type AdmissionPath = {
+    id: string;
+    number: string;
+    title: string;
+    description: string;
+    icon: typeof Laptop;
+    sections?: DetailSection[];
+    children?: ScholarshipGroupData[];
+};
+
+// ========================================
+// ANIMATION
+// ========================================
 
 const reveal = {
     hidden: {
@@ -136,15 +62,424 @@ const reveal = {
     },
 };
 
-export default function JalurPendaftaran() {
-    const [openFaq, setOpenFaq] = useState<number | null>(0);
+// ========================================
+// COMPONENT DROPDOWN
+// ========================================
 
+function DetailSection({
+    title,
+    items = [],
+}: {
+    title: string;
+    items?: string[];
+}) {
+    const [open, setOpen] = useState(false);
+
+    return (
+        <div className="border-t border-border">
+            <button
+                type="button"
+                onClick={() => setOpen(!open)}
+                aria-expanded={open}
+                className="flex w-full items-center justify-between gap-4 py-4 text-left"
+            >
+                <span className="font-semibold text-foreground">{title}</span>
+
+                <ChevronDown
+                    size={19}
+                    className={`shrink-0 text-[var(--forest)] transition-transform ${
+                        open ? 'rotate-180' : ''
+                    }`}
+                />
+            </button>
+
+            <AnimatePresence initial={false}>
+                {open && (
+                    <motion.div
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: 'auto', opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.25 }}
+                        className="overflow-hidden"
+                    >
+                        <div className="space-y-3 pb-5">
+                            {items.map((item, index) => (
+                                <div
+                                    key={index}
+                                    className="flex items-start gap-3"
+                                >
+                                    <CheckCircle2
+                                        size={17}
+                                        className="mt-1 shrink-0 text-[var(--forest)]"
+                                    />
+
+                                    <p className="text-sm leading-7 text-muted-foreground">
+                                        {item}
+                                    </p>
+                                </div>
+                            ))}
+                        </div>
+                    </motion.div>
+                )}
+            </AnimatePresence>
+        </div>
+    );
+}
+
+function ScholarshipGroup({
+    title,
+    description,
+    children,
+}: ScholarshipGroupData) {
+    const [open, setOpen] = useState(false);
+
+    return (
+        <div className="rounded-lg border border-border bg-background px-5">
+            <button
+                type="button"
+                onClick={() => setOpen(!open)}
+                aria-expanded={open}
+                className="flex w-full items-center justify-between gap-4 py-5 text-left"
+            >
+                <div>
+                    <h4 className="font-semibold text-foreground">{title}</h4>
+
+                    {description && (
+                        <p className="mt-1 text-sm text-muted-foreground">
+                            {description}
+                        </p>
+                    )}
+                </div>
+
+                <ChevronDown
+                    size={19}
+                    className={`shrink-0 text-[var(--forest)] transition-transform ${
+                        open ? 'rotate-180' : ''
+                    }`}
+                />
+            </button>
+
+            <AnimatePresence initial={false}>
+                {open && (
+                    <motion.div
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: 'auto', opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.25 }}
+                        className="overflow-hidden"
+                    >
+                        <div className="border-t border-border pb-5">
+                            {children.map((child) => (
+                                <DetailSection
+                                    key={child.title}
+                                    title={child.title}
+                                    items={child.items}
+                                />
+                            ))}
+                        </div>
+                    </motion.div>
+                )}
+            </AnimatePresence>
+        </div>
+    );
+}
+
+const jalurPendaftaran = [
+    {
+        id: 'tes',
+        number: '01',
+        title: 'Jalur Tes',
+        description:
+            'Seleksi penerimaan mahasiswa baru melalui Computer Based Test (CBT).',
+        icon: Laptop,
+        sections: [
+            {
+                title: 'Ketentuan Umum',
+                items: [
+                    'Lulusan SLTA (SMA/SMK/MA/PAKET C).',
+                    'Dapat memilih maksimal 5 program studi untuk jenjang Sarjana.',
+                    'Ujian dilaksanakan secara daring melalui https://uca.ecampuz.com/eadmisi/ atau langsung di kampus.',
+                    'Materi ujian meliputi Tes Potensi Akademik, Bahasa Indonesia, Bahasa Inggris, Matematika, Pengetahuan Umum, dan Pengetahuan Agama.',
+                    'Tes wajib diikuti oleh seluruh calon mahasiswa yang memilih jalur ini.',
+                ],
+            },
+            {
+                title: 'Jadwal Pelaksanaan',
+                items: [
+                    'Pelaksanaan setiap Senin sampai Jumat.',
+                    'Sesi I: Pukul 09.00 WIB.',
+                    'Sesi II: Pukul 13.00 WIB.',
+                    'Peserta diharapkan hadir 30 menit sebelum ujian.',
+                ],
+            },
+            {
+                title: 'Prosedur Pendaftaran',
+                items: [
+                    'Mendaftar melalui https://uca.ecampuz.com/eadmisi/.',
+                    'Membayar biaya seleksi/formulir melalui nomor Virtual Account (VA).',
+                    'Mengisi formulir dan mengunggah dokumen persyaratan.',
+                    'Mengikuti ujian seleksi.',
+                    'Melihat pengumuman hasil seleksi melalui sistem PMB.',
+                    'Membayar biaya kuliah melalui nomor VA.',
+                    'Melakukan registrasi ulang.',
+                    'Mengikuti perkuliahan.',
+                ],
+            },
+            {
+                title: 'Ketentuan Seleksi',
+                items: [
+                    'Calon mahasiswa telah mengikuti tes secara daring atau di kampus.',
+                    'Tim verifikasi melakukan penilaian hasil tes.',
+                    'Tim verifikasi memberikan rekomendasi hasil seleksi.',
+                    'Pengumuman hasil seleksi maksimal 1 hari kerja.',
+                    'Registrasi maksimal 14 hari setelah dinyatakan diterima.',
+                ],
+            },
+            {
+                title: 'Ketentuan Pembiayaan',
+                items: [
+                    'Ketentuan pembiayaan mengikuti SK Rektor tentang Biaya Kuliah Universitas Cendekia Abditama.',
+                ],
+            },
+        ],
+    },
+    {
+        id: 'raport',
+        number: '02',
+        title: 'Jalur Rapor / Siswa Berprestasi',
+        description:
+            'Seleksi penerimaan mahasiswa baru berdasarkan penilaian nilai rapor selama menempuh pendidikan di sekolah.',
+        icon: Award,
+        sections: [
+            {
+                title: 'Ketentuan Umum',
+                items: [
+                    'Lulusan SLTA (SMA/SMK/MA/PAKET C) tahun 2026 atau 2027.',
+                    'Tidak pernah tinggal kelas selama sekolah.',
+                    'Nilai rata-rata rapor semester 1–5 minimal 85.',
+                    'Khusus program studi S1 Keperawatan, nilai rata-rata minimal 90.',
+                    'Dapat memilih maksimal 5 program studi untuk jenjang Sarjana.',
+                ],
+            },
+            {
+                title: 'Prosedur Pendaftaran',
+                items: [
+                    'Mendaftar melalui https://uca.ecampuz.com/eadmisi/.',
+                    'Membayar biaya seleksi/formulir melalui nomor VA.',
+                    'Mengisi formulir dan mengunggah nilai rapor serta dokumen persyaratan.',
+                    'Menunggu proses verifikasi dan penentuan hasil seleksi.',
+                    'Melihat pengumuman hasil seleksi.',
+                    'Membayar biaya kuliah melalui nomor VA.',
+                    'Melakukan registrasi ulang.',
+                    'Mengikuti perkuliahan.',
+                ],
+            },
+            {
+                title: 'Ketentuan Seleksi',
+                items: [
+                    'Calon mahasiswa menyerahkan seluruh dokumen persyaratan.',
+                    'Tim verifikasi melakukan penilaian dokumen.',
+                    'Tim verifikasi memberikan rekomendasi hasil seleksi (lulus atau tidak).',
+                    'Pengumuman maksimal 7 hari kerja sejak dokumen diunggah.',
+                    'Registrasi maksimal 14 hari setelah dinyatakan diterima.',
+                ],
+            },
+            {
+                title: 'Ketentuan Pembiayaan',
+                items: [
+                    'Ketentuan pembiayaan mengikuti SK Rektor tentang Biaya Kuliah Universitas Cendekia Abditama.',
+                ],
+            },
+        ],
+    },
+    {
+        id: 'beasiswa',
+        number: '03',
+        title: 'Jalur Beasiswa',
+        description:
+            'Program bantuan pendidikan untuk membebaskan atau meringankan biaya kuliah berdasarkan kriteria tertentu.',
+        icon: Wallet,
+        children: [
+            {
+                title: 'Beasiswa Insan Berprestasi',
+                description: 'Mengukir Prestasi, Menginspirasi Negeri.',
+                children: [
+                    {
+                        title: 'Prestasi Nonakademik',
+                        items: [
+                            'Lulusan SLTA tahun 2026 atau 2027.',
+                            'Memiliki penghargaan minimal tingkat Kabupaten/Kota.',
+                            'Melampirkan sertifikat/piagam yang mencantumkan identitas peserta, penyelenggara, tingkat kompetisi, dan tahun.',
+                            'Tim verifikasi melakukan penilaian dokumen.',
+                            'Pengumuman maksimal 14 hari kerja sejak dokumen diunggah.',
+                            'Registrasi maksimal 14 hari setelah dinyatakan diterima.',
+                            'Pembiayaan mengikuti SK Rektor tentang Biaya Kuliah UCA.',
+                        ],
+                    },
+                    {
+                        title: 'Tahfidz',
+                        items: [
+                            'Lulusan SLTA tahun 2026 atau 2027.',
+                            'Nilai rapor semester 1–5 minimal 75.',
+                            'Memiliki hafalan Al-Qur’an minimal 5 juz.',
+                            'Melampirkan sertifikat, syahadah, atau surat keterangan hafalan.',
+                            'Mengikuti tes hafalan oleh tim penguji.',
+                            'Mengisi asesmen diri jalur Tahfidz.',
+                            'Tim penguji memberikan rekomendasi kelulusan.',
+                            'Pembiayaan mengikuti SK Rektor tentang Biaya Kuliah UCA.',
+                        ],
+                    },
+                    {
+                        title: 'Yatim',
+                        items: [
+                            'Lulusan SLTA tahun 2026 atau 2027.',
+                            'Nilai rapor semester 1–5 minimal 75.',
+                            'Melampirkan surat keterangan kematian orang tua dari kelurahan/desa.',
+                            'Melampirkan surat keterangan tidak mampu.',
+                            'Melampirkan surat penghasilan orang tua (Ibu) bermaterai.',
+                            'Melampirkan Kartu Keluarga terbaru.',
+                            'Dokumen diverifikasi oleh tim PMB.',
+                            'Pembiayaan mengikuti SK Rektor tentang Biaya Kuliah UCA.',
+                        ],
+                    },
+                ],
+            },
+            {
+                title: 'Beasiswa Asa Cendekia',
+                description: 'Merawat Harapan, Mewujudkan Masa Depan.',
+                children: [
+                    {
+                        title: 'Kartu Indonesia Pintar Kuliah (KIP-K)',
+                        items: [
+                            'Lulusan SLTA tiga tahun terakhir (2025, 2026, 2027).',
+                            'Belum pernah terdaftar di perguruan tinggi lain.',
+                            'Memiliki potensi akademik baik dan keterbatasan ekonomi.',
+                            'Memiliki akun KIP-Kuliah Kemendiktisaintek.',
+                            'Tidak sedang menerima beasiswa lain dari APBN/APBD.',
+                            'Terdaftar dalam DTSEN desil 1–4.',
+                            'Mendaftar melalui https://kip-kuliah.kemdiktisaintek.go.id/.',
+                            'Melengkapi formulir dan dokumen pendukung.',
+                            'Melanjutkan pendaftaran melalui sistem PMB UCA.',
+                        ],
+                    },
+                    {
+                        title: 'Tangerang Gemilang (TANGGEM)',
+                        items: [
+                            'Khusus putra-putri daerah Kabupaten Tangerang.',
+                            'Terdaftar dalam DTSEN desil 1–4.',
+                            'Terbuka bagi calon mahasiswa baru, mahasiswa aktif, dan mahasiswa semester akhir.',
+                            'Memiliki KTP/KK Kabupaten Tangerang.',
+                            'Siswa kelas 12 atau lulusan tahun berjalan.',
+                            'Usia maksimal 20 tahun.',
+                            'Mendaftar melalui https://beasiswa.tangerangkab.go.id/.',
+                            'Pelaksanaan mengikuti ketentuan Pemerintah Kabupaten Tangerang.',
+                        ],
+                    },
+                    {
+                        title: 'Corporate Social Responsibility (CSR)',
+                        items: [
+                            'Program bantuan pendidikan dari perusahaan sebagai bentuk tanggung jawab sosial dan lingkungan.',
+                            'Ketentuan dan persyaratan mengikuti kebijakan perusahaan penyelenggara.',
+                            'Mekanisme pendaftaran dan seleksi mengikuti ketentuan program CSR.',
+                        ],
+                    },
+                ],
+            },
+            {
+                title: 'Beasiswa Guru Nusantara',
+                description: 'Mencerdaskan Pendidik, Memajukan Negeri.',
+                children: [
+                    {
+                        title: 'Persyaratan dan Ketentuan',
+                        items: [
+                            'Berlaku di semua program studi kecuali Fakultas Ilmu Kesehatan dan Magister Pendidikan Agama Islam.',
+                            'Aktif bekerja sebagai guru tetap di SD/SMP/SMA/SMK/MA atau sederajat.',
+                            'Memiliki masa kerja minimal 1 tahun.',
+                            'Melampirkan SK pengangkatan sebagai guru.',
+                            'Dokumen diverifikasi oleh tim PMB.',
+                            'Hasil seleksi ditetapkan berdasarkan rekomendasi tim verifikasi.',
+                            'Pembiayaan mengikuti SK Rektor tentang Biaya Kuliah UCA.',
+                        ],
+                    },
+                ],
+            },
+            {
+                title: 'Beasiswa Insan Cendekia (Internal YIV)',
+                description:
+                    'Beasiswa bagi keluarga besar Yayasan Islamic Village.',
+                children: [
+                    {
+                        title: 'Persyaratan dan Ketentuan',
+                        items: [
+                            'Berlaku di semua program studi kecuali Fakultas Ilmu Kesehatan.',
+                            'Lulusan sekolah Yayasan Islamic Village dalam tiga tahun terakhir.',
+                            'Karyawan Yayasan Islamic Village dibuktikan dengan SK pengangkatan.',
+                            'Keluarga alumni Universitas Cendekia Abditama.',
+                            'Dokumen diverifikasi oleh tim PMB.',
+                            'Hasil seleksi ditetapkan berdasarkan rekomendasi tim verifikasi.',
+                            'Pembiayaan mengikuti SK Rektor tentang Biaya Kuliah UCA.',
+                        ],
+                    },
+                ],
+            },
+        ],
+    },
+    {
+        id: 'pindahan',
+        number: '04',
+        title: 'Jalur Pindahan',
+        description:
+            'Penerimaan mahasiswa yang melakukan perpindahan dari perguruan tinggi lain dengan membawa sejumlah SKS yang telah diperoleh.',
+        icon: ArrowLeftRight,
+        sections: [
+            {
+                title: 'Ketentuan Umum',
+                items: [
+                    'Dapat menerima mahasiswa pindahan dari program studi yang berbeda, baik dari perguruan tinggi negeri maupun swasta.',
+                    'Mahasiswa harus terdaftar di PDDIKTI dan berstatus aktif.',
+                    'Jalur pindahan tidak berlaku untuk program studi K3, Robotika dan Kecerdasan Buatan, Profesi, dan Magister Pendidikan Agama Islam.',
+                    'Ketentuan yang belum diatur dikembalikan kepada masing-masing fakultas.',
+                ],
+            },
+            {
+                title: 'Persyaratan Akademik',
+                items: [
+                    'Masih dalam batas masa studi dan tidak berstatus Drop Out (DO).',
+                    'Masa studi di perguruan tinggi asal tidak lebih dari 5 semester.',
+                    'Telah menjalani minimal 2 semester dengan IPK minimal 3,00.',
+                    'Jumlah SKS yang diperoleh minimal n × 12 SKS (n adalah jumlah semester yang ditempuh).',
+                    'Transkrip nilai tidak memiliki nilai D dan E.',
+                    'Wajib mengikuti tes yang ditentukan fakultas apabila diperlukan.',
+                ],
+            },
+            {
+                title: 'Persyaratan Administrasi',
+                items: [
+                    'Transkrip nilai akademik.',
+                    'Surat rekomendasi atau surat keterangan pindah dari perguruan tinggi/fakultas asal.',
+                    'Keterangan status terakhir mahasiswa.',
+                    'Surat akreditasi program studi dari perguruan tinggi asal.',
+                    'Bukti terdaftar di PDDIKTI berupa screenshot.',
+                    'Membayar biaya pendaftaran.',
+                ],
+            },
+        ],
+    },
+];
+
+// ========================================
+// MAIN COMPONENT
+// ========================================
+
+export default function JalurPendaftaran() {
+    const [openJalur, setOpenJalur] = useState<string | null>(null);
     return (
         <MotionConfig reducedMotion="user">
             <main className="public-theme overflow-hidden bg-background text-foreground">
-                {/* ==============================
+                {/* =================================
                     HERO SECTION
-                ============================== */}
+                ================================= */}
+
                 <section className="relative isolate overflow-hidden bg-[var(--forest)] text-white">
                     <motion.img
                         src="/gedung/DSC06345.jpg"
@@ -158,7 +493,6 @@ export default function JalurPendaftaran() {
                         }}
                     />
 
-                    {/* Overlay */}
                     <motion.div
                         className="absolute inset-0 -z-10 bg-black/75"
                         initial={{ opacity: 0 }}
@@ -166,7 +500,8 @@ export default function JalurPendaftaran() {
                         transition={{ duration: 1.2 }}
                     />
 
-                    {/* Decorative light */}
+                    <div className="absolute inset-0 -z-10 bg-heritage-pattern opacity-20" />
+
                     <motion.div
                         className="absolute -top-40 -right-40 -z-10 size-[500px] rounded-full bg-[#D8B66A]/15 blur-[100px]"
                         animate={{
@@ -179,11 +514,6 @@ export default function JalurPendaftaran() {
                             ease: 'easeInOut',
                         }}
                     />
-                    <div className="absolute inset-0 -z-10 bg-heritage-pattern opacity-20" />
-
-                    <div className="absolute -top-40 -right-40 -z-10 h-[30rem] w-[30rem] rounded-full bg-[var(--gold)]/10 blur-3xl" />
-
-                    <div className="absolute -bottom-40 -left-40 -z-10 h-[30rem] w-[30rem] rounded-full bg-white/5 blur-3xl" />
 
                     <div className="page-shell section-pad">
                         <div className="grid items-center gap-14 lg:grid-cols-[1.1fr_0.9fr]">
@@ -194,7 +524,8 @@ export default function JalurPendaftaran() {
                                 transition={{ duration: 0.7 }}
                             >
                                 <div className="inline-flex items-center gap-3 rounded-full border border-white/20 bg-white/10 px-4 py-2">
-                                    <span className="h-2 w-2 rounded-full bg-[var(--gold)]" />
+                                    <span className="size-2 rounded-full bg-[var(--gold)]" />
+
                                     <span className="text-xs font-semibold tracking-[0.16em] text-white/80 uppercase">
                                         Penerimaan Mahasiswa Baru
                                     </span>
@@ -211,7 +542,8 @@ export default function JalurPendaftaran() {
                                 <p className="mt-7 max-w-xl text-base leading-8 text-white/70 sm:text-lg">
                                     Temukan jalur penerimaan mahasiswa baru yang
                                     sesuai dengan potensi dan impianmu. Mulai
-                                    perjalanan akademikmu bersama kami.
+                                    perjalanan akademikmu bersama Universitas
+                                    Cendekia Abditama.
                                 </p>
 
                                 <div className="mt-9 flex flex-wrap gap-4">
@@ -233,10 +565,15 @@ export default function JalurPendaftaran() {
                                 </div>
                             </motion.div>
 
-                            {/* Hero Illustration */}
                             <motion.div
-                                initial={{ opacity: 0, scale: 0.9 }}
-                                animate={{ opacity: 1, scale: 1 }}
+                                initial={{
+                                    opacity: 0,
+                                    scale: 0.9,
+                                }}
+                                animate={{
+                                    opacity: 1,
+                                    scale: 1,
+                                }}
                                 transition={{
                                     duration: 0.8,
                                     delay: 0.2,
@@ -246,11 +583,9 @@ export default function JalurPendaftaran() {
                                 <div className="absolute inset-0 rotate-6 rounded-[2rem] border border-[var(--gold)]/30" />
 
                                 <div className="relative overflow-hidden rounded-[2rem] border border-white/15 bg-white/[0.06] p-8 backdrop-blur-sm sm:p-10">
-                                    <div className="absolute -top-16 -right-16 h-48 w-48 rounded-full border border-[var(--gold)]/20" />
-
                                     <div className="relative flex min-h-[19rem] flex-col justify-between">
                                         <div>
-                                            <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-[var(--gold)] text-[var(--forest)]">
+                                            <div className="flex size-16 items-center justify-center rounded-2xl bg-[var(--gold)] text-[var(--forest)]">
                                                 <GraduationCap size={34} />
                                             </div>
 
@@ -270,12 +605,13 @@ export default function JalurPendaftaran() {
                                                 <p className="text-xs text-white/50">
                                                     Mulai perjalananmu
                                                 </p>
+
                                                 <p className="mt-1 font-semibold text-[var(--gold)]">
                                                     Bersama Kami
                                                 </p>
                                             </div>
 
-                                            <div className="float-soft flex h-12 w-12 items-center justify-center rounded-full border border-[var(--gold)]/40 text-[var(--gold)]">
+                                            <div className="float-soft flex size-12 items-center justify-center rounded-full border border-[var(--gold)]/40 text-[var(--gold)]">
                                                 <ArrowUpRight size={23} />
                                             </div>
                                         </div>
@@ -286,369 +622,77 @@ export default function JalurPendaftaran() {
                     </div>
                 </section>
 
-                {/* ==============================
-                    INTRO SECTION
-                ============================== */}
                 <section className="section-pad">
                     <div className="page-shell">
-                        <motion.div
-                            initial="hidden"
-                            whileInView="visible"
-                            viewport={{ once: true }}
-                            variants={reveal}
-                            transition={{ duration: 0.6 }}
-                            className="mx-auto max-w-3xl text-center"
-                        >
-                            <span className="eyebrow text-[var(--forest)]">
-                                Pilihan Pendaftaran
-                            </span>
+                        <div>
+                            <div className="mb-10 text-center">
+                                <span className="text-sm md:text-lg font-semibold text-[var(--forest)]">
+                                    PILIHAN PENDAFTARAN
+                                </span>
 
-                            <h2 className="mt-5 text-3xl leading-tight font-[var(--font-display)] font-semibold sm:text-4xl">
-                                Setiap Impian Punya Jalannya Sendiri
-                            </h2>
+                                <h2 className="mt-3 text-3xl font-[var(--font-display)] font-semibold">
+                                    Temukan Jalur yang Tepat
+                                </h2>
 
-                            <p className="mt-5 leading-8 text-muted-foreground">
-                                Kami memberikan beberapa pilihan jalur
-                                penerimaan mahasiswa baru. Pilih kesempatan yang
-                                paling sesuai dengan latar belakang, kemampuan,
-                                dan pencapaianmu.
-                            </p>
-                        </motion.div>
-                    </div>
-                </section>
-
-                {/* ==============================
-                    JALUR PENDAFTARAN
-                ============================== */}
-                <section id="pilihan-jalur" className="scroll-mt-24 pb-24">
-                    <div className="page-shell">
-                        <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-                            {jalurPendaftaran.map((jalur, index) => {
-                                const Icon = jalur.icon;
-
-                                return (
-                                    <motion.article
-                                        key={jalur.number}
-                                        initial="hidden"
-                                        whileInView="visible"
-                                        viewport={{ once: true }}
-                                        variants={reveal}
-                                        transition={{
-                                            duration: 0.55,
-                                            delay: index * 0.12,
-                                        }}
-                                        whileHover={{ y: -7 }}
-                                        className="group flex h-full lift-card flex-col rounded-lg border border-border bg-card p-7 shadow-sm"
-                                    >
-                                        <div className="flex items-center justify-between">
-                                            <span className="text-xs font-bold tracking-[0.2em] text-muted-foreground">
-                                                JALUR {jalur.number}
-                                            </span>
-
-                                            <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-[var(--forest)] text-[var(--gold)] transition group-hover:bg-[var(--gold)] group-hover:text-[var(--forest)]">
-                                                <Icon size={25} />
-                                            </div>
-                                        </div>
-
-                                        <div className="mt-8">
-                                            <p className="text-xs font-bold tracking-[0.15em] text-[var(--gold)] uppercase">
-                                                {jalur.label}
-                                            </p>
-
-                                            <h3 className="mt-3 text-2xl font-[var(--font-display)] font-semibold text-card-foreground">
-                                                {jalur.title}
-                                            </h3>
-
-                                            <p className="mt-4 min-h-[6rem] text-sm leading-7 text-muted-foreground">
-                                                {jalur.description}
-                                            </p>
-                                        </div>
-
-                                        <div className="my-7 h-px bg-border" />
-
-                                        <div className="flex-1 space-y-4">
-                                            <p className="text-xs font-bold tracking-[0.15em] text-foreground uppercase">
-                                                Persyaratan Umum
-                                            </p>
-
-                                            {jalur.requirements.map((item) => (
-                                                <div
-                                                    key={item}
-                                                    className="flex items-start gap-3"
-                                                >
-                                                    <Check
-                                                        size={17}
-                                                        className="mt-1 shrink-0 text-[var(--forest)]"
-                                                    />
-
-                                                    <span className="text-sm leading-6 text-muted-foreground">
-                                                        {item}
-                                                    </span>
-                                                </div>
-                                            ))}
-                                        </div>
-
-                                        <Link
-                                            href={jalur.href}
-                                            className="mt-9 flex items-center justify-between rounded-md border border-[var(--forest)] px-5 py-3.5 text-sm font-bold text-[var(--forest)] transition hover:bg-[var(--forest)] hover:text-white"
-                                        >
-                                            Pilih Jalur Ini
-                                            <ArrowUpRight size={18} />
-                                        </Link>
-                                    </motion.article>
-                                );
-                            })}
-                        </div>
-                    </div>
-                </section>
-
-                {/* ==============================
-                    ALUR PENDAFTARAN
-                ============================== */}
-                <section
-                    id="alur-pendaftaran"
-                    className="scroll-mt-24 bg-[var(--surface)] section-pad"
-                >
-                    <div className="page-shell">
-                        <motion.div
-                            initial="hidden"
-                            whileInView="visible"
-                            viewport={{ once: true }}
-                            variants={reveal}
-                            transition={{ duration: 0.6 }}
-                            className="mx-auto max-w-3xl text-center"
-                        >
-                            <span className="eyebrow text-[var(--forest)]">
-                                Tahapan Pendaftaran
-                            </span>
-
-                            <h2 className="mt-5 text-3xl font-[var(--font-display)] font-semibold sm:text-4xl">
-                                Mudah, Terarah, dan Transparan
-                            </h2>
-
-                            <p className="mt-5 leading-8 text-muted-foreground">
-                                Ikuti setiap tahapan pendaftaran berikut untuk
-                                memulai perjalananmu menjadi bagian dari
-                                keluarga besar kampus kami.
-                            </p>
-                        </motion.div>
-
-                        <div className="relative mx-auto mt-16 max-w-4xl">
-                            <div className="absolute top-8 bottom-8 left-7 hidden w-px bg-[var(--forest)]/20 sm:block" />
-
-                            <div className="space-y-6">
-                                {tahapanPendaftaran.map((step, index) => {
-                                    const Icon = step.icon;
-
-                                    return (
-                                        <motion.div
-                                            key={step.number}
-                                            initial={{
-                                                opacity: 0,
-                                                x: -25,
-                                            }}
-                                            whileInView={{
-                                                opacity: 1,
-                                                x: 0,
-                                            }}
-                                            viewport={{ once: true }}
-                                            transition={{
-                                                duration: 0.5,
-                                                delay: index * 0.1,
-                                            }}
-                                            className="relative flex gap-5 sm:gap-8"
-                                        >
-                                            <div className="relative z-10 flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border border-[var(--forest)]/15 bg-background text-[var(--forest)] shadow-sm">
-                                                <Icon size={23} />
-                                            </div>
-
-                                            <div className="flex-1 rounded-lg border border-border bg-card p-5 sm:p-6">
-                                                <span className="text-xs font-bold tracking-[0.15em] text-[var(--gold)]">
-                                                    LANGKAH {step.number}
-                                                </span>
-
-                                                <h3 className="mt-2 text-lg font-bold">
-                                                    {step.title}
-                                                </h3>
-
-                                                <p className="mt-2 text-sm leading-7 text-muted-foreground">
-                                                    {step.description}
-                                                </p>
-                                            </div>
-                                        </motion.div>
-                                    );
-                                })}
+                                <p className="mt-4 leading-7 text-muted-foreground md:text-lg">
+                                    Informasi lengkap setiap jalur tersedia di
+                                    dalam menu berikut.
+                                </p>
                             </div>
-                        </div>
-                    </div>
-                </section>
 
-                {/* ==============================
-                    DOKUMEN PERSYARATAN
-                ============================== */}
-                <section className="section-pad">
-                    <div className="page-shell">
-                        <div className="grid items-center gap-12 lg:grid-cols-2">
-                            <motion.div
-                                initial="hidden"
-                                whileInView="visible"
-                                viewport={{ once: true }}
-                                variants={reveal}
-                                transition={{ duration: 0.6 }}
-                            >
-                                <span className="eyebrow text-[var(--forest)]">
-                                    Persiapan Pendaftaran
-                                </span>
-
-                                <h2 className="mt-5 text-3xl leading-tight font-[var(--font-display)] font-semibold sm:text-4xl">
-                                    Persiapkan Dokumen yang Dibutuhkan
-                                </h2>
-
-                                <p className="mt-5 leading-8 text-muted-foreground">
-                                    Sebelum melakukan pendaftaran, pastikan kamu
-                                    telah menyiapkan dokumen berikut agar proses
-                                    administrasi berjalan lebih mudah.
-                                </p>
-
-                                <div className="mt-9 space-y-5">
-                                    {dokumenPersyaratan.map((item, index) => (
-                                        <div
-                                            key={item}
-                                            className="flex items-start gap-4"
-                                        >
-                                            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--surface)] text-sm font-bold text-[var(--forest)]">
-                                                {String(index + 1).padStart(
-                                                    2,
-                                                    '0',
-                                                )}
-                                            </div>
-
-                                            <p className="pt-1 text-sm leading-6 text-foreground">
-                                                {item}
-                                            </p>
-                                        </div>
-                                    ))}
-                                </div>
-
-                                <p className="mt-8 border-l-2 border-[var(--gold)] pl-4 text-xs leading-6 text-muted-foreground">
-                                    Catatan: Persyaratan di atas merupakan
-                                    gambaran umum. Persyaratan resmi dapat
-                                    berbeda sesuai jalur yang dipilih.
-                                </p>
-                            </motion.div>
-
-                            <motion.div
-                                initial={{ opacity: 0, x: 30 }}
-                                whileInView={{ opacity: 1, x: 0 }}
-                                viewport={{ once: true }}
-                                transition={{ duration: 0.7 }}
-                                className="relative"
-                            >
-                                <div className="relative overflow-hidden rounded-xl bg-[var(--forest)] p-8 text-white sm:p-10">
-                                    <div className="absolute -top-20 -right-20 h-64 w-64 rounded-full border border-[var(--gold)]/20" />
-
-                                    <div className="absolute -top-10 -right-10 h-44 w-44 rounded-full border border-[var(--gold)]/20" />
-
-                                    <div className="relative">
-                                        <div className="flex h-16 w-16 items-center justify-center rounded-xl bg-[var(--gold)] text-[var(--forest)]">
-                                            <FileText size={30} />
-                                        </div>
-
-                                        <h3 className="mt-9 text-3xl font-[var(--font-display)] font-semibold">
-                                            Satu Persiapan,
-                                            <br />
-                                            Banyak Kesempatan.
-                                        </h3>
-
-                                        <p className="mt-5 max-w-md text-sm leading-8 text-white/70">
-                                            Persiapkan seluruh dokumen dengan
-                                            baik. Pastikan data yang kamu
-                                            berikan benar dan sesuai dengan
-                                            dokumen asli.
-                                        </p>
-
-                                        <div className="mt-9 flex items-center gap-3 border-t border-white/15 pt-6">
-                                            <CheckCircle2
-                                                size={21}
-                                                className="shrink-0 text-[var(--gold)]"
-                                            />
-
-                                            <span className="text-sm text-white/80">
-                                                Periksa kembali sebelum mengirim
-                                                formulir.
-                                            </span>
-                                        </div>
-                                    </div>
-                                </div>
-                            </motion.div>
-                        </div>
-                    </div>
-                </section>
-
-                {/* ==============================
-                    FAQ SECTION
-                ============================== */}
-                <section className="bg-[var(--surface)] section-pad">
-                    <div className="page-shell">
-                        <div className="mx-auto max-w-3xl">
-                            <motion.div
-                                initial="hidden"
-                                whileInView="visible"
-                                viewport={{ once: true }}
-                                variants={reveal}
-                                transition={{ duration: 0.6 }}
-                                className="text-center"
-                            >
-                                <span className="eyebrow text-[var(--forest)]">
-                                    Pusat Informasi
-                                </span>
-
-                                <h2 className="mt-5 text-3xl font-[var(--font-display)] font-semibold sm:text-4xl">
-                                    Pertanyaan yang Sering Diajukan
-                                </h2>
-
-                                <p className="mt-5 leading-8 text-muted-foreground">
-                                    Masih memiliki pertanyaan seputar penerimaan
-                                    mahasiswa baru? Temukan jawabannya di sini.
-                                </p>
-                            </motion.div>
-
-                            <div className="mt-12 space-y-4">
-                                {faqs.map((faq, index) => {
-                                    const isOpen = openFaq === index;
+                            <div className="space-y-4">
+                                {jalurPendaftaran.map((jalur) => {
+                                    const Icon = jalur.icon;
+                                    const isOpen = openJalur === jalur.id;
 
                                     return (
-                                        <div
-                                            key={faq.question}
-                                            className="overflow-hidden rounded-lg border border-border bg-card"
+                                        <motion.article
+                                            key={jalur.id}
+                                            layout
+                                            className={`overflow-hidden rounded-xl border bg-card transition-colors ${
+                                                isOpen
+                                                    ? 'border-[var(--forest)]/40 shadow-md'
+                                                    : 'border-border'
+                                            }`}
                                         >
                                             <button
                                                 type="button"
                                                 onClick={() =>
-                                                    setOpenFaq(
-                                                        isOpen ? null : index,
+                                                    setOpenJalur(
+                                                        isOpen
+                                                            ? null
+                                                            : jalur.id,
                                                     )
                                                 }
                                                 aria-expanded={isOpen}
-                                                className="flex w-full items-center justify-between gap-5 p-5 text-left sm:p-6"
+                                                className="flex w-full items-center gap-5 p-5 text-left sm:p-7"
                                             >
-                                                <span className="text-sm font-semibold sm:text-base">
-                                                    {faq.question}
-                                                </span>
+                                                <div className="flex size-14 shrink-0 items-center justify-center rounded-xl bg-[var(--forest)] text-[var(--gold)]">
+                                                    <Icon size={25} />
+                                                </div>
 
-                                                <motion.span
-                                                    animate={{
-                                                        rotate: isOpen
-                                                            ? 180
-                                                            : 0,
-                                                    }}
-                                                    transition={{
-                                                        duration: 0.25,
-                                                    }}
-                                                    className="shrink-0 text-[var(--forest)]"
-                                                >
-                                                    <ChevronDown size={20} />
-                                                </motion.span>
+                                                <div className="min-w-0 flex-1">
+                                                    <span className="text-xs font-bold tracking-widest text-[var(--gold)]">
+                                                        JALUR {jalur.number}
+                                                    </span>
+
+                                                    <h3 className="mt-1 text-lg font-semibold sm:text-xl">
+                                                        {jalur.title}
+                                                    </h3>
+
+                                                    <p className="mt-2 text-sm leading-6 text-muted-foreground">
+                                                        {jalur.description}
+                                                    </p>
+                                                </div>
+
+                                                <ChevronDown
+                                                    size={22}
+                                                    className={`shrink-0 text-[var(--forest)] transition-transform duration-300 ${
+                                                        isOpen
+                                                            ? 'rotate-180'
+                                                            : ''
+                                                    }`}
+                                                />
                                             </button>
 
                                             <AnimatePresence initial={false}>
@@ -667,17 +711,62 @@ export default function JalurPendaftaran() {
                                                             opacity: 0,
                                                         }}
                                                         transition={{
-                                                            duration: 0.25,
+                                                            duration: 0.3,
                                                         }}
                                                         className="overflow-hidden"
                                                     >
-                                                        <p className="px-5 pb-6 text-sm leading-7 text-muted-foreground sm:px-6">
-                                                            {faq.answer}
-                                                        </p>
+                                                        <div className="border-t border-border bg-[var(--surface)] px-5 py-5 sm:px-7">
+                                                            {jalur.sections && (
+                                                                <div className="divide-y-0">
+                                                                    {jalur.sections.map(
+                                                                        (
+                                                                            section,
+                                                                        ) => (
+                                                                            <DetailSection
+                                                                                key={
+                                                                                    section.title
+                                                                                }
+                                                                                title={
+                                                                                    section.title
+                                                                                }
+                                                                                items={
+                                                                                    section.items
+                                                                                }
+                                                                            />
+                                                                        ),
+                                                                    )}
+                                                                </div>
+                                                            )}
+
+                                                            {jalur.children && (
+                                                                <div className="space-y-4">
+                                                                    {jalur.children.map(
+                                                                        (
+                                                                            group,
+                                                                        ) => (
+                                                                            <ScholarshipGroup
+                                                                                key={
+                                                                                    group.title
+                                                                                }
+                                                                                title={
+                                                                                    group.title
+                                                                                }
+                                                                                description={
+                                                                                    group.description
+                                                                                }
+                                                                                children={
+                                                                                    group.children
+                                                                                }
+                                                                            />
+                                                                        ),
+                                                                    )}
+                                                                </div>
+                                                            )}
+                                                        </div>
                                                     </motion.div>
                                                 )}
                                             </AnimatePresence>
-                                        </div>
+                                        </motion.article>
                                     );
                                 })}
                             </div>
@@ -685,21 +774,127 @@ export default function JalurPendaftaran() {
                     </div>
                 </section>
 
-                {/* ==============================
+                {/* =================================
+                    GENERAL DOCUMENTS
+                ================================= */}
+
+                <section className="bg-[var(--surface)] section-pad">
+                    <div className="page-shell">
+                        <div className="grid items-center gap-12 lg:grid-cols-2">
+                            <motion.div
+                                initial="hidden"
+                                whileInView="visible"
+                                viewport={{ once: true }}
+                                variants={reveal}
+                                transition={{ duration: 0.6 }}
+                            >
+                                <span className="eyebrow text-[var(--forest)]">
+                                    Persiapan Pendaftaran
+                                </span>
+
+                                <h2 className="mt-5 text-3xl leading-tight font-[var(--font-display)] font-semibold sm:text-4xl">
+                                    Persiapkan Dokumen Pendaftaranmu
+                                </h2>
+
+                                <p className="mt-5 leading-8 text-muted-foreground">
+                                    Pastikan seluruh dokumen persyaratan telah
+                                    dipersiapkan sebelum melakukan pendaftaran.
+                                    Dokumen tambahan dapat berbeda sesuai dengan
+                                    jalur penerimaan yang dipilih.
+                                </p>
+
+                                <div className="mt-8 space-y-4">
+                                    {[
+                                        'Ijazah terakhir atau Surat Keterangan Lulus (SKL).',
+                                        'Kartu Tanda Penduduk (KTP) atau identitas diri.',
+                                        'Kartu Keluarga (KK).',
+                                        'Pas foto terbaru.',
+                                        'Dokumen tambahan sesuai jalur pendaftaran.',
+                                    ].map((item) => (
+                                        <div
+                                            key={item}
+                                            className="flex items-start gap-3"
+                                        >
+                                            <div className="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full bg-[var(--forest)]/10 text-[var(--forest)]">
+                                                <Check size={15} />
+                                            </div>
+
+                                            <span className="text-sm leading-7 text-muted-foreground">
+                                                {item}
+                                            </span>
+                                        </div>
+                                    ))}
+                                </div>
+                            </motion.div>
+
+                            <motion.div
+                                initial={{
+                                    opacity: 0,
+                                    x: 30,
+                                }}
+                                whileInView={{
+                                    opacity: 1,
+                                    x: 0,
+                                }}
+                                viewport={{ once: true }}
+                                transition={{ duration: 0.7 }}
+                                className="relative"
+                            >
+                                <div className="absolute -inset-4 rounded-xl bg-[var(--forest)]/5" />
+
+                                <div className="relative rounded-xl border border-border bg-card p-8 shadow-sm sm:p-10">
+                                    <div className="flex size-16 items-center justify-center rounded-2xl bg-[var(--forest)] text-[var(--gold)]">
+                                        <FileText size={32} />
+                                    </div>
+
+                                    <h3 className="mt-7 text-2xl font-[var(--font-display)] font-semibold">
+                                        Lengkapi Persyaratanmu
+                                    </h3>
+
+                                    <p className="mt-4 text-sm leading-7 text-muted-foreground">
+                                        Seluruh dokumen dapat diunggah melalui
+                                        sistem pendaftaran online setelah calon
+                                        mahasiswa berhasil membuat akun dan
+                                        melengkapi data pendaftaran.
+                                    </p>
+
+                                    <a
+                                        href="https://uca.ecampuz.com/eadmisi/"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="mt-8 inline-flex items-center gap-3 font-bold text-[var(--forest)] transition hover:text-[var(--gold)]"
+                                    >
+                                        Kunjungi Sistem PMB
+                                        <ArrowUpRight size={18} />
+                                    </a>
+                                </div>
+                            </motion.div>
+                        </div>
+                    </div>
+                </section>
+
+                {/* =================================
                     CTA SECTION
-                ============================== */}
+                ================================= */}
+
                 <section className="section-pad">
                     <div className="page-shell">
                         <motion.div
-                            initial={{ opacity: 0, y: 25 }}
-                            whileInView={{ opacity: 1, y: 0 }}
+                            initial={{
+                                opacity: 0,
+                                y: 25,
+                            }}
+                            whileInView={{
+                                opacity: 1,
+                                y: 0,
+                            }}
                             viewport={{ once: true }}
                             transition={{ duration: 0.6 }}
                             className="relative overflow-hidden rounded-xl bg-[var(--forest)] px-6 py-16 text-center text-white sm:px-12 sm:py-20"
                         >
                             <div className="absolute inset-0 bg-heritage-pattern opacity-20" />
 
-                            <div className="absolute -top-20 -right-20 h-64 w-64 rounded-full bg-[var(--gold)]/10 blur-3xl" />
+                            <div className="absolute -top-20 -right-20 size-64 rounded-full bg-[var(--gold)]/10 blur-3xl" />
 
                             <div className="relative mx-auto max-w-2xl">
                                 <span className="eyebrow text-[var(--gold)]">
@@ -715,25 +910,28 @@ export default function JalurPendaftaran() {
                                 <p className="mt-6 text-sm leading-8 text-white/70 sm:text-base">
                                     Jangan lewatkan kesempatan untuk melanjutkan
                                     pendidikan dan mengembangkan potensi dirimu.
-                                    Mulai langkah pertamamu bersama kami.
+                                    Mulai langkah pertamamu bersama Universitas
+                                    Cendekia Abditama.
                                 </p>
 
                                 <div className="mt-9 flex flex-wrap justify-center gap-4">
-                                    <Link
-                                        href="/pmb/daftar"
+                                    <a
+                                        href="https://uca.ecampuz.com/eadmisi/"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
                                         className="inline-flex items-center gap-3 rounded-md bg-[var(--gold)] px-7 py-3.5 text-sm font-bold text-[var(--forest)] transition hover:bg-white"
                                     >
                                         Daftar Sekarang
                                         <ArrowRight size={18} />
-                                    </Link>
+                                    </a>
 
-                                    <a
+                                    <Link
                                         href="/kontak"
                                         className="inline-flex items-center gap-3 rounded-md border border-white/30 px-7 py-3.5 text-sm font-semibold text-white transition hover:bg-white/10"
                                     >
                                         <MessageCircle size={18} />
                                         Hubungi Kami
-                                    </a>
+                                    </Link>
                                 </div>
                             </div>
                         </motion.div>

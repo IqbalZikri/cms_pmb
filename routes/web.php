@@ -4,21 +4,23 @@ use App\Http\Controllers\BeasiswaController;
 use App\Http\Controllers\BerandaController;
 use App\Http\Controllers\BeritaController;
 use App\Http\Controllers\BiayaKuliahController;
+use App\Http\Controllers\BrosurController;
 use App\Http\Controllers\FakultasController;
 use App\Http\Controllers\JalurPendaftaranController;
 use App\Http\Controllers\KategoriController;
 use App\Http\Controllers\KontakController;
 use App\Http\Controllers\PanduanPendaftaranController;
 use App\Http\Controllers\ProdiController;
+use App\Http\Controllers\ProgramAkademikController;
 use App\Http\Controllers\SiteSettingsController;
 use App\Http\Controllers\TahapRegistrasiController;
 use Illuminate\Support\Facades\Route;
 
 // Route::inertia('/', 'welcome')->name('home');
 Route::get('/', [BerandaController::class, 'index'])->name('home');
-Route::get('/program-studi', [ProdiController::class, 'public'])->name('prodi.public');
+Route::get('/list_fakultas', [FakultasController::class, 'public'])->name('fakultas.public');
 Route::get('/jalur-pendaftaran', [JalurPendaftaranController::class, 'public'])->name('jalurPendaftaran.public');
-Route::get('/biaya-kuliah', [BiayaKuliahController::class, 'public'])->name('biayaKuliah.public');
+Route::get('/biaya_kuliah', [BiayaKuliahController::class, 'public'])->name('biayaKuliah.public');
 Route::get('/beasiswa', [BeasiswaController::class, 'public'])->name('beasiswa.public');
 Route::get('/panduan', [PanduanPendaftaranController::class, 'public'])->name('panduan.public');
 Route::inertia('/faq', 'public/faq')->name('faq.public');
@@ -28,13 +30,19 @@ Route::get('/kontak', [KontakController::class, 'index'])->name('kontak.public')
 Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
     Route::inertia('dashboard', 'admin/dashboard')->name('dashboard');
 
+    Route::resource('program-akademik', ProgramAkademikController::class)->only('index', 'store', 'update', 'destroy');
+
     Route::resource('fakultas', FakultasController::class)->parameters([
         'fakultas' => 'fakultas'
     ])->only('index', 'store', 'update', 'destroy');
 
-    Route::resource('prodi', ProdiController::class)->only('index', 'store', 'update', 'destroy');
+    Route::resource('prodi', ProdiController::class);
 
     Route::resource('jalur-pendaftaran', JalurPendaftaranController::class)->only('index', 'store', 'update', 'destroy');
+
+    Route::resource('beasiswa', BeasiswaController::class);
+
+    Route::resource('brosur', BrosurController::class);
 
     Route::resource('tahap-registrasi', TahapRegistrasiController::class)->only('index', 'store');
 

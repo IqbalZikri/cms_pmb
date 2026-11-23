@@ -18,6 +18,7 @@ export interface FormFieldConfig {
     options?: { label: string; value: string }[]; // untuk type "radio" dan "select"
     placeholder?: string;
     accept?: string; // khusus type "file", contoh: "image/*"
+    small?: string;
 }
 
 interface FormFieldsProps {
@@ -64,6 +65,7 @@ export default function FormFields({ fields, errors, defaults = {} }: FormFields
                                 const hasOptions = (item.options?.length ?? 0) > 0;
 
                                 return (
+                                    <>
                                     <Select
                                         name={item.name}
                                         defaultValue={defaultValue}
@@ -87,6 +89,10 @@ export default function FormFields({ fields, errors, defaults = {} }: FormFields
                                             ))}
                                         </SelectContent>
                                     </Select>
+                                    {item.small && (
+                                        <small>{item.small}</small>
+                                    )}
+                                    </>
                                 );
                             })()
                         ) : isFile ? (
@@ -105,15 +111,6 @@ export default function FormFields({ fields, errors, defaults = {} }: FormFields
                                 required={item.required}
                                 placeholder={item.placeholder}
                                 defaultValue={item.type === "password" ? undefined : defaultValue}
-                            />
-                        )}
-
-                        {/* Tampilkan file lama (khusus edit) di luar input file */}
-                        {isFile && defaultValue && (
-                            <img
-                                src={`/storage/${defaultValue.replace(/^\/+/, "")}`}
-                                alt={item.label}
-                                className="h-[200px] rounded-md border object-contain"
                             />
                         )}
 

@@ -13,6 +13,9 @@ return new class extends Migration
     {
         Schema::create('beasiswas', function (Blueprint $table) {
             $table->id();
+            $table->string('nm_beasiswa');
+            $table->string('nm_kategori');
+            $table->text('deskripsi');
             $table->timestamps();
         });
     }

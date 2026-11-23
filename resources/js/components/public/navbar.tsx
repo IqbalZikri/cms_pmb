@@ -1,103 +1,143 @@
-import { Link, usePage } from "@inertiajs/react";
-import { ChevronDown, Mail, Menu, X } from "lucide-react";
-import { useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
-import { Button } from "../ui/button";
-import { login } from "@/routes";
+import { Link, usePage } from '@inertiajs/react';
+import { ChevronDown, Menu, X } from 'lucide-react';
+import { useState } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
+import { Button } from '../ui/button';
+import {
+    DropdownMenu,
+    DropdownMenuContent,
+    DropdownMenuItem,
+    DropdownMenuTrigger,
+} from '../ui/dropdown-menu';
+import fakultasUrl from '@/routes/fakultas';
+import jalurPendaftaran from '@/routes/jalurPendaftaran';
+import biayaKuliah from '@/routes/biayaKuliah';
+import beasiswa from '@/routes/beasiswa';
+import panduan from '@/routes/panduan';
+import faq from '@/routes/faq';
+import brosur from '@/routes/brosur';
+import kontak from '@/routes/kontak';
+import HoverDropdown from './HoverDropdown';
 
-const mainLinks = [
-    { label: "Beranda", href: "/" },
-    { label: "Program Studi", href: "/program-studi" },
-    { label: "Jalur Pendaftaran", href: "/jalur-pendaftaran" },
-    { label: "Biaya Kuliah", href: "/biaya-kuliah" },
-    { label: "Beasiswa", href: "/beasiswa" },
-    { label: "Panduan Pendaftaran", href: "/panduan" },
-    { label: "FAQ", href: "/faq" },
-    { label: "Brosur", href: "/brosur" },
-    { label: "Kontak", href: "/kontak" },
-] as const;
+const berandaLink = { label: 'Beranda', href: '/' };
+
+const navGroups = [
+    {
+        label: 'Akademik',
+        items: [
+            { label: 'Fakultas', href: fakultasUrl.public.url() },
+        ],
+    },
+    {
+        label: 'Pendaftaran',
+        items: [
+            { label: 'Jalur Pendaftaran', href: jalurPendaftaran.public.url() },
+            { label: 'Biaya Kuliah', href: biayaKuliah.public.url() },
+            { label: 'Beasiswa', href: beasiswa.public.url() },
+        ],
+    },
+    {
+        label: 'Unduhan',
+        items: [
+            { label: 'Brosur', href: brosur.public.url() },
+            { label: 'Panduan Pendaftaran', href: panduan.public.url() },
+        ]
+    },
+    {
+        label: 'Bantuan',
+        items: [
+            { label: 'FAQ', href: faq.public.url() },
+            { label: 'Kontak', href: kontak.public.url() },
+        ],
+    },
+];
+
+const LOGIN_URL = 'https://uca.ecampuz.com/eadmisi/';
 
 export default function NavbarPublic() {
     const [open, setOpen] = useState(false);
+    const [openGroup, setOpenGroup] = useState<string | null>(null);
 
-    // url dari Inertia, mis. "/berita/judul-berita?page=2"
     const { url } = usePage();
-    const path = url.split("?")[0];
+    const path = url.split('?')[0];
 
     const isActive = (href: string) =>
-        href === "/"
-            ? path === "/"
+        href === '/'
+            ? path === '/'
             : path === href || path.startsWith(`${href}/`);
 
-    const [beranda, ...otherLinks] = mainLinks;
+    const isGroupActive = (items: { href: string }[]) =>
+        items.some((item) => isActive(item.href));
+
     const closeMenu = () => {
         setOpen(false);
+        setOpenGroup(null);
     };
 
     return (
         <header className="sticky top-0 z-50 border-b border-border/70 bg-background/95 backdrop-blur-xl">
-            <div className="page-shell flex h-20 items-center justify-between">
+            <div className="page-shell flex md:h-30 items-center justify-between">
                 <Link
                     href="/"
                     className="flex min-w-0 items-center gap-3"
-                    aria-label="LPPM UCA - Beranda"
+                    aria-label="PMB UCA - Beranda"
                 >
                     <img
                         src="/logo_uca.jpg"
                         alt="Logo Universitas Cendekia Abditama"
-                        className="h-14 w-14 shrink-0 object-contain"
+                        className="max-w-[100px] w-[70px] md:w-[100px] shrink-0 object-contain"
                     />
                     <div className="min-w-0 border-l border-border pl-3">
-                        <strong className="block font-display text-xl leading-none text-muted-foreground">
-                            Penerimaan Mahasiswa Baru
+                        <strong className="font-light block text-xl md:text-3xl leading-none text-[#0f7134] text-shadow-lg/10">
+                            Penerimaan
+                            <br />
+                             Mahasiswa Baru
                         </strong>
-                        <span className="mt-1 block truncate text-[11px] font-semibold uppercase tracking-widest text-muted-foreground">
-                            Universitas Cendekia Abditama
-                        </span>
                     </div>
                 </Link>
 
                 {/* Desktop nav */}
                 <nav
-                    className="hidden items-center gap-1 lg:flex"
+                    className="hidden items-center gap-1 lg:flex "
                     aria-label="Navigasi utama"
                 >
                     <Link
-                        href={beranda.href}
-                        className={`nav-link ${isActive(beranda.href) ? "nav-link-active" : ""}`}
+                        href={berandaLink.href}
+                        className={`nav-link text-xl ${isActive(berandaLink.href) ? 'nav-link-active' : ''}`}
                         aria-current={
-                            isActive(beranda.href) ? "page" : undefined
+                            isActive(berandaLink.href) ? 'page' : undefined
                         }
                         viewTransition
                     >
-                        {beranda.label}
+                        {berandaLink.label}
                     </Link>
 
-                    {otherLinks.map((item) => (
-                        <Link
-                            key={item.href}
-                            href={item.href}
-                            className={`nav-link ${isActive(item.href) ? "nav-link-active" : ""}`}
-                            aria-current={
-                                isActive(item.href) ? "page" : undefined
-                            }
-                            viewTransition
-                        >
-                            {item.label}
-                        </Link>
+                    {navGroups.map((group) => (
+                        <HoverDropdown
+                            key={group.label}
+                            label={group.label}
+                            items={group.items}
+                            isActive={isActive}
+                        />
                     ))}
 
-                    <Link href="https://pmb.uca.ac.id/app" target="__blank" viewTransition>
-                        <Button variant={"default"}>Login</Button>
-                    </Link>
+                    <Button asChild className="ml-2 text-xl p-[25px]">
+                        <a
+                            href={LOGIN_URL}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            Login
+                        </a>
+                    </Button>
                 </nav>
 
                 <Button
                     size="icon"
                     variant="ghost"
                     className="lg:hidden"
-                    onClick={() => setOpen((v) => !v)}
-                    aria-label={open ? "Tutup menu" : "Buka menu"}
+                    onClick={() => (open ? closeMenu() : setOpen(true))}
+                    aria-label={open ? 'Tutup menu' : 'Buka menu'}
                     aria-expanded={open}
                 >
                     {open ? <X /> : <Menu />}
@@ -109,31 +149,92 @@ export default function NavbarPublic() {
                 {open && (
                     <motion.nav
                         initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: "auto", opacity: 1 }}
+                        animate={{ height: 'auto', opacity: 1 }}
                         exit={{ height: 0, opacity: 0 }}
                         className="overflow-hidden border-t bg-background lg:hidden"
                     >
                         <div className="page-shell space-y-1 py-4">
                             <Link
-                                href={beranda.href}
+                                href={berandaLink.href}
                                 onClick={closeMenu}
-                                className={`mobile-link ${isActive(beranda.href) ? "mobile-link-active" : ""}`}
+                                className={`mobile-link ${isActive(berandaLink.href) ? 'mobile-link-active' : ''}`}
                                 viewTransition
                             >
-                                {beranda.label}
+                                {berandaLink.label}
                             </Link>
 
-                            {otherLinks.map((item) => (
-                                <Link
-                                    key={item.href}
-                                    href={item.href}
-                                    onClick={closeMenu}
-                                    className={`mobile-link ${isActive(item.href) ? "mobile-link-active" : ""}`}
-                                    viewTransition
+                            {navGroups.map((group) => {
+                                const expanded = openGroup === group.label;
+                                return (
+                                    <div key={group.label}>
+                                        <button
+                                            type="button"
+                                            onClick={() =>
+                                                setOpenGroup(
+                                                    expanded
+                                                        ? null
+                                                        : group.label,
+                                                )
+                                            }
+                                            aria-expanded={expanded}
+                                            className={`mobile-link flex w-full items-center justify-between ${
+                                                isGroupActive(group.items)
+                                                    ? 'mobile-link-active'
+                                                    : ''
+                                            }`}
+                                        >
+                                            {group.label}
+                                            <ChevronDown
+                                                className={`h-4 w-4 transition-transform duration-200 ${
+                                                    expanded ? 'rotate-180' : ''
+                                                }`}
+                                            />
+                                        </button>
+
+                                        <AnimatePresence initial={false}>
+                                            {expanded && (
+                                                <motion.div
+                                                    initial={{
+                                                        height: 0,
+                                                        opacity: 0,
+                                                    }}
+                                                    animate={{
+                                                        height: 'auto',
+                                                        opacity: 1,
+                                                    }}
+                                                    exit={{
+                                                        height: 0,
+                                                        opacity: 0,
+                                                    }}
+                                                    className="ml-3 overflow-hidden border-l border-border pl-3"
+                                                >
+                                                    {group.items.map((item) => (
+                                                        <Link
+                                                            key={item.href}
+                                                            href={item.href}
+                                                            onClick={closeMenu}
+                                                            className={`mobile-link ${isActive(item.href) ? 'mobile-link-active' : ''}`}
+                                                            viewTransition
+                                                        >
+                                                            {item.label}
+                                                        </Link>
+                                                    ))}
+                                                </motion.div>
+                                            )}
+                                        </AnimatePresence>
+                                    </div>
+                                );
+                            })}
+
+                            <Button asChild className="mt-3 w-full">
+                                <a
+                                    href={LOGIN_URL}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
                                 >
-                                    {item.label}
-                                </Link>
-                            ))}
+                                    Login
+                                </a>
+                            </Button>
                         </div>
                     </motion.nav>
                 )}

@@ -23,11 +23,11 @@ class ProdiController extends Controller
         ]);
     }
 
-    public function public()
+    public function create()
     {
-        $prodis = Prodi::with('fakultas')->get();
-        return Inertia::render('public/prodi', [
-            'prodis' => $prodis
+        $fakultas = Fakultas::get();
+        return Inertia::render('admin/prodi/create', [
+            'fakultas' => $fakultas
         ]);
     }
 
@@ -40,20 +40,23 @@ class ProdiController extends Controller
             'fakultas_id' => 'required',
             'nm_prodi' => 'required',
             'jenjang' => 'required',
-            'deskripsi' => 'required',
             'akreditasi' => 'required',
+            'tersedia_reguler' => 'required',
+            'tersedia_rpl' => 'required',
         ], [
             'fakultas_id.required' => 'Pilih salah satu fakultas',
             'nm_prodi.required' => 'Nama prodi wajib diisi',
             'jenjang.required' => 'Pilih salah satu jenjang',
             'deskripsi.required' => 'Deskripsi wajib diisi',
             'akreditasi.required' => 'Akreditasi wajib diisi',
+            'tersedia_reguler.required' => 'Pilih salah satu',
+            'tersedia_rpl.required' => 'Pilih salah satu',
         ]);
 
         try {
             Prodi::create($validated);
 
-            return back()->with('success', 'Berhasil menambahkan prodi baru');
+            return to_route('admin.prodi.index')->with('success', 'Berhasil menambahkan prodi');
         } catch (\Throwable $th) {
             Log::info($th->getMessage());
             return back()->with('error', 'Terjadi Kesalahan');
@@ -69,20 +72,23 @@ class ProdiController extends Controller
             'fakultas_id' => 'required',
             'nm_prodi' => 'required',
             'jenjang' => 'required',
-            'deskripsi' => 'required',
             'akreditasi' => 'required',
+            'tersedia_reguler' => 'required',
+            'tersedia_rpl' => 'required',
         ], [
             'fakultas_id.required' => 'Pilih salah satu fakultas',
             'nm_prodi.required' => 'Nama prodi wajib diisi',
             'jenjang.required' => 'Pilih salah satu jenjang',
             'deskripsi.required' => 'Deskripsi wajib diisi',
             'akreditasi.required' => 'Akreditasi wajib diisi',
+            'tersedia_reguler.required' => 'Pilih salah satu',
+            'tersedia_rpl.required' => 'Pilih salah satu',
         ]);
 
         try {
             $prodi->update($validated);
 
-            return back()->with('success', 'Berhasil mengedit prodi');
+            return to_route('admin.prodi.index')->with('success', 'Berhasil mengedit prodi');
         } catch (\Throwable $th) {
             Log::info($th->getMessage());
             return back()->with('error', 'Terjadi Kesalahan');

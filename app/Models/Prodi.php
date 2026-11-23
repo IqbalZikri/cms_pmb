@@ -10,9 +10,9 @@ class Prodi extends Model
         'fakultas_id',
         'nm_prodi',
         'jenjang',
-        'deskripsi',
         'akreditasi',
-        'url',
+        'tersedia_reguler',
+        'tersedia_rpl',
     ];
 
     public function fakultas(){

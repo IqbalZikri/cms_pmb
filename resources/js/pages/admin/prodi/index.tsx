@@ -7,7 +7,16 @@ import {
     CardHeader,
     CardTitle,
 } from '@/components/ui/card';
-import { Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
+import {
+    Dialog,
+    DialogClose,
+    DialogContent,
+    DialogDescription,
+    DialogFooter,
+    DialogHeader,
+    DialogTitle,
+    DialogTrigger,
+} from '@/components/ui/dialog';
 import DialogCreate, {
     DialogDelete,
     DialogEdit,
@@ -24,11 +33,11 @@ import {
     TableRow,
 } from '@/components/ui/table';
 import { Textarea } from '@/components/ui/textarea';
-import { destroy, store, update } from '@/routes/admin/prodi';
+import { create, destroy, store, update } from '@/routes/admin/prodi';
 import { Fakultas } from '@/types/fakultas';
 import { Prodi } from '@/types/prodi';
-import { Head } from '@inertiajs/react';
-import { BookOpen, Eye } from 'lucide-react';
+import { Head, Link } from '@inertiajs/react';
+import { BookOpen, Eye, Plus } from 'lucide-react';
 import { useState } from 'react';
 
 interface Props {
@@ -50,6 +59,7 @@ export default function Index({ prodi, fakultas }: Props) {
                 label: f.nm_fakultas,
                 value: String(f.id),
             })),
+            small: `Klik link ini untuk menambahkan fakultas. `,
         },
         {
             label: 'Nama Program Studi',
@@ -70,12 +80,6 @@ export default function Index({ prodi, fakultas }: Props) {
             ],
         },
         {
-            label: 'Deskripsi',
-            name: 'deskripsi',
-            required: true,
-            placeholder: 'Deskripsi Program Studi',
-        },
-        {
             label: 'Akreditasi',
             name: 'akreditasi',
             required: true,
@@ -87,9 +91,24 @@ export default function Index({ prodi, fakultas }: Props) {
             ],
         },
         {
-            label: 'Url',
-            name: 'url',
-            placeholder: 'Web Program Studi',
+            label: 'Tersedia Reguler',
+            name: 'tersedia_reguler',
+            required: true,
+            type: 'select',
+            options: [
+                { label: 'Tersedia', value: '1' },
+                { label: 'Tidak Tersedia', value: '0' },
+            ],
+        },
+        {
+            label: 'Tersedia RPL',
+            name: 'tersedia_rpl',
+            required: true,
+            type: 'select',
+            options: [
+                { label: 'Tersedia', value: '1' },
+                { label: 'Tidak Tersedia', value: '0' },
+            ],
         },
     ];
 
@@ -102,11 +121,12 @@ export default function Index({ prodi, fakultas }: Props) {
                         title="Program Studi"
                         description="Semua data program studi"
                     />
-                    <DialogCreate
-                        actionUrl={store().url}
-                        form={form}
-                        title="Program Studi"
-                    />
+                    <Link href={create()} viewTransition>
+                        <Button>
+                            <Plus />
+                            Tambah
+                        </Button>
+                    </Link>
                 </div>
                 <Card>
                     <CardHeader>
@@ -151,9 +171,6 @@ export default function Index({ prodi, fakultas }: Props) {
                                                 {item.akreditasi}
                                             </TableCell>
                                             <TableCell>
-                                                {item.url ?? '-'}
-                                            </TableCell>
-                                            <TableCell>
                                                 <div className="flex gap-2">
                                                     <DialogEdit
                                                         actionUrl={
@@ -167,68 +184,137 @@ export default function Index({ prodi, fakultas }: Props) {
                                                     />
 
                                                     <Dialog>
-                                                            <DialogTrigger asChild>
-                                                                <Button variant="outline">
-                                                                    <Eye  />
-                                                                </Button>
-                                                            </DialogTrigger>
+                                                        <DialogTrigger asChild>
+                                                            <Button variant="outline">
+                                                                <Eye />
+                                                            </Button>
+                                                        </DialogTrigger>
 
-                                                            <DialogContent className="sm:max-w-lg">
-                                                                <DialogHeader>
-                                                                    <DialogTitle>Detail Program Studi</DialogTitle>
-                                                                    <DialogDescription>
-                                                                        Informasi lengkap program studi Universitas Cendekia Abditama.
-                                                                    </DialogDescription>
-                                                                </DialogHeader>
+                                                        <DialogContent className="sm:max-w-lg">
+                                                            <DialogHeader>
+                                                                <DialogTitle>
+                                                                    Detail
+                                                                    Program
+                                                                    Studi
+                                                                </DialogTitle>
+                                                                <DialogDescription>
+                                                                    Informasi
+                                                                    lengkap
+                                                                    program
+                                                                    studi
+                                                                    Universitas
+                                                                    Cendekia
+                                                                    Abditama.
+                                                                </DialogDescription>
+                                                            </DialogHeader>
 
-                                                                <div className="space-y-4">
+                                                            <div className="space-y-4">
+                                                                <div className="space-y-1">
+                                                                    <Label>
+                                                                        Fakultas
+                                                                    </Label>
+                                                                    <Input
+                                                                        value={
+                                                                            item
+                                                                                .fakultas
+                                                                                ?.nm_fakultas ??
+                                                                            '-'
+                                                                        }
+                                                                        readOnly
+                                                                    />
+                                                                </div>
+
+                                                                <div className="space-y-1">
+                                                                    <Label>
+                                                                        Nama
+                                                                        Program
+                                                                        Studi
+                                                                    </Label>
+                                                                    <Input
+                                                                        value={
+                                                                            item.nm_prodi ??
+                                                                            '-'
+                                                                        }
+                                                                        readOnly
+                                                                    />
+                                                                </div>
+
+                                                                <div className="grid grid-cols-2 gap-4">
                                                                     <div className="space-y-1">
-                                                                        <Label>Fakultas</Label>
+                                                                        <Label>
+                                                                            Jenjang
+                                                                        </Label>
                                                                         <Input
-                                                                            value={item.fakultas?.nm_fakultas ?? '-'}
+                                                                            value={
+                                                                                item.jenjang ??
+                                                                                '-'
+                                                                            }
                                                                             readOnly
                                                                         />
                                                                     </div>
 
                                                                     <div className="space-y-1">
-                                                                        <Label>Nama Program Studi</Label>
-                                                                        <Input value={item.nm_prodi ?? '-'} readOnly />
-                                                                    </div>
-
-                                                                    <div className="grid grid-cols-2 gap-4">
-                                                                        <div className="space-y-1">
-                                                                            <Label>Jenjang</Label>
-                                                                            <Input value={item.jenjang ?? '-'} readOnly />
-                                                                        </div>
-
-                                                                        <div className="space-y-1">
-                                                                            <Label>Akreditasi</Label>
-                                                                            <Input value={item.akreditasi ?? '-'} readOnly />
-                                                                        </div>
-                                                                    </div>
-
-                                                                    <div className="space-y-1">
-                                                                        <Label>URL Program Studi</Label>
-                                                                        <Input value={item.url ?? '-'} readOnly />
-                                                                    </div>
-
-                                                                    <div className="space-y-1">
-                                                                        <Label>Deskripsi</Label>
-                                                                        <Textarea
-                                                                            value={item.deskripsi ?? '-'}
+                                                                        <Label>
+                                                                            Akreditasi
+                                                                        </Label>
+                                                                        <Input
+                                                                            value={
+                                                                                item.akreditasi ??
+                                                                                '-'
+                                                                            }
                                                                             readOnly
-                                                                            className="min-h-24 resize-none"
+                                                                        />
+                                                                    </div>
+
+                                                                    <div className="space-y-1">
+                                                                        <Label>
+                                                                            Tersedia
+                                                                            Reguler
+                                                                        </Label>
+                                                                        <Input
+                                                                            value={
+                                                                                String(
+                                                                                    item.tersedia_reguler,
+                                                                                ) ===
+                                                                                '1'
+                                                                                    ? 'Tersedia'
+                                                                                    : 'Tidak Tersedia'
+                                                                            }
+                                                                            readOnly
+                                                                        />
+                                                                    </div>
+
+                                                                    <div className="space-y-1">
+                                                                        <Label>
+                                                                            Tersedia
+                                                                            RPL
+                                                                        </Label>
+                                                                        <Input
+                                                                            value={
+                                                                                String(
+                                                                                    item.tersedia_rpl,
+                                                                                ) ===
+                                                                                '1'
+                                                                                    ? 'Tersedia'
+                                                                                    : 'Tidak Tersedia'
+                                                                            }
+                                                                            readOnly
                                                                         />
                                                                     </div>
                                                                 </div>
+                                                            </div>
 
-                                                                <DialogFooter>
-                                                                    <DialogClose asChild>
-                                                                        <Button variant="outline">Tutup</Button>
-                                                                    </DialogClose>
-                                                                </DialogFooter>
-                                                            </DialogContent>
-                                                        </Dialog>
+                                                            <DialogFooter>
+                                                                <DialogClose
+                                                                    asChild
+                                                                >
+                                                                    <Button variant="outline">
+                                                                        Tutup
+                                                                    </Button>
+                                                                </DialogClose>
+                                                            </DialogFooter>
+                                                        </DialogContent>
+                                                    </Dialog>
                                                     <DialogDelete
                                                         title="Jalur Pendaftaran"
                                                         itemName={item.nm_prodi}
@@ -243,7 +329,7 @@ export default function Index({ prodi, fakultas }: Props) {
                                 ) : (
                                     <TableRow>
                                         <TableCell
-                                            colSpan={5}
+                                            colSpan={7}
                                             className="h-48 text-center"
                                         >
                                             <div className="flex flex-col items-center justify-center gap-2">

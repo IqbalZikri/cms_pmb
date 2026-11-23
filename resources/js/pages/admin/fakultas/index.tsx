@@ -37,6 +37,16 @@ export default function Index({ fakultas }: Props) {
             required: true,
             placeholder: 'Nama Fakultas',
         },
+        {
+            label: 'Gambar Fakultas',
+            name: 'gambar',
+            type: 'file',
+        },
+        {
+            label: 'Link Web',
+            name: 'link_web',
+            placeholder: 'Link Web Fakultas',
+        },
     ];
 
     return (
@@ -69,6 +79,7 @@ export default function Index({ fakultas }: Props) {
                                 <TableRow>
                                     <TableHead>No</TableHead>
                                     <TableHead>Nama Fakultas</TableHead>
+                                    <TableHead>Link Web</TableHead>
                                     <TableHead>Aksi</TableHead>
                                 </TableRow>
                             </TableHeader>
@@ -82,6 +93,9 @@ export default function Index({ fakultas }: Props) {
                                             <TableCell>{index + 1}</TableCell>
                                             <TableCell>
                                                 {item.nm_fakultas}
+                                            </TableCell>
+                                            <TableCell>
+                                                {item.link_web}
                                             </TableCell>
                                             <TableCell>
                                                 <div className="flex gap-2">

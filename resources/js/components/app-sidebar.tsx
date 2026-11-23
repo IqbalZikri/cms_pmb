@@ -1,8 +1,11 @@
 import { Link } from '@inertiajs/react';
 import {
+    Award,
+    Bookmark,
     BookOpen,
     ClipboardList,
     Cog,
+    FileText,
     FolderGit2,
     LayoutGrid,
     ListCheck,
@@ -27,15 +30,33 @@ import type { NavItem } from '@/types';
 import { index } from '@/routes/admin/berita';
 import { index as index_fakultas } from '@/routes/admin/fakultas';
 import { index as index_jalur_pendaftaran } from '@/routes/admin/jalur-pendaftaran';
+import { index as beasiswa } from '@/routes/admin/beasiswa';
 import { index as index_prodi } from '@/routes/admin/prodi';
 import { index as tahap_registrasi } from '@/routes/admin/tahap-registrasi';
 import { index as site_settings } from '@/routes/admin/site-settings';
+import { index as brosur } from '@/routes/admin/brosur';
+import programAkademik from '@/routes/admin/program-akademik';
 
 const mainNavItems: NavItem[] = [
     {
         title: 'Dashboard',
         href: dashboard(),
         icon: LayoutGrid,
+    },
+    {
+        title: 'Program Akademik',
+        href: programAkademik.index(),
+        icon: Bookmark,
+    },
+    {
+        title: 'Jalur Pendaftaran',
+        href: index_jalur_pendaftaran(),
+        icon: ListCheck,
+    },
+    {
+        title: 'Beasiswa',
+        href: beasiswa(),
+        icon: Award,
     },
     {
         title: 'Berita',
@@ -58,9 +79,9 @@ const mainNavItems: NavItem[] = [
         icon: ClipboardList,
     },
     {
-        title: 'Jalur Pendaftaran',
-        href: index_jalur_pendaftaran(),
-        icon: ListCheck,
+        title: 'Brosur',
+        href: brosur(),
+        icon: FileText,
     },
 ];
 

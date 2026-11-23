@@ -44,7 +44,7 @@ export function FooterPublic() {
     ].filter((item) => item.url);
 
     return (
-        <footer className="bg-[#0f7134] text-white">
+        <footer className="bg-[#0e583a] text-white">
             {/* Main footer */}
             <div className="page-shell grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1.2fr]">
 

@@ -7,10 +7,12 @@ use Illuminate\Database\Eloquent\Model;
 class Fakultas extends Model
 {
     protected $fillable = [
-        'nm_fakultas'
+        'nm_fakultas',
+        'gambar',
+        'link_web',
     ];
 
-    public function prodi()
+    public function prodis()
     {
         return $this->hasMany(Prodi::class);
     }

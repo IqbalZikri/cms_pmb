@@ -70,7 +70,7 @@ export default function Index({ jalurPendaftaran }: Props) {
         <>
             <Head title="Jalur Pendaftaran" />
 
-            <div className="space-y-6 p-4 md:p-6">
+            <div className="p-4 md:p-6">
                 {/* Header */}
                 <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
                     <Heading
@@ -86,7 +86,7 @@ export default function Index({ jalurPendaftaran }: Props) {
                 </div>
 
                 {/* Statistics */}
-                <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                {/* <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                     <Card className="border-none shadow-sm">
                         <CardContent className="flex items-center justify-between p-5">
                             <div className="space-y-1">
@@ -143,7 +143,7 @@ export default function Index({ jalurPendaftaran }: Props) {
                             </div>
                         </CardContent>
                     </Card>
-                </div>
+                </div> */}
 
                 {/* Table */}
                 <Card className="overflow-hidden border-none shadow-sm">

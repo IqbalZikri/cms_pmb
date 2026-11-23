@@ -51,16 +51,130 @@ const komponenBiaya = [
 
 const informasiBiaya = [
     {
-        program: 'Program Studi 1',
-        keterangan: 'Informasi biaya berdasarkan program studi',
+        program: 'S1 Keperawatan',
+        tes: 'Rp400.000',
+        raport: 'Rp400.000',
+        beasiswa: '—',
+        pindahan: '—',
+        rplTk: '—',
+        rplPk: '—',
     },
     {
-        program: 'Program Studi 2',
-        keterangan: 'Informasi biaya berdasarkan program studi',
+        program: 'Profesi Ners',
+        tes: 'Rp400.000',
+        raport: 'Rp400.000',
+        beasiswa: '—',
+        pindahan: '—',
+        rplTk: '—',
+        rplPk: '—',
     },
     {
-        program: 'Program Studi 3',
-        keterangan: 'Informasi biaya berdasarkan program studi',
+        program: 'S1 Keselamatan dan Kesehatan Kerja',
+        tes: 'Rp400.000',
+        raport: 'Rp400.000',
+        beasiswa: 'Rp200.000',
+        pindahan: '—',
+        rplTk: '—',
+        rplPk: '—',
+    },
+    {
+        program: 'S1 Teknik Informatika',
+        tes: 'Rp400.000',
+        raport: 'Rp400.000',
+        beasiswa: 'Rp200.000',
+        pindahan: '—',
+        rplTk: '—',
+        rplPk: '—',
+    },
+    {
+        program: 'S1 Teknik Elektro',
+        tes: 'Rp400.000',
+        raport: 'Rp400.000',
+        beasiswa: 'Rp200.000',
+        pindahan: '—',
+        rplTk: '—',
+        rplPk: '—',
+    },
+    {
+        program: 'S1 Robotika dan Kecerdasan Buatan',
+        tes: 'Rp400.000',
+        raport: 'Rp400.000',
+        beasiswa: 'Rp200.000',
+        pindahan: '—',
+        rplTk: '—',
+        rplPk: '—',
+    },
+    {
+        program: 'S1 Ekonomi Syariah',
+        tes: 'Rp400.000',
+        raport: 'Rp400.000',
+        beasiswa: 'Rp200.000',
+        pindahan: '—',
+        rplTk: '—',
+        rplPk: '—',
+    },
+    {
+        program: 'S1 Perbankan Syariah',
+        tes: 'Rp400.000',
+        raport: 'Rp400.000',
+        beasiswa: 'Rp200.000',
+        pindahan: '—',
+        rplTk: '—',
+        rplPk: '—',
+    },
+    {
+        program: 'S1 Akuntansi',
+        tes: 'Rp400.000',
+        raport: 'Rp400.000',
+        beasiswa: 'Rp200.000',
+        pindahan: '—',
+        rplTk: '—',
+        rplPk: '—',
+    },
+    {
+        program: 'S1 Bisnis Digital',
+        tes: 'Rp400.000',
+        raport: 'Rp400.000',
+        beasiswa: 'Rp200.000',
+        pindahan: '—',
+        rplTk: '—',
+        rplPk: '—',
+    },
+    {
+        program: 'S1 Pendidikan Agama Islam',
+        tes: 'Rp400.000',
+        raport: 'Rp400.000',
+        beasiswa: 'Rp200.000',
+        pindahan: '—',
+        rplTk: '—',
+        rplPk: '—',
+    },
+    {
+        program: 'S1 Pendidikan Islam Anak Usia Dini',
+        tes: 'Rp400.000',
+        raport: 'Rp400.000',
+        beasiswa: 'Rp200.000',
+        pindahan: '—',
+        rplTk: '—',
+        rplPk: '—',
+    },
+    {
+        program: 'S1 Manajemen Pendidikan Islam',
+        tes: 'Rp400.000',
+        raport: 'Rp400.000',
+        beasiswa: 'Rp200.000',
+        pindahan: '—',
+        rplTk: '—',
+        rplPk: '—',
+    },
+    {
+        program: 'S2 Pendidikan Agama Islam',
+        tes: 'Rp400.000',
+        raport: '—',
+        beasiswa: '—',
+        pindahan: '—',
+        rplTk: '—',
+        rplPk: '—',
     },
 ];
 
@@ -350,11 +464,13 @@ export default function BiayaKuliah() {
                 {/* =================================
                     RINCIAN BIAYA
                 ================================= */}
+
                 <section
                     id="rincian-biaya"
                     className="scroll-mt-24 bg-[var(--surface)] section-pad"
                 >
                     <div className="page-shell">
+                        {/* HEADER */}
                         <motion.div
                             initial="hidden"
                             whileInView="visible"
@@ -368,88 +484,194 @@ export default function BiayaKuliah() {
                             </span>
 
                             <h2 className="mt-5 text-3xl font-[var(--font-display)] font-semibold sm:text-4xl">
-                                Rincian Biaya Berdasarkan Program Studi
+                                Rincian Biaya Pendaftaran
                             </h2>
 
                             <p className="mt-5 leading-8 text-muted-foreground">
-                                Dapatkan informasi pembiayaan yang sesuai dengan
-                                program studi pilihanmu. Hubungi bagian PMB
-                                untuk memperoleh rincian biaya terbaru.
+                                Berikut merupakan rincian biaya pendaftaran
+                                mahasiswa baru berdasarkan program studi dan
+                                jalur masuk yang tersedia di Universitas
+                                Cendekia Abditama.
                             </p>
                         </motion.div>
 
-                        <div className="mx-auto mt-12 max-w-4xl overflow-hidden rounded-lg border border-border bg-card shadow-sm">
-                            <div className="bg-[var(--forest)] px-6 py-6 text-white sm:px-8">
+                        {/* TABEL BIAYA */}
+                        <motion.div
+                            initial={{
+                                opacity: 0,
+                                y: 25,
+                            }}
+                            whileInView={{
+                                opacity: 1,
+                                y: 0,
+                            }}
+                            viewport={{ once: true }}
+                            transition={{ duration: 0.6 }}
+                            className="mx-auto mt-12 max-w-6xl overflow-hidden rounded-lg border border-border bg-card shadow-sm"
+                        >
+                            {/* JUDUL TABEL */}
+                            <div className="flex flex-col gap-2 bg-[var(--forest)] px-6 py-6 text-white sm:flex-row sm:items-center sm:justify-between sm:px-8">
                                 <div className="flex items-center gap-3">
-                                    <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-[var(--gold)] text-[var(--forest)]">
+                                    <div className="flex size-11 shrink-0 items-center justify-center rounded-lg bg-[var(--gold)] text-[var(--forest)]">
                                         <ReceiptText size={23} />
                                     </div>
 
                                     <div>
                                         <h3 className="font-semibold">
-                                            Informasi Biaya Pendidikan
+                                            Biaya Pendaftaran Mahasiswa Baru
                                         </h3>
+
                                         <p className="mt-1 text-xs text-white/60">
-                                            Pilihan program studi
+                                            Program Sarjana, Profesi, dan
+                                            Magister
                                         </p>
                                     </div>
                                 </div>
                             </div>
 
-                            <div className="divide-y divide-border">
-                                {informasiBiaya.map((item, index) => (
-                                    <div
-                                        key={item.program}
-                                        className="flex flex-col gap-4 px-6 py-6 sm:flex-row sm:items-center sm:justify-between sm:px-8"
-                                    >
-                                        <div className="flex items-center gap-4">
-                                            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--surface)] text-sm font-bold text-[var(--forest)]">
-                                                {String(index + 1).padStart(
-                                                    2,
-                                                    '0',
-                                                )}
-                                            </span>
-
-                                            <div>
-                                                <h4 className="font-semibold">
-                                                    {item.program}
-                                                </h4>
-
-                                                <p className="mt-1 text-xs leading-5 text-muted-foreground">
-                                                    {item.keterangan}
-                                                </p>
-                                            </div>
-                                        </div>
-
-                                        <div className="flex items-center justify-between gap-4 sm:justify-end">
-                                            <span className="text-sm font-semibold text-[var(--forest)]">
-                                                Hubungi PMB
-                                            </span>
-
-                                            <Link
-                                                href="/kontak"
-                                                aria-label={`Tanyakan biaya ${item.program}`}
-                                                className="flex h-9 w-9 items-center justify-center rounded-full border border-[var(--forest)]/20 text-[var(--forest)] transition hover:bg-[var(--forest)] hover:text-white"
+                            {/* TABLE */}
+                            <div className="overflow-x-auto">
+                                <table className="w-full min-w-[1000px] border-collapse text-sm">
+                                    <thead>
+                                        {/* HEADER UTAMA */}
+                                        <tr className="bg-[var(--surface)] text-foreground">
+                                            <th
+                                                rowSpan={2}
+                                                className="border border-border px-4 py-4 text-center font-bold"
                                             >
-                                                <ArrowUpRight size={17} />
-                                            </Link>
-                                        </div>
-                                    </div>
-                                ))}
+                                                No.
+                                            </th>
+
+                                            <th
+                                                rowSpan={2}
+                                                className="border border-border px-5 py-4 text-left font-bold"
+                                            >
+                                                Program Studi
+                                            </th>
+
+                                            <th
+                                                colSpan={6}
+                                                className="border border-border px-4 py-3 text-center font-bold"
+                                            >
+                                                Biaya Pendaftaran Berdasarkan
+                                                Jalur Masuk
+                                            </th>
+                                        </tr>
+
+                                        {/* SUB HEADER */}
+                                        <tr className="bg-[var(--surface)] text-foreground">
+                                            {[
+                                                'TES',
+                                                'RAPORT',
+                                                'BEASISWA',
+                                                'PINDAHAN',
+                                                'RPL-TK',
+                                                'RPL-PK',
+                                            ].map((jalur) => (
+                                                <th
+                                                    key={jalur}
+                                                    className="border border-border px-4 py-3 text-center text-xs font-bold whitespace-nowrap"
+                                                >
+                                                    {jalur}
+                                                </th>
+                                            ))}
+                                        </tr>
+                                    </thead>
+
+                                    <tbody>
+                                        {informasiBiaya.map((item, index) => (
+                                            <tr
+                                                key={item.program}
+                                                className="transition-colors hover:bg-[var(--surface)]"
+                                            >
+                                                {/* NOMOR */}
+                                                <td className="border border-border px-4 py-3 text-center font-semibold text-muted-foreground">
+                                                    {index + 1}
+                                                </td>
+
+                                                {/* PROGRAM STUDI */}
+                                                <td className="border border-border px-5 py-3 font-semibold text-foreground">
+                                                    {item.program}
+                                                </td>
+
+                                                {/* TES */}
+                                                <td className="border border-border px-4 py-3 text-center font-medium whitespace-nowrap">
+                                                    {item.tes}
+                                                </td>
+
+                                                {/* RAPORT */}
+                                                <td className="border border-border px-4 py-3 text-center font-medium whitespace-nowrap">
+                                                    {item.raport}
+                                                </td>
+
+                                                {/* BEASISWA */}
+                                                <td className="border border-border px-4 py-3 text-center font-medium whitespace-nowrap">
+                                                    {item.beasiswa}
+                                                </td>
+
+                                                {/* PINDAHAN */}
+                                                <td className="border border-border px-4 py-3 text-center font-medium whitespace-nowrap">
+                                                    {item.pindahan}
+                                                </td>
+
+                                                {/* RPL-TK */}
+                                                <td className="border border-border px-4 py-3 text-center font-medium whitespace-nowrap">
+                                                    {item.rplTk}
+                                                </td>
+
+                                                {/* RPL-PK */}
+                                                <td className="border border-border px-4 py-3 text-center font-medium whitespace-nowrap">
+                                                    {item.rplPk}
+                                                </td>
+                                            </tr>
+                                        ))}
+                                    </tbody>
+
+                                    {/* CATATAN */}
+                                    <tfoot>
+                                        <tr>
+                                            <td
+                                                colSpan={8}
+                                                className="border border-border bg-yellow-300 px-5 py-4 text-center text-sm font-bold text-yellow-950"
+                                            >
+                                                Catatan: Pindahan dan RPL belum
+                                                ditentukan besaran biaya
+                                                formulir.
+                                            </td>
+                                        </tr>
+                                    </tfoot>
+                                </table>
                             </div>
 
-                            <div className="border-t border-border bg-[var(--surface)] px-6 py-5 sm:px-8">
-                                <p className="flex items-start gap-3 text-xs leading-6 text-muted-foreground">
+                            {/* INFORMASI TAMBAHAN */}
+                            <div className="border-t border-border bg-card px-6 py-5 sm:px-8">
+                                <p className="flex items-start gap-3 text-xs leading-6 text-muted-foreground sm:text-sm">
                                     <CircleHelp
-                                        size={17}
+                                        size={18}
                                         className="mt-0.5 shrink-0 text-[var(--forest)]"
                                     />
-                                    Nominal biaya, rincian pembayaran, dan
-                                    ketentuan pembiayaan dapat diperoleh melalui
-                                    bagian penerimaan mahasiswa baru.
+
+                                    <span>
+                                        Informasi biaya di atas merupakan biaya
+                                        pendaftaran. Untuk informasi lebih
+                                        lanjut mengenai biaya pendidikan,
+                                        pembayaran, dan ketentuan lainnya,
+                                        silakan menghubungi bagian Penerimaan
+                                        Mahasiswa Baru.
+                                    </span>
                                 </p>
+
+                                <div className="mt-5">
+                                    <Link
+                                        href="/kontak"
+                                        className="inline-flex items-center gap-2 rounded-md bg-[var(--forest)] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[var(--gold)] hover:text-[var(--forest)]"
+                                    >
+                                        Hubungi PMB
+                                        <ArrowUpRight size={17} />
+                                    </Link>
+                                </div>
                             </div>
-                        </div>
+                        </motion.div>
                     </div>
                 </section>
 

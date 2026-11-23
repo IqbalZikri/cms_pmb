@@ -28,6 +28,9 @@ export default defineConfig({
             formVariants: true,
         }),
     ],
+    resolve: {
+        dedupe: ['react', 'react-dom']
+    },
     server: {
         watch: {
             ignored: [
