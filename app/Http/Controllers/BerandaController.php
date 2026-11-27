@@ -18,7 +18,6 @@ class BerandaController extends Controller
         $programAkademik = ProgramAkademik::get();
         $jalurPendaftaran = JalurPendaftaran::get();
         $fakultas = Fakultas::get();
-        $berita = Berita::latest()->with('kategori')->get();
         $tahapRegistrasi = TahapRegistrasi::first();
         $beasiswa = Beasiswa::get();
 
@@ -26,7 +25,6 @@ class BerandaController extends Controller
             'programAkademik' => $programAkademik,
             'jalurPendaftaran' => $jalurPendaftaran,
             'fakultas' => $fakultas,
-            'berita' => $berita,
             'tahapRegistrasi' => $tahapRegistrasi,
             'beasiswa' => $beasiswa,
         ]);

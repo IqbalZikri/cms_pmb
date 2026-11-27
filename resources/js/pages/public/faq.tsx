@@ -229,7 +229,7 @@ export default function FAQ() {
                         >
                             <div className="mb-7 flex items-center justify-center gap-3">
                                 <span className="h-px w-10 bg-[var(--gold)]" />
-                                <span className="eyebrow text-[var(--gold)]">
+                                <span className="eyebrow text-[var(--gold)] md:text-xl">
                                     Frequently Asked Questions
                                 </span>
                                 <span className="h-px w-10 bg-[var(--gold)]" />
@@ -242,7 +242,7 @@ export default function FAQ() {
                                 </span>
                             </h1>
 
-                            <p className="mx-auto mt-7 max-w-2xl leading-8 text-white/65">
+                            <p className="mx-auto mt-7 max-w-2xl leading-8 text-white/65 md:text-xl">
                                 Temukan informasi seputar pendaftaran, program
                                 studi, biaya pendidikan, beasiswa, dan berbagai
                                 informasi kampus lainnya.
@@ -276,7 +276,7 @@ export default function FAQ() {
                                         </button>
                                     )}
                                 </div>
-                                <p className="mt-4 text-xs text-white/45">
+                                <p className="mt-4 text-xs text-white/45 md:text-xl">
                                     Contoh: biaya kuliah, beasiswa, pendaftaran,
                                     program studi
                                 </p>
@@ -348,7 +348,7 @@ export default function FAQ() {
                             <div>
                                 <div className="mb-8 flex flex-wrap items-end justify-between gap-4 border-b border-border pb-6">
                                     <div>
-                                        <span className="eyebrow text-[var(--forest)]">
+                                        <span className="eyebrow text-[var(--forest)] md:text-xl">
                                             Pusat Informasi
                                         </span>
                                         <h2 className="mt-3 text-3xl font-[var(--font-display)] sm:text-4xl">
@@ -362,7 +362,7 @@ export default function FAQ() {
                                         </h2>
                                     </div>
 
-                                    <p className="text-sm text-muted-foreground">
+                                    <p className="text-sm text-muted-foreground md:text-lg">
                                         {faqTersaring.length} pertanyaan
                                         ditemukan
                                     </p>
@@ -411,7 +411,7 @@ export default function FAQ() {
                                                         ).padStart(2, '0')}
                                                     </span>
 
-                                                    <span className="flex-1 text-sm leading-7 font-semibold sm:text-base">
+                                                    <span className="flex-1 text-sm leading-7 font-semibold sm:text-base md:text-xl">
                                                         {item.pertanyaan}
                                                     </span>
 
@@ -456,7 +456,7 @@ export default function FAQ() {
                                                             }}
                                                             className="overflow-hidden"
                                                         >
-                                                            <p className="max-w-3xl pb-6 pl-0 text-sm leading-8 text-muted-foreground sm:pl-10">
+                                                            <p className="max-w-3xl pb-6 pl-0 text-sm leading-8 text-muted-foreground sm:pl-10 md:text-lg">
                                                                 {item.jawaban}
                                                             </p>
                                                         </motion.div>
@@ -509,13 +509,13 @@ export default function FAQ() {
 
                             <div className="relative z-10 flex flex-col justify-between gap-10 lg:flex-row lg:items-center">
                                 <div className="max-w-2xl">
-                                    <span className="eyebrow text-[var(--gold)]">
+                                    <span className="eyebrow text-[var(--gold)] md:text-xl">
                                         Need More Information?
                                     </span>
                                     <h2 className="mt-5 text-4xl leading-tight font-[var(--font-display)] sm:text-5xl">
                                         Belum menemukan jawabanmu?
                                     </h2>
-                                    <p className="mt-5 leading-8 text-white/65">
+                                    <p className="mt-5 leading-8 text-white/65 md:text-xl">
                                         Jangan ragu untuk menghubungi kami. Tim
                                         informasi kampus siap membantu menjawab
                                         pertanyaan yang kamu miliki.
@@ -525,18 +525,18 @@ export default function FAQ() {
                                 <div className="flex shrink-0 flex-col gap-3 sm:flex-row lg:flex-col">
                                     <Link
                                         href="/kontak"
-                                        className="inline-flex items-center justify-center gap-3 rounded-full bg-[var(--gold)] px-7 py-4 text-sm font-bold text-[var(--forest)] transition hover:bg-white"
+                                        className="inline-flex items-center justify-center gap-3 rounded-full bg-[var(--gold)] px-7 py-4 text-sm font-bold text-[var(--forest)] transition hover:bg-white md:text-lg"
                                     >
                                         Hubungi Kami
-                                        <ArrowUpRight size={18} />
+                                        <ArrowUpRight size={24} />
                                     </Link>
 
                                     <Link
-                                        href="/pmb/daftar"
-                                        className="inline-flex items-center justify-center gap-3 rounded-full border border-white/25 px-7 py-4 text-sm font-semibold text-white transition hover:bg-white/10"
+                                        href="https://uca.ecampuz.com/eadmisi/"
+                                        className="inline-flex items-center justify-center gap-3 rounded-full border border-white/25 px-7 py-4 text-sm font-semibold text-white transition hover:bg-white/10 md:text-lg"
                                     >
                                         Mulai Pendaftaran
-                                        <ArrowRight size={18} />
+                                        <ArrowRight size={24} />
                                     </Link>
                                 </div>
                             </div>

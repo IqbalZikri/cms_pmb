@@ -5,10 +5,11 @@ import { initializeTheme } from '@/hooks/use-appearance';
 import AppLayout from '@/layouts/admin/app-layout';
 import AuthLayout from '@/layouts/auth-layout';
 import SettingsLayout from '@/layouts/settings/layout';
-import BeritaLayout from './layouts/admin/berita-layout';
 import PublicLayout from './layouts/public/public-layout';
 
-const appName = import.meta.env.VITE_APP_NAME || 'Penerimaan Mahasiswa Baru - Universitas Cendekia Abditama';
+const appName =
+    import.meta.env.VITE_APP_NAME ||
+    'Penerimaan Mahasiswa Baru - Universitas Cendekia Abditama';
 
 createInertiaApp({
     title: (title) => (title ? `${title} - ${appName}` : appName),
@@ -18,8 +19,6 @@ createInertiaApp({
                 return null;
             case name.startsWith('public/'):
                 return PublicLayout;
-            case name.startsWith('berita/') || name.startsWith('kategori/'):
-                return [AppLayout, BeritaLayout];
             case name.startsWith('auth/'):
                 return AuthLayout;
             case name.startsWith('settings/'):

@@ -3,6 +3,7 @@ import {
     Award,
     Bookmark,
     BookOpen,
+    CalendarRange,
     ClipboardList,
     Cog,
     FileText,
@@ -27,7 +28,6 @@ import {
 } from '@/components/ui/sidebar';
 import { dashboard } from '@/routes/admin';
 import type { NavItem } from '@/types';
-import { index } from '@/routes/admin/berita';
 import { index as index_fakultas } from '@/routes/admin/fakultas';
 import { index as index_jalur_pendaftaran } from '@/routes/admin/jalur-pendaftaran';
 import { index as beasiswa } from '@/routes/admin/beasiswa';
@@ -36,12 +36,18 @@ import { index as tahap_registrasi } from '@/routes/admin/tahap-registrasi';
 import { index as site_settings } from '@/routes/admin/site-settings';
 import { index as brosur } from '@/routes/admin/brosur';
 import programAkademik from '@/routes/admin/program-akademik';
+import periodeAkademik from '@/routes/admin/periode-akademik';
 
 const mainNavItems: NavItem[] = [
     {
         title: 'Dashboard',
         href: dashboard(),
         icon: LayoutGrid,
+    },
+    {
+        title: 'Periode Akademik',
+        href: periodeAkademik.index(),
+        icon: CalendarRange,
     },
     {
         title: 'Program Akademik',
@@ -57,11 +63,6 @@ const mainNavItems: NavItem[] = [
         title: 'Beasiswa',
         href: beasiswa(),
         icon: Award,
-    },
-    {
-        title: 'Berita',
-        href: index(),
-        icon: Newspaper,
     },
     {
         title: 'Fakultas',

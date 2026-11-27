@@ -132,7 +132,7 @@ export default function Kontak({
                         transition={{ duration: 0.7 }}
                         className="max-w-3xl"
                     >
-                        <span className="eyebrow text-[var(--gold)]">
+                        <span className="eyebrow text-[var(--gold)] md:text-xl">
                             <Sparkles size={14} />
                             Kami Siap Membantu
                         </span>
@@ -144,7 +144,7 @@ export default function Kontak({
                             </span>
                         </h1>
 
-                        <p className="mt-6 max-w-2xl text-base leading-8 text-white/75 md:text-lg">
+                        <p className="mt-6 max-w-2xl text-base leading-8 text-white/75 md:text-xl">
                             Punya pertanyaan tentang kampus, program studi, atau
                             penerimaan mahasiswa baru? Jangan ragu untuk
                             menghubungi tim kami.

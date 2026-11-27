@@ -374,7 +374,7 @@ export default function PanduanPendaftaran() {
                 <section className="section-pad">
                     <div className="page-shell grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-end">
                         <div>
-                            <span className="eyebrow text-[var(--forest)]">
+                            <span className="eyebrow text-[var(--forest)] md:text-xl">
                                 Selamat Datang Calon Mahasiswa
                             </span>
                             <h2 className="mt-5 text-4xl leading-tight font-[var(--font-display)] sm:text-5xl">
@@ -383,14 +383,14 @@ export default function PanduanPendaftaran() {
                         </div>
 
                         <div className="lg:pb-2 lg:pl-12">
-                            <p className="leading-8 text-muted-foreground">
+                            <p className="leading-8 text-muted-foreground md:text-xl">
                                 Proses pendaftaran dirancang agar calon
                                 mahasiswa dapat memahami setiap tahapan dengan
                                 mudah. Mulai dari membuat akun, melengkapi data,
                                 hingga menyelesaikan registrasi sebagai
                                 mahasiswa baru.
                             </p>
-                            <div className="mt-7 flex items-center gap-3 text-sm font-semibold text-[var(--forest)]">
+                            <div className="mt-7 flex items-center gap-3 text-sm font-semibold text-[var(--forest)] md:text-lg">
                                 <span className="h-px w-10 bg-[var(--gold)]" />
                                 Persiapkan dirimu untuk langkah berikutnya
                             </div>
@@ -399,7 +399,7 @@ export default function PanduanPendaftaran() {
                 </section>
 
                 {/* ALUR RINGKAS */}
-                <section
+                {/* <section
                     id="alur-pendaftaran"
                     className="scroll-mt-24 bg-[var(--surface)] section-pad"
                 >
@@ -489,10 +489,44 @@ export default function PanduanPendaftaran() {
                             })}
                         </div>
                     </div>
+                </section> */}
+
+                {/* ALUR RINGKAS */}
+                <section
+                    id="alur-pendaftaran"
+                    className="scroll-mt-24 bg-[var(--surface)] section-pad"
+                >
+                    <div className="page-shell">
+                        <div className="mb-12 max-w-2xl">
+                            <span className="eyebrow text-[var(--forest)] md:text-xl">
+                                Registration Process
+                            </span>
+                            <h2 className="mt-4 text-4xl font-[var(--font-display)] sm:text-5xl">
+                                Kenali seluruh tahapan pendaftaran.
+                            </h2>
+                            <p className="mt-5 leading-7 text-muted-foreground md:text-xl">
+                                Berikut gambaran perjalanan pendaftaran
+                                mahasiswa baru dari awal hingga daftar ulang.
+                            </p>
+                        </div>
+
+                        <div className="flex flex-col items-center rounded-3xl border border-dashed border-border bg-card px-6 py-16 text-center">
+                            <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[var(--gold)]/20 text-[var(--forest)]">
+                                <ClipboardList size={27} />
+                            </div>
+                            <h3 className="mt-6 text-xl font-bold md:text-2xl">
+                                Tahapan pendaftaran belum tersedia
+                            </h3>
+                            <p className="mt-3 max-w-md text-sm leading-7 text-muted-foreground md:text-xl">
+                                Informasi alur pendaftaran akan ditampilkan
+                                setelah resmi diumumkan oleh panitia PMB.
+                            </p>
+                        </div>
+                    </div>
                 </section>
 
                 {/* DETAIL INTERAKTIF */}
-                <section
+                {/* <section
                     id="detail-tahapan"
                     className="scroll-mt-24 section-pad"
                 >
@@ -507,7 +541,6 @@ export default function PanduanPendaftaran() {
                         </div>
 
                         <div className="grid gap-10 lg:grid-cols-[0.7fr_1.3fr]">
-                            {/* PILIHAN TAHAP */}
                             <div className="space-y-2">
                                 {tahapan.map((item, index) => (
                                     <button
@@ -544,7 +577,6 @@ export default function PanduanPendaftaran() {
                                 ))}
                             </div>
 
-                            {/* KONTEN TAHAP */}
                             <AnimatePresence mode="wait">
                                 <motion.div
                                     key={tahap.nomor}
@@ -636,10 +668,10 @@ export default function PanduanPendaftaran() {
                             </AnimatePresence>
                         </div>
                     </div>
-                </section>
+                </section> */}
 
                 {/* DOKUMEN */}
-                <section className="bg-[var(--surface)] section-pad">
+                {/* <section className="bg-[var(--surface)] section-pad">
                     <div className="page-shell">
                         <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
                             <div>
@@ -698,10 +730,10 @@ export default function PanduanPendaftaran() {
                             </div>
                         </div>
                     </div>
-                </section>
+                </section> */}
 
                 {/* TIPS */}
-                <section className="section-pad">
+                {/* <section className="section-pad">
                     <div className="page-shell">
                         <div className="rounded-3xl border border-border bg-card p-7 sm:p-10">
                             <div className="grid gap-10 lg:grid-cols-[0.7fr_1.3fr] lg:items-center">
@@ -744,10 +776,10 @@ export default function PanduanPendaftaran() {
                             </div>
                         </div>
                     </div>
-                </section>
+                </section> */}
 
                 {/* FAQ */}
-                <section className="bg-[var(--surface)] section-pad">
+                {/* <section className="bg-[var(--surface)] section-pad">
                     <div className="page-shell grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
                         <div>
                             <span className="eyebrow text-[var(--forest)]">
@@ -834,7 +866,7 @@ export default function PanduanPendaftaran() {
                             ))}
                         </div>
                     </div>
-                </section>
+                </section> */}
 
                 {/* CTA */}
                 <section className="py-20">
@@ -845,13 +877,13 @@ export default function PanduanPendaftaran() {
 
                             <div className="relative z-10 flex flex-col justify-between gap-10 lg:flex-row lg:items-center">
                                 <div className="max-w-2xl">
-                                    <span className="eyebrow text-[var(--gold)]">
+                                    <span className="eyebrow text-[var(--gold)] md:text-xl">
                                         Your Future Starts Here
                                     </span>
                                     <h2 className="mt-5 text-4xl leading-tight font-[var(--font-display)] sm:text-5xl">
                                         Sudah siap menjadi mahasiswa baru?
                                     </h2>
-                                    <p className="mt-5 leading-8 text-white/65">
+                                    <p className="mt-5 leading-8 text-white/65 md:text-xl">
                                         Jangan tunda kesempatanmu. Mulai proses
                                         pendaftaran dan wujudkan rencana
                                         pendidikanmu sekarang.
@@ -860,17 +892,17 @@ export default function PanduanPendaftaran() {
 
                                 <div className="flex shrink-0 flex-col gap-3 sm:flex-row lg:flex-col">
                                     <Link
-                                        href="/pmb/daftar"
-                                        className="inline-flex items-center justify-center gap-3 rounded-full bg-[var(--gold)] px-7 py-4 text-sm font-bold text-[var(--forest)] transition hover:bg-white"
+                                        href="https://uca.ecampuz.com/eadmisi/"
+                                        className="inline-flex items-center justify-center gap-3 rounded-full bg-[var(--gold)] px-7 py-4 text-sm font-bold text-[var(--forest)] transition hover:bg-white md:text-xl"
                                     >
                                         Daftar Sekarang
-                                        <ArrowUpRight size={18} />
+                                        <ArrowUpRight size={24} />
                                     </Link>
                                     <Link
                                         href="/kontak"
-                                        className="inline-flex items-center justify-center gap-3 rounded-full border border-white/25 px-7 py-4 text-sm font-semibold text-white transition hover:bg-white/10"
+                                        className="inline-flex items-center justify-center gap-3 rounded-full border border-white/25 px-7 py-4 text-sm font-semibold text-white transition hover:bg-white/10 md:text-xl"
                                     >
-                                        <Headphones size={17} />
+                                        <Headphones size={24} />
                                         Hubungi Kami
                                     </Link>
                                 </div>

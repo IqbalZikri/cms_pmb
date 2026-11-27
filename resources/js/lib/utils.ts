@@ -21,3 +21,11 @@ export function slugify(text: string): string {
         .replace(/\s+/g, '-') // spasi -> -
         .replace(/-+/g, '-'); // beberapa - jadi satu
 }
+
+export function formatTanggal(tanggal: Date) {
+    return new Intl.DateTimeFormat('id-ID', {
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric',
+    }).format(new Date(tanggal));
+}

@@ -4,6 +4,7 @@ import {
     ArrowRight,
     ArrowUpRight,
     Banknote,
+    BookOpen,
     CalendarDays,
     CheckCircle2,
     ChevronDown,
@@ -17,6 +18,7 @@ import {
     Wallet,
 } from 'lucide-react';
 import { AnimatePresence, motion, MotionConfig } from 'motion/react';
+import kontak from '@/routes/kontak';
 
 const komponenBiaya = [
     {
@@ -28,153 +30,139 @@ const komponenBiaya = [
     },
     {
         number: '02',
-        title: 'Biaya Pendidikan',
+        title: 'Biaya Penunjang Pendidikan',
         description:
-            'Biaya pendidikan yang digunakan untuk menunjang kegiatan akademik mahasiswa.',
+            'Biaya penunjang pendidikan merupakan biaya masuk penerimaan mahasiswa baru.',
         icon: GraduationCap,
-    },
-    {
-        number: '03',
-        title: 'Biaya Praktikum',
-        description:
-            'Biaya penunjang kegiatan praktik, laboratorium, dan aktivitas pembelajaran sesuai program studi.',
-        icon: ReceiptText,
-    },
-    {
-        number: '04',
-        title: 'Biaya Penunjang Akademik',
-        description:
-            'Biaya untuk kebutuhan administrasi dan fasilitas penunjang kegiatan akademik.',
-        icon: HandCoins,
     },
 ];
 
-const informasiBiaya = [
+const informasiBiayaPendaftaran = [
     {
         program: 'S1 Keperawatan',
         tes: 'Rp400.000',
         raport: 'Rp400.000',
-        beasiswa: '—',
-        pindahan: '—',
-        rplTk: '—',
-        rplPk: '—',
+        beasiswa: 'Rp400.000',
+        pindahan: 'Rp400.000',
+        rplTk: 'Rp400.000',
+        rplPk: 'Rp400.000',
     },
     {
         program: 'Profesi Ners',
         tes: 'Rp400.000',
         raport: 'Rp400.000',
-        beasiswa: '—',
-        pindahan: '—',
-        rplTk: '—',
-        rplPk: '—',
+        beasiswa: 'Rp400.000',
+        pindahan: 'Rp400.000',
+        rplTk: 'Rp400.000',
+        rplPk: 'Rp400.000',
     },
     {
         program: 'S1 Keselamatan dan Kesehatan Kerja',
         tes: 'Rp400.000',
         raport: 'Rp400.000',
-        beasiswa: 'Rp200.000',
-        pindahan: '—',
-        rplTk: '—',
-        rplPk: '—',
+        beasiswa: 'Rp400.000',
+        pindahan: 'Rp400.000',
+        rplTk: 'Rp400.000',
+        rplPk: 'Rp400.000',
     },
     {
         program: 'S1 Teknik Informatika',
         tes: 'Rp400.000',
         raport: 'Rp400.000',
-        beasiswa: 'Rp200.000',
-        pindahan: '—',
-        rplTk: '—',
-        rplPk: '—',
+        beasiswa: 'Rp400.000',
+        pindahan: 'Rp400.000',
+        rplTk: 'Rp400.000',
+        rplPk: 'Rp400.000',
     },
     {
         program: 'S1 Teknik Elektro',
         tes: 'Rp400.000',
         raport: 'Rp400.000',
-        beasiswa: 'Rp200.000',
-        pindahan: '—',
-        rplTk: '—',
-        rplPk: '—',
+        beasiswa: 'Rp400.000',
+        pindahan: 'Rp400.000',
+        rplTk: 'Rp400.000',
+        rplPk: 'Rp400.000',
     },
     {
         program: 'S1 Robotika dan Kecerdasan Buatan',
         tes: 'Rp400.000',
         raport: 'Rp400.000',
-        beasiswa: 'Rp200.000',
-        pindahan: '—',
-        rplTk: '—',
-        rplPk: '—',
+        beasiswa: 'Rp400.000',
+        pindahan: 'Rp400.000',
+        rplTk: 'Rp400.000',
+        rplPk: 'Rp400.000',
     },
     {
         program: 'S1 Ekonomi Syariah',
         tes: 'Rp400.000',
         raport: 'Rp400.000',
-        beasiswa: 'Rp200.000',
-        pindahan: '—',
-        rplTk: '—',
-        rplPk: '—',
+        beasiswa: 'Rp400.000',
+        pindahan: 'Rp400.000',
+        rplTk: 'Rp400.000',
+        rplPk: 'Rp400.000',
     },
     {
         program: 'S1 Perbankan Syariah',
         tes: 'Rp400.000',
         raport: 'Rp400.000',
-        beasiswa: 'Rp200.000',
-        pindahan: '—',
-        rplTk: '—',
-        rplPk: '—',
+        beasiswa: 'Rp400.000',
+        pindahan: 'Rp400.000',
+        rplTk: 'Rp400.000',
+        rplPk: 'Rp400.000',
     },
     {
         program: 'S1 Akuntansi',
         tes: 'Rp400.000',
         raport: 'Rp400.000',
-        beasiswa: 'Rp200.000',
-        pindahan: '—',
-        rplTk: '—',
-        rplPk: '—',
+        beasiswa: 'Rp400.000',
+        pindahan: 'Rp400.000',
+        rplTk: 'Rp400.000',
+        rplPk: 'Rp400.000',
     },
     {
         program: 'S1 Bisnis Digital',
         tes: 'Rp400.000',
         raport: 'Rp400.000',
-        beasiswa: 'Rp200.000',
-        pindahan: '—',
-        rplTk: '—',
-        rplPk: '—',
+        beasiswa: 'Rp400.000',
+        pindahan: 'Rp400.000',
+        rplTk: 'Rp400.000',
+        rplPk: 'Rp400.000',
     },
     {
         program: 'S1 Pendidikan Agama Islam',
         tes: 'Rp400.000',
         raport: 'Rp400.000',
-        beasiswa: 'Rp200.000',
-        pindahan: '—',
-        rplTk: '—',
-        rplPk: '—',
+        beasiswa: 'Rp400.000',
+        pindahan: 'Rp400.000',
+        rplTk: 'Rp400.000',
+        rplPk: 'Rp400.000',
     },
     {
         program: 'S1 Pendidikan Islam Anak Usia Dini',
         tes: 'Rp400.000',
         raport: 'Rp400.000',
-        beasiswa: 'Rp200.000',
-        pindahan: '—',
-        rplTk: '—',
-        rplPk: '—',
+        beasiswa: 'Rp400.000',
+        pindahan: 'Rp400.000',
+        rplTk: 'Rp400.000',
+        rplPk: 'Rp400.000',
     },
     {
         program: 'S1 Manajemen Pendidikan Islam',
         tes: 'Rp400.000',
         raport: 'Rp400.000',
-        beasiswa: 'Rp200.000',
-        pindahan: '—',
-        rplTk: '—',
-        rplPk: '—',
+        beasiswa: 'Rp400.000',
+        pindahan: 'Rp400.000',
+        rplTk: 'Rp400.000',
+        rplPk: 'Rp400.000',
     },
     {
         program: 'S2 Pendidikan Agama Islam',
         tes: 'Rp400.000',
-        raport: '—',
-        beasiswa: '—',
-        pindahan: '—',
-        rplTk: '—',
-        rplPk: '—',
+        raport: 'Rp400.000',
+        beasiswa: 'Rp400.000',
+        pindahan: 'Rp400.000',
+        rplTk: 'Rp400.000',
+        rplPk: 'Rp400.000',
     },
 ];
 
@@ -295,7 +283,7 @@ export default function BiayaKuliah() {
                             >
                                 <div className="inline-flex items-center gap-3 rounded-full border border-white/20 bg-white/10 px-4 py-2">
                                     <span className="h-2 w-2 rounded-full bg-[var(--gold)]" />
-                                    <span className="text-xs font-semibold tracking-[0.16em] text-white/80 uppercase">
+                                    <span className="text-xs font-semibold tracking-[0.16em] text-white/80 uppercase md:text-xl">
                                         Informasi Pendidikan
                                     </span>
                                 </div>
@@ -308,7 +296,7 @@ export default function BiayaKuliah() {
                                     yang Lebih Baik.
                                 </h1>
 
-                                <p className="mt-7 max-w-xl text-base leading-8 text-white/70 sm:text-lg">
+                                <p className="mt-7 max-w-xl text-base leading-8 text-white/70 sm:text-lg md:text-3xl">
                                     Dapatkan informasi mengenai biaya
                                     pendidikan, komponen pembiayaan, dan metode
                                     pembayaran untuk mempersiapkan perjalanan
@@ -318,18 +306,18 @@ export default function BiayaKuliah() {
                                 <div className="mt-9 flex flex-wrap gap-4">
                                     <a
                                         href="#rincian-biaya"
-                                        className="inline-flex items-center gap-3 rounded-md bg-[var(--gold)] px-6 py-3.5 text-sm font-bold text-[var(--forest)] transition hover:bg-white"
+                                        className="inline-flex items-center gap-3 rounded-md bg-[var(--gold)] px-6 py-3.5 text-sm font-bold text-[var(--forest)] transition hover:bg-white md:text-xl"
                                     >
                                         Lihat Informasi Biaya
-                                        <ArrowRight size={18} />
+                                        <ArrowRight size={28} />
                                     </a>
 
                                     <a
                                         href="#konsultasi"
-                                        className="inline-flex items-center gap-3 rounded-md border border-white/30 px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-white/10"
+                                        className="inline-flex items-center gap-3 rounded-md border border-white/30 px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-white/10 md:text-xl"
                                     >
-                                        Konsultasi
-                                        <MessageCircle size={18} />
+                                        Hubungi Admin PMB
+                                        <MessageCircle size={28} />
                                     </a>
                                 </div>
                             </motion.div>
@@ -354,7 +342,7 @@ export default function BiayaKuliah() {
                                             <Banknote size={34} />
                                         </div>
 
-                                        <p className="mt-8 text-xs font-semibold tracking-[0.2em] text-white/50 uppercase">
+                                        <p className="mt-8 text-xs font-semibold tracking-[0.2em] text-white/50 uppercase md:text-xl">
                                             Plan Your Education
                                         </p>
 
@@ -364,7 +352,7 @@ export default function BiayaKuliah() {
                                             adalah Investasi.
                                         </h2>
 
-                                        <p className="mt-5 text-sm leading-7 text-white/65">
+                                        <p className="mt-5 text-sm leading-7 text-white/65 md:text-xl">
                                             Persiapkan pendidikanmu hari ini
                                             untuk membuka lebih banyak
                                             kesempatan di masa depan.
@@ -372,10 +360,10 @@ export default function BiayaKuliah() {
 
                                         <div className="mt-8 flex items-center justify-between border-t border-white/15 pt-6">
                                             <div>
-                                                <p className="text-xs text-white/50">
+                                                <p className="text-xs text-white/50 md:text-xl">
                                                     Mulai rencanakan
                                                 </p>
-                                                <p className="mt-1 font-semibold text-[var(--gold)]">
+                                                <p className="mt-1 font-semibold text-[var(--gold)] md:text-xl">
                                                     Masa Depanmu
                                                 </p>
                                             </div>
@@ -398,7 +386,7 @@ export default function BiayaKuliah() {
                     <div className="page-shell">
                         <div className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
                             <div>
-                                <span className="eyebrow text-[var(--forest)]">
+                                <span className="eyebrow text-[var(--forest)] md:text-xl">
                                     Komponen Pembiayaan
                                 </span>
 
@@ -407,13 +395,13 @@ export default function BiayaKuliah() {
                                 </h2>
                             </div>
 
-                            <p className="max-w-md text-sm leading-7 text-muted-foreground">
+                            <p className="max-w-md text-sm leading-7 text-muted-foreground md:text-2xl">
                                 Berikut gambaran komponen pembiayaan yang perlu
                                 diperhatikan calon mahasiswa.
                             </p>
                         </div>
 
-                        <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+                        <div className="flex justify-center gap-5">
                             {komponenBiaya.map((item, index) => {
                                 const Icon = item.icon;
 
@@ -429,29 +417,34 @@ export default function BiayaKuliah() {
                                             delay: index * 0.1,
                                         }}
                                         whileHover={{ y: -6 }}
-                                        className="lift-card rounded-lg border border-border bg-card p-6"
+                                        className="lift-card rounded-lg border border-border bg-card p-6 md:w-[2000px]"
                                     >
                                         <div className="flex items-center justify-between">
-                                            <span className="text-xs font-bold tracking-[0.18em] text-muted-foreground">
+                                            <span className="text-xs font-bold tracking-[0.18em] text-muted-foreground md:text-xl">
                                                 {item.number}
                                             </span>
 
                                             <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[var(--forest)] text-[var(--gold)]">
-                                                <Icon size={23} />
+                                                <Icon size={32} />
                                             </div>
                                         </div>
 
-                                        <h3 className="mt-7 text-xl font-[var(--font-display)] font-semibold">
+                                        <h3 className="mt-7 text-xl font-[var(--font-display)] font-semibold md:text-3xl">
                                             {item.title}
                                         </h3>
 
-                                        <p className="mt-3 text-sm leading-7 text-muted-foreground">
+                                        <p className="mt-3 text-sm leading-7 text-muted-foreground md:text-xl">
                                             {item.description}
                                         </p>
 
                                         <div className="mt-6 border-t border-border pt-4">
-                                            <span className="text-xs font-semibold text-[var(--forest)]">
-                                                Informasi melalui PMB
+                                            <span className="text-xs font-semibold text-[var(--forest)] md:text-lg">
+                                                <Link
+                                                    viewTransition
+                                                    href={kontak.public.url()}
+                                                >
+                                                    Informasi melalui PMB
+                                                </Link>
                                             </span>
                                         </div>
                                     </motion.article>
@@ -462,7 +455,7 @@ export default function BiayaKuliah() {
                 </section>
 
                 {/* =================================
-                    RINCIAN BIAYA
+                    RINCIAN BIAYA PENDAFTARAN
                 ================================= */}
 
                 <section
@@ -479,15 +472,203 @@ export default function BiayaKuliah() {
                             transition={{ duration: 0.6 }}
                             className="mx-auto max-w-3xl text-center"
                         >
-                            <span className="eyebrow text-[var(--forest)]">
-                                Informasi Biaya
-                            </span>
-
                             <h2 className="mt-5 text-3xl font-[var(--font-display)] font-semibold sm:text-4xl">
-                                Rincian Biaya Pendaftaran
+                                {/* Informasi Biaya Rincian Biaya Pendaftaran */}
+                                INFORMASI RINCIAN BIAYA PENDAFTARAN
                             </h2>
 
-                            <p className="mt-5 leading-8 text-muted-foreground">
+                            <p className="mt-5 leading-8 text-muted-foreground md:text-xl">
+                                Berikut merupakan rincian biaya pendaftaran
+                                mahasiswa baru berdasarkan program studi dan
+                                jalur masuk yang tersedia di Universitas
+                                Cendekia Abditama.
+                            </p>
+                        </motion.div>
+
+                        {/* TABEL BIAYA */}
+                        <motion.div
+                            initial={{
+                                opacity: 0,
+                                y: 25,
+                            }}
+                            whileInView={{
+                                opacity: 1,
+                                y: 0,
+                            }}
+                            viewport={{ once: true }}
+                            transition={{ duration: 0.6 }}
+                            className="mx-auto mt-12 max-w-6xl overflow-hidden rounded-lg border border-border bg-card shadow-sm"
+                        >
+                            {/* JUDUL TABEL */}
+                            <div className="flex flex-col gap-2 bg-[var(--forest)] px-6 py-6 text-white sm:flex-row sm:items-center sm:justify-between sm:px-8">
+                                <div className="flex items-center gap-4">
+                                    <div className="flex size-15 shrink-0 items-center justify-center rounded-lg bg-[var(--gold)] text-[var(--forest)]">
+                                        <ReceiptText size={40} />
+                                    </div>
+
+                                    <div>
+                                        <h3 className="font-semibold md:text-2xl">
+                                            Biaya Pendaftaran Mahasiswa Baru
+                                        </h3>
+
+                                        <p className="mt-1 text-xs text-white/60 md:text-xl">
+                                            Program Sarjana, Profesi, dan
+                                            Magister
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            {/* TABLE */}
+
+                            {/* TABLE */}
+                            <div className="overflow-x-auto">
+                                {informasiBiayaPendaftaran.length > 0 ? (
+                                    <table className="w-full min-w-[1000px] border-collapse text-sm">
+                                        <thead>
+                                            <tr className="bg-[var(--surface)] text-foreground">
+                                                <th
+                                                    rowSpan={2}
+                                                    className="border border-border px-5 py-4 text-left font-bold md:text-lg"
+                                                >
+                                                    No.
+                                                </th>
+                                                <th
+                                                    rowSpan={2}
+                                                    className="border border-border px-5 py-4 font-bold text-center md:text-lg"
+                                                >
+                                                    Program Studi
+                                                </th>
+
+                                                <th
+                                                    colSpan={6}
+                                                    className="border border-border px-5 py-4 text-center font-bold md:text-lg"
+                                                >
+                                                    Jalur Pendaftaran
+                                                </th>
+                                            </tr>
+
+                                            <tr className="bg-[var(--forest)] text-white">
+                                                <th className="border border-white/10 px-4 py-4 text-center md:text-lg">
+                                                    Tes
+                                                </th>
+
+                                                <th className="border border-white/10 px-4 py-4 text-center md:text-lg">
+                                                    Rapor
+                                                </th>
+
+                                                <th className="border border-white/10 px-4 py-4 text-center md:text-lg">
+                                                    Beasiswa*
+                                                </th>
+
+                                                <th className="border border-white/10 px-4 py-4 text-center md:text-lg">
+                                                    Pindahan
+                                                </th>
+
+                                                <th className="border border-white/10 px-4 py-4 text-center md:text-lg">
+                                                    RPL TK
+                                                </th>
+
+                                                <th className="border border-white/10 px-4 py-4 text-center md:text-lg">
+                                                    RPL PK
+                                                </th>
+                                            </tr>
+                                        </thead>
+
+                                        <tbody>
+                                            {informasiBiayaPendaftaran.map(
+                                                (item, index) => (
+                                                    <tr
+                                                        key={item.program}
+                                                        className={`transition-colors hover:bg-[var(--forest)]/5 ${
+                                                            index % 2 === 0
+                                                                ? 'bg-card'
+                                                                : 'bg-[var(--surface)]/50'
+                                                        }`}
+                                                    >
+                                                        <td className="border border-border px-5 py-4 font-semibold text-foreground md:text-lg">
+                                                            {index + 1}
+                                                        </td>
+
+                                                        <td className="border border-border px-5 py-4 font-semibold text-foreground text-center md:text-lg">
+                                                            {item.program}
+                                                        </td>
+
+                                                        <td className="border border-border px-4 py-4 text-center text-muted-foreground md:text-lg">
+                                                            {item.tes}
+                                                        </td>
+
+                                                        <td className="border border-border px-4 py-4 text-center text-muted-foreground md:text-lg">
+                                                            {item.raport}
+                                                        </td>
+
+                                                        <td className="border border-border px-4 py-4 text-center text-muted-foreground md:text-lg">
+                                                            {item.beasiswa}
+                                                        </td>
+
+                                                        <td className="border border-border px-4 py-4 text-center text-muted-foreground md:text-lg">
+                                                            {item.pindahan}
+                                                        </td>
+
+                                                        <td className="border border-border px-4 py-4 text-center text-muted-foreground md:text-lg">
+                                                            {item.rplTk}
+                                                        </td>
+
+                                                        <td className="border border-border px-4 py-4 text-center text-muted-foreground md:text-lg">
+                                                            {item.rplPk}
+                                                        </td>
+                                                    </tr>
+                                                ),
+                                            )}
+                                        </tbody>
+                                    </table>
+                                ) : (
+                                    <div className="my-5 flex flex-col items-center justify-center px-6 py-10 text-center">
+                                        <div className="flex size-19 items-center justify-center rounded-full bg-[var(--surface)]">
+                                            <BookOpen className="size-10 text-muted-foreground/50" />
+                                        </div>
+
+                                        <h3 className="mt-4 font-semibold text-foreground md:text-xl">
+                                            Data Biaya Belum Tersedia
+                                        </h3>
+
+                                        <p className="mt-2 max-w-lg text-sm leading-6 text-muted-foreground md:text-lg">
+                                            Informasi biaya pendaftaran
+                                            berdasarkan program studi dan jalur
+                                            masuk belum tersedia. Silakan
+                                            kunjungi kembali halaman ini untuk
+                                            mendapatkan informasi terbaru.
+                                        </p>
+                                    </div>
+                                )}
+                            </div>
+                        </motion.div>
+                    </div>
+                </section>
+
+                {/* =================================
+                    RINCIAN BIAYA KULIAH
+                ================================= */}
+
+                <section
+                    id="rincian-biaya"
+                    className="scroll-mt-24 section-pad"
+                >
+                    <div className="page-shell">
+                        {/* HEADER */}
+                        <motion.div
+                            initial="hidden"
+                            whileInView="visible"
+                            viewport={{ once: true }}
+                            variants={reveal}
+                            transition={{ duration: 0.6 }}
+                            className="mx-auto max-w-3xl text-center"
+                        >
+                            <h2 className="mt-5 text-3xl font-[var(--font-display)] font-semibold sm:text-4xl">
+                                INFORMASI RINCIAN BIAYA KULIAH
+                            </h2>
+
+                            <p className="mt-5 leading-8 text-muted-foreground md:text-xl">
                                 Berikut merupakan rincian biaya pendaftaran
                                 mahasiswa baru berdasarkan program studi dan
                                 jalur masuk yang tersedia di Universitas
@@ -512,16 +693,16 @@ export default function BiayaKuliah() {
                             {/* JUDUL TABEL */}
                             <div className="flex flex-col gap-2 bg-[var(--forest)] px-6 py-6 text-white sm:flex-row sm:items-center sm:justify-between sm:px-8">
                                 <div className="flex items-center gap-3">
-                                    <div className="flex size-11 shrink-0 items-center justify-center rounded-lg bg-[var(--gold)] text-[var(--forest)]">
-                                        <ReceiptText size={23} />
+                                    <div className="flex size-15 shrink-0 items-center justify-center rounded-lg bg-[var(--gold)] text-[var(--forest)]">
+                                        <ReceiptText size={40} />
                                     </div>
 
                                     <div>
-                                        <h3 className="font-semibold">
-                                            Biaya Pendaftaran Mahasiswa Baru
+                                        <h3 className="font-semibold md:text-2xl">
+                                            Biaya Kuliah
                                         </h3>
 
-                                        <p className="mt-1 text-xs text-white/60">
+                                        <p className="mt-1 text-xs text-white/60 md:text-xl">
                                             Program Sarjana, Profesi, dan
                                             Magister
                                         </p>
@@ -530,145 +711,23 @@ export default function BiayaKuliah() {
                             </div>
 
                             {/* TABLE */}
-                            <div className="overflow-x-auto">
-                                <table className="w-full min-w-[1000px] border-collapse text-sm">
-                                    <thead>
-                                        {/* HEADER UTAMA */}
-                                        <tr className="bg-[var(--surface)] text-foreground">
-                                            <th
-                                                rowSpan={2}
-                                                className="border border-border px-4 py-4 text-center font-bold"
-                                            >
-                                                No.
-                                            </th>
+                            <div className="my-[30px] overflow-x-auto">
+                                <div className="flex flex-col items-center justify-center">
+                                    <div className="flex size-14 items-center justify-center rounded-full bg-[var(--surface)]">
+                                        <BookOpen className="size-10 text-muted-foreground/50" />
+                                    </div>
 
-                                            <th
-                                                rowSpan={2}
-                                                className="border border-border px-5 py-4 text-left font-bold"
-                                            >
-                                                Program Studi
-                                            </th>
+                                    <h3 className="mt-4 md:text-xl font-semibold text-foreground">
+                                        Data Biaya Belum Tersedia
+                                    </h3>
 
-                                            <th
-                                                colSpan={6}
-                                                className="border border-border px-4 py-3 text-center font-bold"
-                                            >
-                                                Biaya Pendaftaran Berdasarkan
-                                                Jalur Masuk
-                                            </th>
-                                        </tr>
-
-                                        {/* SUB HEADER */}
-                                        <tr className="bg-[var(--surface)] text-foreground">
-                                            {[
-                                                'TES',
-                                                'RAPORT',
-                                                'BEASISWA',
-                                                'PINDAHAN',
-                                                'RPL-TK',
-                                                'RPL-PK',
-                                            ].map((jalur) => (
-                                                <th
-                                                    key={jalur}
-                                                    className="border border-border px-4 py-3 text-center text-xs font-bold whitespace-nowrap"
-                                                >
-                                                    {jalur}
-                                                </th>
-                                            ))}
-                                        </tr>
-                                    </thead>
-
-                                    <tbody>
-                                        {informasiBiaya.map((item, index) => (
-                                            <tr
-                                                key={item.program}
-                                                className="transition-colors hover:bg-[var(--surface)]"
-                                            >
-                                                {/* NOMOR */}
-                                                <td className="border border-border px-4 py-3 text-center font-semibold text-muted-foreground">
-                                                    {index + 1}
-                                                </td>
-
-                                                {/* PROGRAM STUDI */}
-                                                <td className="border border-border px-5 py-3 font-semibold text-foreground">
-                                                    {item.program}
-                                                </td>
-
-                                                {/* TES */}
-                                                <td className="border border-border px-4 py-3 text-center font-medium whitespace-nowrap">
-                                                    {item.tes}
-                                                </td>
-
-                                                {/* RAPORT */}
-                                                <td className="border border-border px-4 py-3 text-center font-medium whitespace-nowrap">
-                                                    {item.raport}
-                                                </td>
-
-                                                {/* BEASISWA */}
-                                                <td className="border border-border px-4 py-3 text-center font-medium whitespace-nowrap">
-                                                    {item.beasiswa}
-                                                </td>
-
-                                                {/* PINDAHAN */}
-                                                <td className="border border-border px-4 py-3 text-center font-medium whitespace-nowrap">
-                                                    {item.pindahan}
-                                                </td>
-
-                                                {/* RPL-TK */}
-                                                <td className="border border-border px-4 py-3 text-center font-medium whitespace-nowrap">
-                                                    {item.rplTk}
-                                                </td>
-
-                                                {/* RPL-PK */}
-                                                <td className="border border-border px-4 py-3 text-center font-medium whitespace-nowrap">
-                                                    {item.rplPk}
-                                                </td>
-                                            </tr>
-                                        ))}
-                                    </tbody>
-
-                                    {/* CATATAN */}
-                                    <tfoot>
-                                        <tr>
-                                            <td
-                                                colSpan={8}
-                                                className="border border-border bg-yellow-300 px-5 py-4 text-center text-sm font-bold text-yellow-950"
-                                            >
-                                                Catatan: Pindahan dan RPL belum
-                                                ditentukan besaran biaya
-                                                formulir.
-                                            </td>
-                                        </tr>
-                                    </tfoot>
-                                </table>
-                            </div>
-
-                            {/* INFORMASI TAMBAHAN */}
-                            <div className="border-t border-border bg-card px-6 py-5 sm:px-8">
-                                <p className="flex items-start gap-3 text-xs leading-6 text-muted-foreground sm:text-sm">
-                                    <CircleHelp
-                                        size={18}
-                                        className="mt-0.5 shrink-0 text-[var(--forest)]"
-                                    />
-
-                                    <span>
-                                        Informasi biaya di atas merupakan biaya
-                                        pendaftaran. Untuk informasi lebih
-                                        lanjut mengenai biaya pendidikan,
-                                        pembayaran, dan ketentuan lainnya,
-                                        silakan menghubungi bagian Penerimaan
-                                        Mahasiswa Baru.
-                                    </span>
-                                </p>
-
-                                <div className="mt-5">
-                                    <Link
-                                        href="/kontak"
-                                        className="inline-flex items-center gap-2 rounded-md bg-[var(--forest)] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[var(--gold)] hover:text-[var(--forest)]"
-                                    >
-                                        Hubungi PMB
-                                        <ArrowUpRight size={17} />
-                                    </Link>
+                                    <p className="mt-2 max-w-md text-sm md:text-lg leading-6 text-muted-foreground">
+                                        Informasi biaya pendaftaran berdasarkan
+                                        program studi dan jalur masuk belum
+                                        tersedia. Silakan kunjungi kembali
+                                        halaman ini untuk mendapatkan informasi
+                                        terbaru.
+                                    </p>
                                 </div>
                             </div>
                         </motion.div>
@@ -678,7 +737,7 @@ export default function BiayaKuliah() {
                 {/* =================================
                     METODE PEMBAYARAN
                 ================================= */}
-                <section className="section-pad">
+                <section className="bg-[var(--surface)] section-pad">
                     <div className="page-shell">
                         <div className="grid items-start gap-12 lg:grid-cols-[0.8fr_1.2fr]">
                             <motion.div
@@ -688,7 +747,7 @@ export default function BiayaKuliah() {
                                 variants={reveal}
                                 transition={{ duration: 0.6 }}
                             >
-                                <span className="eyebrow text-[var(--forest)]">
+                                <span className="eyebrow text-[var(--forest)] md:text-xl">
                                     Informasi Pembayaran
                                 </span>
 
@@ -696,7 +755,7 @@ export default function BiayaKuliah() {
                                     Proses Pembayaran yang Mudah dan Terarah
                                 </h2>
 
-                                <p className="mt-5 text-sm leading-8 text-muted-foreground">
+                                <p className="mt-5 text-sm leading-8 text-muted-foreground md:text-lg">
                                     Ikuti petunjuk pembayaran resmi yang
                                     diberikan oleh bagian administrasi kampus.
                                     Pastikan seluruh transaksi dilakukan melalui
@@ -706,16 +765,16 @@ export default function BiayaKuliah() {
                                 <div className="mt-8 rounded-lg border border-[var(--gold)]/40 bg-[var(--surface)] p-5">
                                     <div className="flex items-start gap-3">
                                         <CalendarDays
-                                            size={22}
+                                            size={30}
                                             className="mt-0.5 shrink-0 text-[var(--forest)]"
                                         />
 
                                         <div>
-                                            <h3 className="text-sm font-bold">
+                                            <h3 className="text-sm md:text-xl font-bold">
                                                 Perhatikan Jadwal Pembayaran
                                             </h3>
 
-                                            <p className="mt-2 text-xs leading-6 text-muted-foreground">
+                                            <p className="mt-2 text-xs md:text-lg leading-6 text-muted-foreground">
                                                 Pastikan pembayaran dilakukan
                                                 sesuai jadwal dan ketentuan yang
                                                 diinformasikan oleh pihak
@@ -753,15 +812,15 @@ export default function BiayaKuliah() {
                                             </div>
 
                                             <div>
-                                                <span className="text-xs font-bold tracking-[0.15em] text-[var(--gold)]">
+                                                <span className="text-xs md:text-base font-bold tracking-[0.15em] text-[var(--gold)]">
                                                     TAHAP {item.number}
                                                 </span>
 
-                                                <h3 className="mt-2 font-semibold">
+                                                <h3 className="mt-2 font-semibold md:text-xl">
                                                     {item.title}
                                                 </h3>
 
-                                                <p className="mt-2 text-sm leading-7 text-muted-foreground">
+                                                <p className="mt-2 text-sm md:text-lg leading-7 text-muted-foreground">
                                                     {item.description}
                                                 </p>
                                             </div>
@@ -776,7 +835,7 @@ export default function BiayaKuliah() {
                 {/* =================================
                     FAQ
                 ================================= */}
-                <section className="bg-[var(--surface)] section-pad">
+                <section className="section-pad">
                     <div className="page-shell">
                         <div className="mx-auto max-w-3xl">
                             <motion.div
@@ -787,7 +846,7 @@ export default function BiayaKuliah() {
                                 transition={{ duration: 0.6 }}
                                 className="text-center"
                             >
-                                <span className="eyebrow text-[var(--forest)]">
+                                <span className="eyebrow text-[var(--forest)] md:text-xl">
                                     Pusat Informasi
                                 </span>
 
@@ -795,7 +854,7 @@ export default function BiayaKuliah() {
                                     Pertanyaan Seputar Biaya Kuliah
                                 </h2>
 
-                                <p className="mt-5 leading-8 text-muted-foreground">
+                                <p className="mt-5 leading-8 text-muted-foreground md:text-lg">
                                     Beberapa informasi yang sering ditanyakan
                                     calon mahasiswa dan orang tua mengenai
                                     pembiayaan pendidikan.
@@ -821,7 +880,7 @@ export default function BiayaKuliah() {
                                                 aria-expanded={isOpen}
                                                 className="flex w-full items-center justify-between gap-5 p-5 text-left sm:p-6"
                                             >
-                                                <span className="text-sm font-semibold sm:text-base">
+                                                <span className="font-semibold text-base md:text-lg">
                                                     {faq.question}
                                                 </span>
 
@@ -860,7 +919,7 @@ export default function BiayaKuliah() {
                                                         }}
                                                         className="overflow-hidden"
                                                     >
-                                                        <p className="px-5 pb-6 text-sm leading-7 text-muted-foreground sm:px-6">
+                                                        <p className="px-5 pb-6 text-sm md:text-lg leading-7 text-muted-foreground sm:px-6">
                                                             {faq.answer}
                                                         </p>
                                                     </motion.div>
@@ -877,7 +936,10 @@ export default function BiayaKuliah() {
                 {/* =================================
                     CTA
                 ================================= */}
-                <section id="konsultasi" className="scroll-mt-24 section-pad">
+                <section
+                    id="konsultasi"
+                    className="scroll-mt-24 bg-[var(--surface)] section-pad"
+                >
                     <div className="page-shell">
                         <motion.div
                             initial={{ opacity: 0, y: 25 }}
@@ -890,8 +952,8 @@ export default function BiayaKuliah() {
 
                             <div className="absolute -top-20 -right-20 h-64 w-64 rounded-full bg-[var(--gold)]/10 blur-3xl" />
 
-                            <div className="relative mx-auto max-w-2xl">
-                                <span className="eyebrow text-[var(--gold)]">
+                            <div className="relative mx-auto max-w-4xl">
+                                <span className="eyebrow text-[var(--gold)] md:text-lg">
                                     Butuh Informasi Lebih Lanjut?
                                 </span>
 
@@ -901,7 +963,7 @@ export default function BiayaKuliah() {
                                     Perencanaan Pendidikanmu.
                                 </h2>
 
-                                <p className="mt-6 text-sm leading-8 text-white/70 sm:text-base">
+                                <p className="mt-6 leading-8 text-white/70 text-base md:text-xl">
                                     Jangan ragu untuk bertanya mengenai biaya
                                     pendidikan, pilihan pembayaran, maupun
                                     informasi lainnya. Tim PMB siap membantu
@@ -911,18 +973,18 @@ export default function BiayaKuliah() {
                                 <div className="mt-9 flex flex-wrap justify-center gap-4">
                                     <Link
                                         href="/kontak"
-                                        className="inline-flex items-center gap-3 rounded-md bg-[var(--gold)] px-7 py-3.5 text-sm font-bold text-[var(--forest)] transition hover:bg-white"
+                                        className="inline-flex items-center gap-3 rounded-md bg-[var(--gold)] px-7 py-3.5 text-sm md:text-lg font-bold text-[var(--forest)] transition hover:bg-white"
                                     >
                                         Hubungi PMB
-                                        <ArrowRight size={18} />
+                                        <ArrowRight size={24} />
                                     </Link>
 
                                     <Link
                                         href="/pmb/daftar"
-                                        className="inline-flex items-center gap-3 rounded-md border border-white/30 px-7 py-3.5 text-sm font-semibold text-white transition hover:bg-white/10"
+                                        className="inline-flex items-center gap-3 rounded-md border border-white/30 px-7 py-3.5 text-sm md:text-lg font-semibold text-white transition hover:bg-white/10"
                                     >
                                         Daftar Sekarang
-                                        <ArrowUpRight size={18} />
+                                        <ArrowUpRight size={24} />
                                     </Link>
                                 </div>
                             </div>

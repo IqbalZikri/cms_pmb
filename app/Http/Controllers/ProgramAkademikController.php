@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Fakultas;
+use App\Models\Prodi;
 use App\Models\ProgramAkademik;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
@@ -10,6 +12,34 @@ use Inertia\Inertia;
 
 class ProgramAkademikController extends Controller
 {
+    public function programSarjanaPage()
+    {
+        $programSarjana = Prodi::where('jenjang', 'S1')->with('fakultas')->get();
+        return Inertia::render('public/program-sarjana', [
+            'programSarjana' => $programSarjana
+        ]);
+    }
+
+    public function programMagisterPage()
+    {
+        $programMagister = Prodi::where('jenjang', 'S2')->with('fakultas')->get();
+        return Inertia::render('public/program-magister', [
+            'programMagister' => $programMagister
+        ]);
+    }
+
+    public function programProfesiPage()
+    {
+        $programProfesi = Prodi::where('jenjang', 'profesi')->with('fakultas')->get();
+        return Inertia::render('public/program-profesi', [
+            'programProfesi' => $programProfesi
+        ]);
+    }
+
+    public function programInternasionalPage()
+    {
+        return Inertia::render('public/program-internasional');
+    }
     /**
      * Display a listing of the resource.
      */

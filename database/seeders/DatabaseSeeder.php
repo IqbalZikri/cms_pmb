@@ -22,5 +22,9 @@ class DatabaseSeeder extends Seeder
             'email' => 'admin@example.com',
             'password' => 'admin'
         ]);
+
+        $this->call([
+            SiteSettingSeeder::class
+        ]);
     }
 }

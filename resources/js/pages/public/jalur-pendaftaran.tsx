@@ -83,7 +83,7 @@ function DetailSection({
                 aria-expanded={open}
                 className="flex w-full items-center justify-between gap-4 py-4 text-left"
             >
-                <span className="font-semibold text-foreground">{title}</span>
+                <span className="font-semibold md:text-xl text-foreground">{title}</span>
 
                 <ChevronDown
                     size={19}
@@ -113,7 +113,7 @@ function DetailSection({
                                         className="mt-1 shrink-0 text-[var(--forest)]"
                                     />
 
-                                    <p className="text-sm leading-7 text-muted-foreground">
+                                    <p className="text-sm leading-7 text-muted-foreground md:text-lg">
                                         {item}
                                     </p>
                                 </div>
@@ -526,7 +526,7 @@ export default function JalurPendaftaran() {
                                 <div className="inline-flex items-center gap-3 rounded-full border border-white/20 bg-white/10 px-4 py-2">
                                     <span className="size-2 rounded-full bg-[var(--gold)]" />
 
-                                    <span className="text-xs font-semibold tracking-[0.16em] text-white/80 uppercase">
+                                    <span className="text-xs md:text-lg font-semibold tracking-[0.16em] text-white/80 uppercase">
                                         Penerimaan Mahasiswa Baru
                                     </span>
                                 </div>
@@ -539,7 +539,7 @@ export default function JalurPendaftaran() {
                                     yang Lebih Baik.
                                 </h1>
 
-                                <p className="mt-7 max-w-xl text-base leading-8 text-white/70 sm:text-lg">
+                                <p className="mt-7 max-w-xl text-base md:text-xl leading-8 text-white/70 sm:text-lg">
                                     Temukan jalur penerimaan mahasiswa baru yang
                                     sesuai dengan potensi dan impianmu. Mulai
                                     perjalanan akademikmu bersama Universitas
@@ -626,7 +626,7 @@ export default function JalurPendaftaran() {
                     <div className="page-shell">
                         <div>
                             <div className="mb-10 text-center">
-                                <span className="text-sm md:text-lg font-semibold text-[var(--forest)]">
+                                <span className="text-sm md:text-xl font-semibold text-[var(--forest)]">
                                     PILIHAN PENDAFTARAN
                                 </span>
 
@@ -634,7 +634,7 @@ export default function JalurPendaftaran() {
                                     Temukan Jalur yang Tepat
                                 </h2>
 
-                                <p className="mt-4 leading-7 text-muted-foreground md:text-lg">
+                                <p className="mt-4 leading-7 text-muted-foreground md:text-xl">
                                     Informasi lengkap setiap jalur tersedia di
                                     dalam menu berikut.
                                 </p>
@@ -672,15 +672,15 @@ export default function JalurPendaftaran() {
                                                 </div>
 
                                                 <div className="min-w-0 flex-1">
-                                                    <span className="text-xs font-bold tracking-widest text-[var(--gold)]">
+                                                    <span className="text-xs md:text-base font-bold tracking-widest text-[var(--gold)]">
                                                         JALUR {jalur.number}
                                                     </span>
 
-                                                    <h3 className="mt-1 text-lg font-semibold sm:text-xl">
+                                                    <h3 className="mt-1 md:text-xl font-semibold sm:text-xl">
                                                         {jalur.title}
                                                     </h3>
 
-                                                    <p className="mt-2 text-sm leading-6 text-muted-foreground">
+                                                    <p className="mt-2 text-sm md:text-lg leading-6 text-muted-foreground">
                                                         {jalur.description}
                                                     </p>
                                                 </div>
@@ -788,7 +788,7 @@ export default function JalurPendaftaran() {
                                 variants={reveal}
                                 transition={{ duration: 0.6 }}
                             >
-                                <span className="eyebrow text-[var(--forest)]">
+                                <span className="eyebrow text-[var(--forest)] md:text-xl">
                                     Persiapan Pendaftaran
                                 </span>
 
@@ -796,7 +796,7 @@ export default function JalurPendaftaran() {
                                     Persiapkan Dokumen Pendaftaranmu
                                 </h2>
 
-                                <p className="mt-5 leading-8 text-muted-foreground">
+                                <p className="mt-5 leading-8 text-muted-foreground md:text-lg">
                                     Pastikan seluruh dokumen persyaratan telah
                                     dipersiapkan sebelum melakukan pendaftaran.
                                     Dokumen tambahan dapat berbeda sesuai dengan
@@ -819,7 +819,7 @@ export default function JalurPendaftaran() {
                                                 <Check size={15} />
                                             </div>
 
-                                            <span className="text-sm leading-7 text-muted-foreground">
+                                            <span className="text-sm md:text-lg leading-7 text-muted-foreground">
                                                 {item}
                                             </span>
                                         </div>
@@ -851,7 +851,7 @@ export default function JalurPendaftaran() {
                                         Lengkapi Persyaratanmu
                                     </h3>
 
-                                    <p className="mt-4 text-sm leading-7 text-muted-foreground">
+                                    <p className="mt-4 text-sm md:text-lg leading-7 text-muted-foreground">
                                         Seluruh dokumen dapat diunggah melalui
                                         sistem pendaftaran online setelah calon
                                         mahasiswa berhasil membuat akun dan
@@ -897,7 +897,7 @@ export default function JalurPendaftaran() {
                             <div className="absolute -top-20 -right-20 size-64 rounded-full bg-[var(--gold)]/10 blur-3xl" />
 
                             <div className="relative mx-auto max-w-2xl">
-                                <span className="eyebrow text-[var(--gold)]">
+                                <span className="eyebrow text-[var(--gold)] md:text-xl">
                                     Your Future Starts Here
                                 </span>
 
@@ -907,7 +907,7 @@ export default function JalurPendaftaran() {
                                     Impianmu!
                                 </h2>
 
-                                <p className="mt-6 text-sm leading-8 text-white/70 sm:text-base">
+                                <p className="mt-6 md:text-xl leading-8 text-white/70 text-base">
                                     Jangan lewatkan kesempatan untuk melanjutkan
                                     pendidikan dan mengembangkan potensi dirimu.
                                     Mulai langkah pertamamu bersama Universitas
@@ -919,17 +919,17 @@ export default function JalurPendaftaran() {
                                         href="https://uca.ecampuz.com/eadmisi/"
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className="inline-flex items-center gap-3 rounded-md bg-[var(--gold)] px-7 py-3.5 text-sm font-bold text-[var(--forest)] transition hover:bg-white"
+                                        className="inline-flex items-center gap-3 rounded-md bg-[var(--gold)] px-7 py-3.5 text-sm md:text-xl font-bold text-[var(--forest)] transition hover:bg-white"
                                     >
                                         Daftar Sekarang
-                                        <ArrowRight size={18} />
+                                        <ArrowRight size={24} />
                                     </a>
 
                                     <Link
                                         href="/kontak"
-                                        className="inline-flex items-center gap-3 rounded-md border border-white/30 px-7 py-3.5 text-sm font-semibold text-white transition hover:bg-white/10"
+                                        className="inline-flex items-center gap-3 rounded-md border border-white/30 px-7 py-3.5 text-sm md:text-xl font-semibold text-white transition hover:bg-white/10"
                                     >
-                                        <MessageCircle size={18} />
+                                        <MessageCircle size={24} />
                                         Hubungi Kami
                                     </Link>
                                 </div>

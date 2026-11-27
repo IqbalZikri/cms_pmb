@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Models\PeriodeAkademik;
 use App\Models\SiteSettings;
 use Cache;
 use Illuminate\Http\Request;
@@ -49,9 +50,7 @@ class HandleInertiaRequests extends Middleware
                 'error' => fn() => $request->session()->get('error'),
             ],
             'site' => fn() => Cache::remember('site.settings', 3600, function () {
-                // hasil: ['telepon' => '021-123456', 'email' => '...', ...]
                 $s = SiteSettings::pluck('setting_value', 'setting_key');
-
                 return [
                     'nama' => $s['nama_website'] ?? null,
                     'logo' => $s['logo_url'] ?? null,
@@ -65,6 +64,11 @@ class HandleInertiaRequests extends Middleware
                     'tiktok' => $s['tiktok_url'] ?? null,
                 ];
             }),
+            'periodeAkademik' => fn() => [
+                'periode_akademik' => PeriodeAkademik::whereDate('tgl_mulai', '<=', now())
+                    ->whereDate('tgl_akhir', '>=', now())
+                    ->value('nm_periode'),
+            ],
         ];
     }
 }

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link } from '@inertiajs/react';
+import { motion, AnimatePresence } from 'motion/react';
 import {
     ArrowDown,
     ArrowRight,
@@ -7,710 +7,1189 @@ import {
     Award,
     BookOpen,
     CheckCircle2,
-    ChevronDown,
+    ChevronRight,
     GraduationCap,
     HeartHandshake,
-    Lightbulb,
-    MessageCircle,
+    Landmark,
+    Medal,
+    ScrollText,
     ShieldCheck,
     Sparkles,
+    Star,
+    Users,
     Wallet,
+    BookMarked,
+    Bike,
+    Heart,
+    Building2,
+    FileCheck,
+    Clock,
+    ExternalLink,
 } from 'lucide-react';
-import { AnimatePresence, motion, MotionConfig } from 'motion/react';
 
-const jenisBeasiswa = [
+// ======================================================
+// TYPES
+// ======================================================
+
+interface TautanBeasiswa {
+    label: string;
+    url: string;
+}
+
+interface Beasiswa {
+    id: string;
+    kategori: string;
+    nama: string;
+    slogan?: string;
+    deskripsi: string;
+    icon: React.ElementType;
+    ketentuanUmum?: string[];
+    persyaratan: string[];
+    seleksi: string[];
+    pembiayaan?: string;
+    keunggulan?: string[];
+    mekanisme?: string[];
+    pelaksanaan?: string;
+    catatan?: string[];
+    tautan?: TautanBeasiswa[];
+    statusProsedur?: string;
+}
+
+interface KategoriBeasiswa {
+    id: string;
+    nama: string;
+    slogan: string;
+    deskripsi: string;
+    icon: React.ElementType;
+}
+
+// ======================================================
+// KATEGORI BEASISWA
+// ======================================================
+
+const kategoriBeasiswa: KategoriBeasiswa[] = [
     {
-        nomor: '01',
-        kategori: 'Prestasi Akademik',
-        judul: 'Beasiswa Prestasi',
+        id: 'prestasi',
+        nama: 'Cendekia Berprestasi',
+        slogan: 'Mengukir Prestasi, Menginspirasi Negeri',
         deskripsi:
-            'Dukungan pendidikan bagi calon mahasiswa yang memiliki pencapaian akademik dan semangat untuk terus berkembang.',
+            'Program apresiasi bagi calon mahasiswa yang memiliki prestasi, bakat, dedikasi, dan potensi di berbagai bidang.',
         icon: Award,
-        warna: 'bg-[var(--forest)]',
-        label: 'Akademik',
-        manfaat: [
-            'Ditujukan bagi calon mahasiswa berprestasi',
-            'Mempertimbangkan pencapaian akademik',
-            'Seleksi berdasarkan ketentuan kampus',
-        ],
     },
     {
-        nomor: '02',
-        kategori: 'Dukungan Pendidikan',
-        judul: 'Beasiswa Bantuan Pendidikan',
+        id: 'asa',
+        nama: 'Asa Cendekia',
+        slogan: 'Merawat Harapan, Mewujudkan Masa Depan',
         deskripsi:
-            'Kesempatan memperoleh dukungan biaya pendidikan bagi calon mahasiswa yang membutuhkan bantuan finansial.',
+            'Program bantuan pendidikan untuk memperluas kesempatan memperoleh pendidikan tinggi bagi masyarakat.',
         icon: HeartHandshake,
-        warna: 'bg-[#76603B]',
-        label: 'Ekonomi',
-        manfaat: [
-            'Mempertimbangkan kondisi ekonomi keluarga',
-            'Membutuhkan dokumen pendukung',
-            'Mengikuti proses verifikasi',
+    },
+    {
+        id: 'guru',
+        nama: 'Cendekia Guru Nusantara',
+        slogan: 'Mencerdaskan Pendidik, Memajukan Negeri',
+        deskripsi:
+            'Program bantuan pendidikan bagi para pendidik yang ingin melanjutkan atau menuntaskan pendidikan formal.',
+        icon: BookOpen,
+    },
+    {
+        id: 'insan',
+        nama: 'Insan Cendekia',
+        slogan: 'Bersama Yayasan Islamic Village',
+        deskripsi:
+            'Program beasiswa internal Yayasan Islamic Village untuk keluarga besar Yayasan Islamic Village dan Universitas Cendekia Abditama.',
+        icon: Landmark,
+    },
+];
+
+// ======================================================
+// DATA BEASISWA
+// ======================================================
+
+const daftarBeasiswa: Beasiswa[] = [
+    // --------------------------------------------------
+    // CENDEKIA BERPRESTASI
+    // --------------------------------------------------
+
+    {
+        id: 'non-akademik',
+        kategori: 'prestasi',
+        nama: 'Prestasi Non-Akademik',
+        slogan: 'Apresiasi Bakat dan Prestasi',
+        deskripsi:
+            'Universitas Cendekia Abditama mengapresiasi calon mahasiswa yang memiliki bakat atau prestasi non-akademik di berbagai bidang, seperti olahraga, seni, keagamaan, organisasi, dan kompetisi.',
+        icon: Medal,
+        ketentuanUmum: [
+            'Diperuntukkan bagi calon mahasiswa yang memiliki bakat atau prestasi non-akademik.',
+            'Prestasi dapat berasal dari bidang olahraga, seni, keagamaan, organisasi, dan kompetisi lainnya.',
+        ],
+        persyaratan: [
+            'Calon mahasiswa merupakan lulusan SLTA (SMA/SMK/MA/Paket C) dua tahun terakhir, yaitu 2027 dan 2026.',
+            'Memiliki minimal penghargaan atau juara pada tingkat Kabupaten/Kota.',
+            'Dibuktikan dengan sertifikat atau piagam yang mencantumkan identitas peserta, penyelenggara, tingkat kompetisi, dan tahun penyelenggaraan.',
+        ],
+        seleksi: [
+            'Calon mahasiswa menyerahkan seluruh dokumen persyaratan kepada tim PMB untuk diverifikasi.',
+            'Tim verifikasi melakukan penilaian terhadap dokumen yang telah diserahkan.',
+            'Tim verifikasi memberikan rekomendasi atau hasil penilaian dokumen berupa lulus atau tidak lulus.',
+            'Hasil seleksi diumumkan dalam waktu tiga hari kerja sejak dokumen diunggah.',
+            'Batas waktu registrasi maksimal 14 hari setelah pendaftar dinyatakan diterima atau lolos seleksi.',
+        ],
+        pembiayaan:
+            'Ketentuan pembiayaan yang diperoleh mengikuti SK Rektor tentang Biaya Kuliah Universitas Cendekia Abditama.',
+        statusProsedur: 'Diagram alur penerimaan belum tersedia.',
+    },
+
+    {
+        id: 'tahfidz',
+        kategori: 'prestasi',
+        nama: 'Tahfidz Al-Qur’an',
+        slogan: 'Apresiasi Dedikasi Spiritual',
+        deskripsi:
+            'Melalui jalur ini, Universitas Cendekia Abditama memberikan apresiasi atas dedikasi spiritual calon mahasiswa yang memiliki hafalan Al-Qur’an. Program ini bertujuan membentuk generasi intelektual yang memiliki dasar religius yang kuat.',
+        icon: BookMarked,
+        ketentuanUmum: [
+            'Diperuntukkan bagi calon mahasiswa yang memiliki hafalan Al-Qur’an.',
+            'Menjadi bentuk apresiasi terhadap dedikasi spiritual calon mahasiswa.',
+        ],
+        persyaratan: [
+            'Calon mahasiswa merupakan lulusan SLTA (SMA/SMK/MA/Paket C) dua tahun terakhir, yaitu 2027 dan 2026.',
+            'Mengikuti tes akademik berbasis CBT.',
+            'Memiliki hafalan Al-Qur’an minimal 5 juz.',
+            'Dibuktikan dengan sertifikat, syahadah, atau surat keterangan hafalan Al-Qur’an.',
+        ],
+        seleksi: [
+            'Mengikuti tes hafalan oleh tim penguji yang ditunjuk oleh pimpinan.',
+            'Mengisi asesmen diri jalur Tahfidz.',
+            'Calon mahasiswa mengikuti tes hafalan sesuai jadwal atau waktu yang telah ditentukan.',
+            'Tim penguji memberikan penilaian berdasarkan hasil tes hafalan.',
+            'Tim penguji memberikan rekomendasi hasil tes berupa lulus atau tidak lulus.',
+            'Hasil seleksi diumumkan dalam waktu tiga hari kerja sejak dokumen diunggah.',
+            'Batas waktu registrasi maksimal 14 hari setelah pendaftar dinyatakan diterima atau lolos seleksi.',
+        ],
+        pembiayaan:
+            'Ketentuan pembiayaan yang diperoleh mengikuti SK Rektor tentang Biaya Kuliah Universitas Cendekia Abditama.',
+        statusProsedur: 'Diagram alur penerimaan belum tersedia.',
+    },
+
+    {
+        id: 'yatim',
+        kategori: 'prestasi',
+        nama: 'Beasiswa Yatim',
+        slogan: 'Kesempatan Pendidikan untuk Masa Depan',
+        deskripsi:
+            'Program bantuan finansial atau pembebasan biaya kuliah yang diberikan Universitas Cendekia Abditama kepada calon mahasiswa yang kehilangan ayah (yatim) atau kedua orang tuanya (yatim piatu), untuk memastikan mereka dapat menempuh pendidikan tinggi tanpa hambatan biaya.',
+        icon: Heart,
+        ketentuanUmum: [
+            'Diperuntukkan bagi calon mahasiswa yatim atau yatim piatu.',
+            'Memberikan dukungan pendidikan agar calon mahasiswa dapat melanjutkan pendidikan tinggi tanpa hambatan biaya.',
+        ],
+        persyaratan: [
+            'Calon mahasiswa merupakan lulusan SLTA (SMA/SMK/MA/Paket C) dua tahun terakhir, yaitu 2027 dan 2026.',
+            'Mengikuti tes akademik.',
+            'Melampirkan surat keterangan kematian orang tua dari kelurahan atau desa.',
+            'Melampirkan surat keterangan tidak mampu.',
+            'Melampirkan surat penghasilan orang tua (ibu) bermaterai.',
+            'Melampirkan Kartu Keluarga (KK) yang sudah diperbarui.',
+        ],
+        seleksi: [
+            'Calon mahasiswa menyerahkan seluruh dokumen persyaratan kepada tim PMB untuk diverifikasi.',
+            'Tim verifikasi melakukan penilaian terhadap dokumen yang telah diserahkan.',
+            'Tim verifikasi memberikan rekomendasi atau hasil penilaian dokumen berupa lulus atau tidak lulus.',
+            'Hasil seleksi diumumkan dalam waktu tiga hari kerja sejak dokumen diunggah.',
+            'Batas waktu registrasi maksimal 14 hari setelah pendaftar dinyatakan diterima atau lolos seleksi.',
+        ],
+        pembiayaan:
+            'Ketentuan pembiayaan yang diperoleh mengikuti SK Rektor tentang Biaya Kuliah Universitas Cendekia Abditama.',
+        statusProsedur:
+            'Alur penerimaan masih dalam tahap persiapan dan penetapan.',
+    },
+
+    {
+        id: 'ojek-online',
+        kategori: 'prestasi',
+        nama: 'Beasiswa Ojek Online',
+        slogan: 'Dukungan untuk Keluarga Pengemudi',
+        deskripsi:
+            'Program bantuan finansial atau pembebasan biaya kuliah yang diberikan Universitas Cendekia Abditama kepada calon mahasiswa yang bekerja sebagai pengemudi ojek online atau merupakan anak dari pengemudi ojek online.',
+        icon: Bike,
+        ketentuanUmum: [
+            'Diperuntukkan bagi calon mahasiswa yang bekerja sebagai pengemudi ojek online atau anak dari pengemudi ojek online.',
+            'Memberikan kesempatan memperoleh pendidikan tinggi melalui bantuan biaya pendidikan.',
+        ],
+        persyaratan: [
+            'Calon mahasiswa merupakan lulusan SLTA (SMA/SMK/MA/Paket C).',
+            'Mengikuti tes akademik.',
+            'Melampirkan akun resmi pengguna driver sesuai dengan ketentuan.',
+            'Melampirkan surat keterangan tidak mampu.',
+            'Melampirkan Kartu Keluarga (KK).',
+        ],
+        seleksi: [
+            'Calon mahasiswa menyerahkan seluruh dokumen persyaratan kepada tim PMB untuk diverifikasi.',
+            'Tim verifikasi melakukan penilaian terhadap dokumen yang telah diserahkan.',
+            'Tim verifikasi memberikan rekomendasi atau hasil penilaian dokumen berupa lulus atau tidak lulus.',
+            'Hasil seleksi diumumkan dalam waktu tiga hari kerja sejak dokumen diunggah.',
+            'Batas waktu registrasi maksimal 14 hari setelah pendaftar dinyatakan diterima atau lolos seleksi.',
+        ],
+        pembiayaan:
+            'Ketentuan pembiayaan yang diperoleh mengikuti SK Rektor tentang Biaya Kuliah Universitas Cendekia Abditama.',
+        statusProsedur:
+            'Alur penerimaan masih dalam tahap persiapan dan penetapan.',
+    },
+
+    // --------------------------------------------------
+    // ASA CENDEKIA
+    // --------------------------------------------------
+
+    {
+        id: 'kip-kuliah',
+        kategori: 'asa',
+        nama: 'Kartu Indonesia Pintar Kuliah (KIP-K)',
+        slogan: 'Kesempatan Kuliah untuk Semua',
+        deskripsi:
+            'Kartu Indonesia Pintar Kuliah (KIP-K) merupakan bantuan biaya pendidikan bagi calon mahasiswa dari keluarga dengan keterbatasan ekonomi, tetapi memiliki potensi akademik yang baik. Pelaksanaannya diatur oleh Kementerian Pendidikan Tinggi, Sains, dan Teknologi dengan kuota yang telah ditetapkan.',
+        icon: GraduationCap,
+        ketentuanUmum: [
+            'Calon mahasiswa belum pernah mendaftar atau belum terdaftar di kampus lain.',
+            'Memiliki potensi akademik yang baik, tetapi memiliki keterbatasan ekonomi atau berasal dari keluarga miskin/rentan miskin.',
+        ],
+        keunggulan: [
+            'Pembebasan biaya kuliah atau biaya pendidikan yang dibayarkan langsung kepada Universitas Cendekia Abditama.',
+            'Bantuan biaya hidup yang ditetapkan oleh Pusat Layanan Pembiayaan Pendidikan (PUSLAPDIK) berdasarkan perhitungan indeks harga lokal dari masing-masing wilayah perguruan tinggi.',
+        ],
+        persyaratan: [
+            'Calon mahasiswa merupakan lulusan SLTA (SMA/SMK/MA/Paket C) tiga tahun terakhir, yaitu 2027, 2026, dan 2025.',
+            'Wajib terdaftar atau memiliki akun KIP Kuliah Kemendiktisaintek.',
+            'Tidak sedang menerima bantuan biaya pendidikan atau beasiswa lain dari APBN/APBD.',
+            'Masuk dalam Data Tunggal Sosial Ekonomi Nasional (DTSEN) desil 1–4.',
+        ],
+        seleksi: [
+            'Calon mahasiswa mendaftar melalui sistem resmi KIP Kuliah dan memperoleh nomor pendaftaran KIP Kuliah.',
+            'Mengisi formulir dan melengkapi dokumen pendukung yang tersedia pada akun KIP Kuliah.',
+            'Calon mahasiswa melakukan pendaftaran melalui sistem PMB Universitas Cendekia Abditama.',
+        ],
+        mekanisme: [
+            'Mengakses website resmi KIP Kuliah Kemendiktisaintek.',
+            'Melakukan pendaftaran dan memperoleh nomor pendaftaran KIP Kuliah.',
+            'Mengisi formulir serta melengkapi dokumen pendukung pada akun KIP Kuliah.',
+            'Melakukan pendaftaran melalui sistem PMB Universitas Cendekia Abditama.',
+        ],
+        pembiayaan:
+            'Bantuan KIP Kuliah berupa bantuan biaya pendidikan dan bantuan biaya hidup. Besaran bantuan ditentukan oleh Kemendiktisaintek.',
+        pelaksanaan:
+            'Pendaftaran dan seleksi KIP Kuliah diselenggarakan sesuai jadwal jalur beasiswa KIP di PMB UCA Tahun Akademik 2027/2028 dan mengacu pada pedoman KIP Kuliah Kemendiktisaintek tahun 2027.',
+        tautan: [
+            {
+                label: 'Website KIP Kuliah',
+                url: 'https://kip-kuliah.kemdiktisaintek.go.id/',
+            },
+            {
+                label: 'Pendaftaran PMB UCA',
+                url: 'https://uca.ecampuz.com/eadmisi/',
+            },
+        ],
+        statusProsedur: 'Diagram alur penerimaan belum tersedia.',
+    },
+
+    {
+        id: 'tanggem',
+        kategori: 'asa',
+        nama: 'Tangerang Gemilang (TANGGEM)',
+        slogan: 'Pendidikan untuk Putra-Putri Daerah',
+        deskripsi:
+            'Beasiswa Tangerang Gemilang merupakan program bantuan biaya pendidikan (Full Funding) dari Pemerintah Kabupaten Tangerang yang ditujukan bagi masyarakat berpenghasilan rendah atau keluarga kurang mampu yang berdomisili di Kabupaten Tangerang.',
+        icon: Landmark,
+        ketentuanUmum: [
+            'Beasiswa khusus putra-putri daerah Kabupaten Tangerang.',
+            'Terdaftar dalam Data Tunggal Sosial Ekonomi Nasional (DTSEN) kategori desil 1 sampai 4.',
+            'Pendaftaran terbuka bagi calon mahasiswa baru, mahasiswa aktif (On Going), dan mahasiswa semester akhir.',
+        ],
+        keunggulan: [
+            'Bantuan biaya kuliah.',
+            'Bantuan biaya hidup.',
+            'Bantuan biaya penelitian khusus mahasiswa semester akhir.',
+        ],
+        persyaratan: [
+            'Berdomisili di Kabupaten Tangerang, dibuktikan dengan KTP atau Kartu Keluarga.',
+            'Merupakan siswa kelas 12 atau lulusan tahun berjalan.',
+            'Berusia maksimal 20 tahun.',
+            'Diutamakan terdaftar dalam DTSEN desil 1–4.',
+            'Lolos seleksi Beasiswa Tangerang Gemilang.',
+        ],
+        seleksi: [
+            'Calon mahasiswa mendaftar melalui tautan resmi Beasiswa Tangerang Gemilang.',
+            'Mengikuti mekanisme seleksi sesuai ketentuan yang berlaku dari Pemerintah Kabupaten Tangerang.',
+        ],
+        mekanisme: [
+            'Mengakses website resmi Beasiswa Tangerang Gemilang.',
+            'Melakukan pendaftaran sesuai petunjuk penyelenggara.',
+            'Mengikuti tahapan seleksi sesuai peraturan Pemerintah Kabupaten Tangerang.',
+        ],
+        pembiayaan:
+            'Program ini mencakup bantuan biaya kuliah, biaya hidup, dan biaya penelitian khusus mahasiswa semester akhir.',
+        pelaksanaan:
+            'Waktu pelaksanaan mengikuti peraturan Pemerintah Kabupaten Tangerang sebagai badan penyelenggara.',
+        tautan: [
+            {
+                label: 'Website Beasiswa Tangerang Gemilang',
+                url: 'https://beasiswa.tangerangkab.go.id/',
+            },
         ],
     },
+
     {
-        nomor: '03',
-        kategori: 'Potensi dan Talenta',
-        judul: 'Beasiswa Nonakademik',
+        id: 'csr',
+        kategori: 'asa',
+        nama: 'Corporate Social Responsibility (CSR)',
+        slogan: 'Kolaborasi untuk Pendidikan',
         deskripsi:
-            'Apresiasi bagi calon mahasiswa yang memiliki prestasi, bakat, dan pengalaman di bidang nonakademik.',
-        icon: Lightbulb,
-        warna: 'bg-[#8A593A]',
-        label: 'Nonakademik',
-        manfaat: [
-            'Prestasi olahraga atau seni',
-            'Pengalaman kompetisi dan organisasi',
-            'Melampirkan bukti pencapaian',
+            'Beasiswa Corporate Social Responsibility (CSR) merupakan bentuk bantuan biaya pendidikan yang diberikan oleh perusahaan kepada pelajar, mahasiswa, atau anak karyawan sebagai wujud tanggung jawab sosial dan lingkungan perusahaan.',
+        icon: Building2,
+        persyaratan: [],
+        seleksi: [],
+        catatan: [
+            'Informasi mengenai persyaratan, mekanisme seleksi, dan ketentuan pembiayaan khusus program CSR belum dirinci dalam dokumen sumber.',
         ],
     },
-];
 
-const persyaratan = [
-    {
-        nomor: '01',
-        judul: 'Identitas Diri',
-        deskripsi:
-            'Kartu identitas diri dan dokumen pendukung sesuai ketentuan.',
-    },
-    {
-        nomor: '02',
-        judul: 'Dokumen Akademik',
-        deskripsi:
-            'Ijazah atau surat keterangan lulus dan rapor/transkrip nilai.',
-    },
-    {
-        nomor: '03',
-        judul: 'Bukti Prestasi',
-        deskripsi:
-            'Sertifikat atau dokumen penghargaan jika mendaftar jalur prestasi.',
-    },
-    {
-        nomor: '04',
-        judul: 'Dokumen Pendukung',
-        deskripsi:
-            'Dokumen ekonomi atau surat keterangan lain sesuai jenis beasiswa.',
-    },
-];
+    // --------------------------------------------------
+    // GURU NUSANTARA
+    // --------------------------------------------------
 
-const tahapan = [
     {
-        nomor: '01',
-        judul: 'Pilih Beasiswa',
+        id: 'guru-nusantara',
+        kategori: 'guru',
+        nama: 'Beasiswa Guru Nusantara',
+        slogan: 'Mencerdaskan Pendidik, Memajukan Negeri',
         deskripsi:
-            'Kenali jenis beasiswa yang tersedia dan pilih program yang sesuai dengan kondisi serta potensi kamu.',
+            'Beasiswa ini merupakan bantuan biaya atau pembebasan sebagian komponen biaya studi yang diberikan kepada para pendidik (guru) agar dapat melanjutkan atau menuntaskan pendidikan formal ke jenjang yang lebih tinggi.',
+        icon: BookOpen,
+        ketentuanUmum: [
+            'Berlaku untuk seluruh program studi kecuali Fakultas Ilmu Kesehatan dan Magister Pendidikan Agama Islam.',
+        ],
+        persyaratan: [
+            'Aktif bekerja sebagai guru berstatus tetap pada jenjang SD/SMP/SMA/SMK/MA atau sederajat dengan masa kerja minimal satu tahun.',
+            'Mengajukan permohonan beasiswa dengan menyertakan bukti pengangkatan sebagai guru (SK).',
+            'Melampirkan Kartu Keluarga sebagai bukti anggota keluarga yang berprofesi sebagai guru.',
+            'Melampirkan surat rekomendasi dari organisasi profesi guru, seperti PGRI, PGRA, PGTK, MGMP, atau organisasi lainnya.',
+        ],
+        seleksi: [
+            'Calon mahasiswa menyerahkan seluruh dokumen persyaratan kepada tim PMB untuk diverifikasi.',
+            'Tim verifikasi melakukan penilaian terhadap dokumen yang telah diserahkan.',
+            'Tim verifikasi memberikan rekomendasi atau hasil penilaian dokumen berupa lulus atau tidak lulus.',
+            'Hasil seleksi diumumkan dalam waktu tiga hari kerja sejak dokumen diunggah.',
+            'Batas waktu registrasi maksimal 14 hari setelah pendaftar dinyatakan diterima atau lolos seleksi.',
+        ],
+        pembiayaan:
+            'Ketentuan pembiayaan yang diperoleh mengikuti SK Rektor tentang Biaya Kuliah Universitas Cendekia Abditama.',
     },
-    {
-        nomor: '02',
-        judul: 'Siapkan Dokumen',
-        deskripsi:
-            'Lengkapi seluruh persyaratan administrasi dan dokumen pendukung yang dibutuhkan.',
-    },
-    {
-        nomor: '03',
-        judul: 'Ajukan Pendaftaran',
-        deskripsi:
-            'Hubungi bagian PMB atau ikuti prosedur pengajuan melalui kanal resmi kampus.',
-    },
-    {
-        nomor: '04',
-        judul: 'Proses Seleksi',
-        deskripsi:
-            'Pihak kampus melakukan pemeriksaan dokumen dan seleksi berdasarkan ketentuan program.',
-    },
-    {
-        nomor: '05',
-        judul: 'Pengumuman',
-        deskripsi:
-            'Calon penerima memperoleh informasi hasil seleksi melalui kanal komunikasi resmi kampus.',
-    },
-];
 
-const faq = [
+    // --------------------------------------------------
+    // INSAN CENDEKIA
+    // --------------------------------------------------
+
     {
-        pertanyaan: 'Siapa saja yang bisa mendaftar beasiswa?',
-        jawaban:
-            'Calon mahasiswa baru dapat mengajukan beasiswa sesuai dengan jenis program dan ketentuan yang ditetapkan oleh pihak kampus.',
-    },
-    {
-        pertanyaan: 'Apakah saya bisa mendaftar lebih dari satu beasiswa?',
-        jawaban:
-            'Ketentuan mengenai pendaftaran lebih dari satu program beasiswa mengikuti kebijakan masing-masing penyelenggara. Silakan konfirmasi kepada bagian PMB.',
-    },
-    {
-        pertanyaan: 'Apakah beasiswa mencakup seluruh biaya kuliah?',
-        jawaban:
-            'Cakupan bantuan berbeda-beda untuk setiap program. Besaran dan komponen biaya yang ditanggung perlu dikonfirmasi melalui informasi resmi kampus.',
-    },
-    {
-        pertanyaan: 'Bagaimana cara mengetahui hasil seleksi?',
-        jawaban:
-            'Informasi hasil seleksi akan disampaikan melalui kanal komunikasi resmi kampus sesuai jadwal yang ditetapkan.',
-    },
-    {
-        pertanyaan: 'Apakah dokumen persyaratan bisa dikirim secara online?',
-        jawaban:
-            'Mekanisme pengumpulan dokumen mengikuti prosedur pendaftaran yang berlaku. Hubungi bagian PMB untuk mengetahui metode pengajuan yang tersedia.',
+        id: 'insan-cendekia',
+        kategori: 'insan',
+        nama: 'Beasiswa Insan Cendekia (Internal YIV)',
+        slogan: 'Apresiasi Keluarga Besar Islamic Village',
+        deskripsi:
+            'Beasiswa ini diberikan oleh Yayasan Islamic Village kepada calon mahasiswa lulusan sekolah Yayasan Islamic Village, karyawan Yayasan Islamic Village, dan keluarga alumni Universitas Cendekia Abditama.',
+        icon: Users,
+        ketentuanUmum: [
+            'Berlaku untuk seluruh program studi kecuali Fakultas Ilmu Kesehatan.',
+        ],
+        persyaratan: [
+            'Lulusan sekolah Yayasan Islamic Village dalam tiga tahun terakhir.',
+            'Karyawan Yayasan Islamic Village yang dibuktikan dengan SK pengangkatan karyawan.',
+            'Keluarga alumni Universitas Cendekia Abditama.',
+        ],
+        seleksi: [
+            'Calon mahasiswa menyerahkan seluruh dokumen persyaratan kepada tim PMB untuk diverifikasi.',
+            'Tim verifikasi melakukan penilaian terhadap dokumen yang telah diserahkan.',
+            'Tim verifikasi memberikan rekomendasi atau hasil penilaian dokumen.',
+        ],
+        pembiayaan:
+            'Ketentuan pembiayaan yang diperoleh mengikuti SK Rektor tentang Biaya Kuliah Universitas Cendekia Abditama.',
     },
 ];
 
-export default function Beasiswa() {
-    const [faqAktif, setFaqAktif] = useState<number | null>(0);
+const fadeUp = {
+    hidden: {
+        opacity: 0,
+        y: 30,
+    },
+    visible: {
+        opacity: 1,
+        y: 0,
+        transition: {
+            duration: 0.6,
+            ease: 'easeOut' as const,
+        },
+    },
+};
+
+// ======================================================
+// REUSABLE SECTION
+// ======================================================
+
+interface DetailSectionProps {
+    title: string;
+    icon: React.ElementType;
+    items: string[];
+    variant?: 'default' | 'number';
+}
+
+function DetailSection({
+    title,
+    icon: Icon,
+    items,
+    variant = 'default',
+}: DetailSectionProps) {
+    if (!items.length) return null;
 
     return (
-        <MotionConfig reducedMotion="user">
-            <main className="overflow-hidden bg-background text-foreground">
-                {/* HERO */}
-                <section className="relative isolate overflow-hidden bg-[var(--forest)] text-white">
-                    <motion.img
-                        src="/gedung/DSC06345.jpg"
-                        alt="Gedung Universitas Cendekia Abditama"
-                        className="absolute inset-0 -z-20 size-full object-cover object-center"
-                        initial={{ scale: 1.15 }}
-                        animate={{ scale: 1 }}
-                        transition={{
-                            duration: 3,
-                            ease: 'easeOut',
-                        }}
-                    />
+        <div className="rounded-2xl border border-border bg-card p-5 sm:p-7">
+            <div className="mb-6 flex items-center gap-3">
+                <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-[var(--forest)]/10 text-[var(--forest)]">
+                    <Icon size={20} />
+                </div>
 
-                    {/* Overlay */}
-                    <motion.div
-                        className="absolute inset-0 -z-10 bg-black/75"
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        transition={{ duration: 1.2 }}
-                    />
+                <h4 className="text-lg font-bold text-[var(--ink)] md:text-xl">
+                    {title}
+                </h4>
+            </div>
 
-                    {/* Decorative light */}
-                    <motion.div
-                        className="absolute -top-40 -right-40 -z-10 size-[500px] rounded-full bg-[#D8B66A]/15 blur-[100px]"
-                        animate={{
-                            x: [0, -30, 0],
-                            y: [0, 25, 0],
-                        }}
-                        transition={{
-                            duration: 9,
-                            repeat: Infinity,
-                            ease: 'easeInOut',
-                        }}
-                    />
-                    <div className="absolute inset-0 -z-10 bg-heritage-pattern opacity-20" />
-
-                    <div className="absolute -top-40 -right-32 -z-10 h-[550px] w-[550px] rounded-full border border-white/10" />
-                    <div className="absolute -top-24 -right-16 -z-10 h-[420px] w-[420px] rounded-full border border-white/10" />
-                    <div className="absolute -bottom-48 left-1/3 -z-10 h-[400px] w-[400px] rounded-full bg-[var(--gold)]/10 blur-3xl" />
-
-                    <div className="relative page-shell grid min-h-[610px] items-center gap-14 py-24 lg:grid-cols-[1.1fr_0.9fr] lg:py-28">
-                        <motion.div
-                            initial={{ opacity: 0, y: 25 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.7 }}
-                        >
-                            <div className="mb-7 flex items-center gap-3">
-                                <span className="h-px w-10 bg-[var(--gold)]" />
-                                <span className="eyebrow text-[var(--gold)]">
-                                    Beasiswa & Dukungan Pendidikan
-                                </span>
-                            </div>
-
-                            <h1 className="max-w-3xl text-5xl leading-[1.12] font-[var(--font-display)] tracking-tight sm:text-6xl lg:text-7xl">
-                                Kesempatan Besar,
-                                <span className="block text-[var(--gold)] italic">
-                                    Masa Depan Cerah.
-                                </span>
-                            </h1>
-
-                            <p className="mt-8 max-w-xl text-base leading-8 text-white/70 sm:text-lg">
-                                Setiap orang berhak mendapatkan kesempatan untuk
-                                berkembang. Temukan peluang beasiswa yang
-                                mendukung perjalanan pendidikan dan masa
-                                depanmu.
-                            </p>
-
-                            <div className="mt-10 flex flex-wrap gap-4">
-                                <a
-                                    href="#pilihan-beasiswa"
-                                    className="group inline-flex items-center gap-3 rounded-full bg-[var(--gold)] px-7 py-4 text-sm font-semibold text-[var(--forest)] transition hover:bg-white"
-                                >
-                                    Jelajahi Beasiswa
-                                    <ArrowRight
-                                        size={17}
-                                        className="transition-transform group-hover:translate-x-1"
-                                    />
-                                </a>
-
-                                <a
-                                    href="#alur-pendaftaran"
-                                    className="inline-flex items-center gap-3 rounded-full border border-white/25 px-7 py-4 text-sm font-semibold text-white transition hover:bg-white/10"
-                                >
-                                    Cara Pendaftaran
-                                    <ArrowDown size={17} />
-                                </a>
-                            </div>
-                        </motion.div>
-
-                        {/* HERO VISUAL */}
-                        <motion.div
-                            initial={{ opacity: 0, scale: 0.94 }}
-                            animate={{ opacity: 1, scale: 1 }}
-                            transition={{ duration: 0.8, delay: 0.15 }}
-                            className="relative mx-auto w-full max-w-md"
-                        >
-                            <div className="relative aspect-[4/4.5] overflow-hidden rounded-t-[180px] rounded-b-3xl border border-white/15 bg-white/5 p-5">
-                                <div className="flex h-full flex-col justify-between rounded-t-[160px] rounded-b-2xl border border-white/10 p-7">
-                                    <div className="flex items-center justify-between">
-                                        <span className="text-xs font-medium tracking-[0.25em] text-white/60 uppercase">
-                                            Invest in your future
-                                        </span>
-                                        <Sparkles
-                                            className="text-[var(--gold)]"
-                                            size={23}
-                                        />
-                                    </div>
-
-                                    <div className="relative mx-auto flex h-52 w-52 items-center justify-center">
-                                        <div className="absolute inset-0 rounded-full border border-[var(--gold)]/30" />
-                                        <div className="absolute inset-5 rounded-full border border-[var(--gold)]/30" />
-                                        <div className="absolute inset-10 rounded-full border border-[var(--gold)]/30" />
-
-                                        <div className="flex h-28 w-28 items-center justify-center rounded-full bg-[var(--gold)] text-[var(--forest)] shadow-2xl shadow-black/20">
-                                            <GraduationCap
-                                                size={58}
-                                                strokeWidth={1.3}
-                                            />
-                                        </div>
-
-                                        <div className="absolute top-5 right-2 flex h-10 w-10 items-center justify-center rounded-full bg-white text-[var(--forest)]">
-                                            <Award size={21} />
-                                        </div>
-                                        <div className="absolute bottom-7 left-1 flex h-9 w-9 items-center justify-center rounded-full bg-[var(--gold)] text-[var(--forest)]">
-                                            <Sparkles size={18} />
-                                        </div>
-                                    </div>
-
-                                    <div>
-                                        <p className="text-3xl font-[var(--font-display)] text-white italic">
-                                            Your potential
-                                        </p>
-                                        <p className="mt-1 text-sm text-white/55">
-                                            deserves an opportunity.
-                                        </p>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div className="absolute -bottom-5 -left-8 hidden items-center gap-3 rounded-2xl border border-border bg-card p-4 text-foreground shadow-xl sm:flex">
-                                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--gold)]/20 text-[var(--forest)]">
-                                    <ShieldCheck size={23} />
-                                </div>
-                                <div>
-                                    <p className="text-sm font-bold">
-                                        Raih Kesempatanmu
-                                    </p>
-                                    <p className="text-xs text-muted-foreground">
-                                        Mulai dari sekarang
-                                    </p>
-                                </div>
-                            </div>
-                        </motion.div>
-                    </div>
-
-                    <div className="page-shell pb-8">
-                        <div className="flex items-center justify-between border-t border-white/15 pt-6 text-xs text-white/50">
-                            <span>Informasi Beasiswa</span>
-                            <span>
-                                Temukan peluangmu · Wujudkan cita-citamu
+            <div className="space-y-4">
+                {items.map((item, index) => (
+                    <div key={index} className="flex items-start gap-3">
+                        {variant === 'number' ? (
+                            <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-[var(--forest)] text-xs font-bold text-white md:text-base">
+                                {index + 1}
                             </span>
-                        </div>
-                    </div>
-                </section>
+                        ) : (
+                            <CheckCircle2
+                                size={18}
+                                className="mt-0.5 shrink-0 text-[var(--forest)]"
+                            />
+                        )}
 
-                {/* INTRO */}
-                <section className="section-pad">
-                    <div className="page-shell grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-end">
-                        <div>
-                            <span className="eyebrow text-[var(--forest)]">
-                                Pendidikan untuk Semua
-                            </span>
-                            <h2 className="mt-5 text-4xl leading-tight font-[var(--font-display)] sm:text-5xl">
-                                Bakat dan potensi tidak seharusnya terhalang
-                                oleh{' '}
-                                <span className="text-[var(--forest)] italic">
-                                    kesempatan.
-                                </span>
-                            </h2>
-                        </div>
-
-                        <div className="lg:pb-2 lg:pl-12">
-                            <p className="text-base leading-8 text-muted-foreground">
-                                Program beasiswa hadir sebagai salah satu bentuk
-                                dukungan agar calon mahasiswa dapat melanjutkan
-                                pendidikan tinggi. Melalui berbagai peluang
-                                bantuan pendidikan, kamu dapat mempersiapkan
-                                masa depan dengan lebih percaya diri.
-                            </p>
-                            <div className="mt-7 flex items-center gap-3 text-sm font-semibold text-[var(--forest)]">
-                                <span className="h-px w-10 bg-[var(--gold)]" />
-                                Kesempatan untuk terus bertumbuh
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                {/* PILIHAN BEASISWA */}
-                <section
-                    id="pilihan-beasiswa"
-                    className="scroll-mt-24 bg-[var(--surface)] section-pad"
-                >
-                    <div className="page-shell">
-                        <div className="mb-14 flex flex-col justify-between gap-6 md:flex-row md:items-end">
-                            <div className="max-w-2xl">
-                                <span className="eyebrow text-[var(--forest)]">
-                                    Peluang Pendidikan
-                                </span>
-                                <h2 className="mt-4 text-4xl font-[var(--font-display)] sm:text-5xl">
-                                    Temukan beasiswa yang tepat untukmu.
-                                </h2>
-                                <p className="mt-5 leading-7 text-muted-foreground">
-                                    Kenali beberapa kategori program beasiswa
-                                    yang dapat menjadi referensi dalam
-                                    merencanakan pendidikanmu.
-                                </p>
-                            </div>
-
-                            <span className="hidden text-sm text-muted-foreground md:block">
-                                01 — 03 / Program Beasiswa
-                            </span>
-                        </div>
-
-                        <div className="grid gap-6 lg:grid-cols-3">
-                            {jenisBeasiswa.map((item, index) => {
-                                const Icon = item.icon;
-
-                                return (
-                                    <motion.article
-                                        key={item.nomor}
-                                        initial={{ opacity: 0, y: 25 }}
-                                        whileInView={{ opacity: 1, y: 0 }}
-                                        viewport={{ once: true }}
-                                        transition={{
-                                            duration: 0.5,
-                                            delay: index * 0.12,
-                                        }}
-                                        className="group flex flex-col border border-border bg-card p-7 transition duration-300 hover:-translate-y-2 hover:shadow-xl sm:p-8"
-                                    >
-                                        <div className="flex items-center justify-between">
-                                            <span className="text-sm font-semibold text-muted-foreground">
-                                                {item.nomor} / 03
-                                            </span>
-                                            <span className="rounded-full bg-[var(--surface)] px-3 py-1.5 text-xs font-medium text-[var(--forest)]">
-                                                {item.label}
-                                            </span>
-                                        </div>
-
-                                        <div
-                                            className={`mt-10 flex h-14 w-14 items-center justify-center rounded-2xl ${item.warna} text-white`}
-                                        >
-                                            <Icon size={27} strokeWidth={1.6} />
-                                        </div>
-
-                                        <p className="mt-8 text-xs font-semibold tracking-wider text-[var(--forest)] uppercase">
-                                            {item.kategori}
-                                        </p>
-
-                                        <h3 className="mt-3 text-3xl font-[var(--font-display)]">
-                                            {item.judul}
-                                        </h3>
-
-                                        <p className="mt-4 min-h-20 text-sm leading-7 text-muted-foreground">
-                                            {item.deskripsi}
-                                        </p>
-
-                                        <div className="my-7 h-px bg-border" />
-
-                                        <p className="mb-5 text-xs font-bold tracking-wider uppercase">
-                                            Gambaran Kriteria
-                                        </p>
-
-                                        <ul className="space-y-4">
-                                            {item.manfaat.map((manfaat) => (
-                                                <li
-                                                    key={manfaat}
-                                                    className="flex items-start gap-3 text-sm leading-6 text-muted-foreground"
-                                                >
-                                                    <CheckCircle2
-                                                        size={17}
-                                                        className="mt-0.5 shrink-0 text-[var(--forest)]"
-                                                    />
-                                                    {manfaat}
-                                                </li>
-                                            ))}
-                                        </ul>
-
-                                        <div className="mt-auto pt-9">
-                                            <a
-                                                href="#persyaratan"
-                                                className="inline-flex items-center gap-2 text-sm font-bold text-[var(--forest)] transition group-hover:gap-4"
-                                            >
-                                                Lihat persyaratan
-                                                <ArrowUpRight size={17} />
-                                            </a>
-                                        </div>
-                                    </motion.article>
-                                );
-                            })}
-                        </div>
-
-                        <p className="mt-7 text-xs leading-6 text-muted-foreground">
-                            * Jenis beasiswa di atas merupakan kategori contoh.
-                            Ketersediaan program, cakupan bantuan, dan kriteria
-                            penerima mengikuti ketentuan resmi kampus.
+                        <p className="text-sm leading-7 text-muted-foreground md:text-lg">
+                            {item}
                         </p>
                     </div>
-                </section>
+                ))}
+            </div>
+        </div>
+    );
+}
 
-                {/* PERSYARATAN */}
-                <section id="persyaratan" className="scroll-mt-24 section-pad">
-                    <div className="page-shell grid gap-14 lg:grid-cols-[0.85fr_1.15fr]">
-                        <div>
-                            <span className="eyebrow text-[var(--forest)]">
-                                Persiapan Pendaftaran
+// ======================================================
+// MAIN COMPONENT
+// ======================================================
+
+export default function Beasiswa() {
+    const [kategoriAktif, setKategoriAktif] = useState('prestasi');
+    const [beasiswaAktif, setBeasiswaAktif] = useState('non-akademik');
+
+    const kategoriTerpilih = kategoriBeasiswa.find(
+        (item) => item.id === kategoriAktif,
+    );
+
+    const daftarKategoriAktif = daftarBeasiswa.filter(
+        (item) => item.kategori === kategoriAktif,
+    );
+
+    const beasiswaTerpilih = daftarBeasiswa.find(
+        (item) => item.id === beasiswaAktif,
+    );
+
+    const ubahKategori = (id: string) => {
+        setKategoriAktif(id);
+
+        const programPertama = daftarBeasiswa.find(
+            (item) => item.kategori === id,
+        );
+
+        if (programPertama) {
+            setBeasiswaAktif(programPertama.id);
+        }
+    };
+
+    return (
+        <main className="overflow-hidden bg-[var(--surface)]">
+            {/* ==================================================
+                HERO
+            ================================================== */}
+
+            <section className="relative isolate overflow-hidden bg-[var(--forest)] text-white">
+                {/* Background Image */}
+
+                <motion.img
+                    src="/gedung/DSC06345.jpg"
+                    alt="Gedung Universitas Cendekia Abditama"
+                    className="absolute inset-0 z-0 size-full object-cover object-center"
+                    initial={{ scale: 1.15 }}
+                    animate={{ scale: 1 }}
+                    transition={{
+                        duration: 3,
+                        ease: 'easeOut',
+                    }}
+                />
+
+                {/* Dark Overlay */}
+
+                <motion.div
+                    className="absolute inset-0 z-10 bg-black/65"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    transition={{ duration: 1.2 }}
+                />
+
+                {/* Decorative Pattern */}
+
+                <div className="absolute inset-0 z-10 bg-heritage-pattern opacity-10" />
+
+                {/* Decorative Circle */}
+
+                <div className="absolute -top-32 -right-24 z-10 size-96 rounded-full border border-white/10" />
+
+                <div className="absolute -top-16 -right-10 z-10 size-64 rounded-full border border-white/10" />
+
+                {/* Content */}
+
+                <div className="relative z-20 page-shell section-pad">
+                    <motion.div
+                        initial={{ opacity: 0, y: 24 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.6 }}
+                        className="max-w-3xl"
+                    >
+                        <motion.div
+                            variants={fadeUp}
+                            className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 backdrop-blur-md"
+                        >
+                            <Sparkles className="size-4 text-[#D8B66A]" />
+
+                            <span className="eyebrow text-[#E7D5A9] md:text-lg">
+                                Beasiswa UCA
                             </span>
+                        </motion.div>
 
-                            <h2 className="mt-5 text-4xl leading-tight font-[var(--font-display)] sm:text-5xl">
-                                Persiapkan langkahmu dari sekarang.
-                            </h2>
+                        <h1 className="text-4xl leading-tight font-[var(--font-display)] font-semibold md:text-6xl">
+                            Raih kesempatan
+                            <span className="block text-[var(--gold)]">
+                                melalui beasiswa.
+                            </span>
+                        </h1>
 
-                            <p className="mt-6 leading-8 text-muted-foreground">
-                                Dokumen yang lengkap akan membantu proses
-                                pengajuan beasiswa berjalan lebih tertib.
-                                Berikut gambaran dokumen yang umumnya
-                                diperlukan.
+                        <p className="mt-6 max-w-2xl text-base leading-8 text-white/75 md:text-lg">
+                            Temukan berbagai program beasiswa Universitas
+                            Cendekia Abditama yang memberikan kesempatan
+                            pendidikan bagi calon mahasiswa berprestasi,
+                            memiliki keterbatasan ekonomi, dan berbagai latar
+                            belakang lainnya.
+                        </p>
+
+                        <a
+                            href="#daftar-beasiswa"
+                            className="mt-9 inline-flex items-center gap-3 rounded-full bg-[var(--gold)] px-7 py-3.5 font-semibold text-[var(--ink)] transition hover:-translate-y-1 hover:shadow-xl md:text-lg"
+                        >
+                            Jelajahi Beasiswa
+                            <ArrowDown size={24} />
+                        </a>
+                    </motion.div>
+                </div>
+            </section>
+
+            {/* ==================================================
+                INTRO
+            ================================================== */}
+
+            <section className="page-shell py-16 md:py-20">
+                <div className="grid gap-10 md:grid-cols-[1fr_0.7fr] md:items-end">
+                    <div>
+                        <span className="eyebrow text-[var(--amber)] md:text-xl">
+                            Dukungan Pendidikan
+                        </span>
+
+                        <h2 className="mt-4 max-w-2xl text-3xl leading-tight font-[var(--font-display)] text-[var(--ink)] md:text-5xl">
+                            Setiap potensi berhak mendapatkan kesempatan.
+                        </h2>
+                    </div>
+
+                    <p className="leading-8 text-muted-foreground md:text-lg">
+                        Universitas Cendekia Abditama menyediakan berbagai
+                        program beasiswa sebagai bentuk dukungan terhadap
+                        pendidikan. Kenali jenis beasiswa, persyaratan,
+                        mekanisme seleksi, serta ketentuan pembiayaan sebelum
+                        melakukan pendaftaran.
+                    </p>
+                </div>
+
+                {/* Highlight */}
+
+                {/* <div className="mt-12 grid gap-4 sm:grid-cols-3">
+                    {[
+                        {
+                            icon: Award,
+                            title: 'Apresiasi Prestasi',
+                            desc: 'Dukungan bagi mahasiswa berprestasi dan berbakat.',
+                        },
+                        {
+                            icon: HeartHandshake,
+                            title: 'Kesempatan Pendidikan',
+                            desc: 'Membuka akses pendidikan bagi berbagai latar belakang.',
+                        },
+                        {
+                            icon: GraduationCap,
+                            title: 'Masa Depan Cendekia',
+                            desc: 'Mendorong lahirnya generasi unggul dan berdaya saing.',
+                        },
+                    ].map((item, index) => (
+                        <motion.div
+                            key={item.title}
+                            initial={{ opacity: 0, y: 20 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            viewport={{ once: true }}
+                            transition={{ delay: index * 0.1 }}
+                            className="rounded-2xl border border-border bg-card p-6"
+                        >
+                            <div className="flex size-11 items-center justify-center rounded-xl bg-[var(--forest)]/10 text-[var(--forest)]">
+                                <item.icon size={22} />
+                            </div>
+
+                            <h3 className="mt-5 font-bold text-[var(--ink)]">
+                                {item.title}
+                            </h3>
+
+                            <p className="mt-2 text-sm leading-7 text-muted-foreground">
+                                {item.desc}
                             </p>
+                        </motion.div>
+                    ))}
+                </div> */}
+            </section>
 
-                            <div className="mt-9 rounded-2xl bg-[var(--forest)] p-7 text-white">
-                                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-white/10 text-[var(--gold)]">
-                                    <BookOpen size={25} />
+            {/* ==================================================
+                DAFTAR BEASISWA
+            ================================================== */}
+
+            <section
+                id="daftar-beasiswa"
+                className="page-shell scroll-mt-20 pb-20 md:pb-28"
+            >
+                {/* Heading */}
+
+                <div className="mb-10">
+                    <span className="eyebrow text-[var(--amber)] md:text-xl">
+                        Jenis Beasiswa
+                    </span>
+
+                    <h2 className="mt-3 text-3xl font-[var(--font-display)] text-[var(--ink)] md:text-4xl">
+                        Temukan Beasiswa yang Sesuai
+                    </h2>
+
+                    <p className="mt-4 max-w-2xl text-lg leading-8 text-muted-foreground">
+                        Pilih kelompok program beasiswa untuk melihat berbagai
+                        pilihan bantuan pendidikan yang tersedia di Universitas
+                        Cendekia Abditama.
+                    </p>
+                </div>
+
+                {/* CATEGORY CARDS */}
+
+                <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                    {kategoriBeasiswa.map((kategori, index) => {
+                        const aktif = kategoriAktif === kategori.id;
+                        const Icon = kategori.icon;
+
+                        return (
+                            <motion.button
+                                key={kategori.id}
+                                type="button"
+                                onClick={() => ubahKategori(kategori.id)}
+                                initial={{ opacity: 0, y: 20 }}
+                                whileInView={{ opacity: 1, y: 0 }}
+                                viewport={{ once: true }}
+                                transition={{ delay: index * 0.08 }}
+                                aria-pressed={aktif}
+                                className={`group relative overflow-hidden rounded-2xl border p-5 text-left transition-all duration-300 ${
+                                    aktif
+                                        ? 'border-[var(--forest)] bg-[var(--forest)] text-white shadow-xl'
+                                        : 'border-border bg-card text-[var(--ink)] hover:-translate-y-1 hover:border-[var(--forest)]/40 hover:shadow-lg'
+                                }`}
+                            >
+                                <div className="flex items-center justify-between">
+                                    <div
+                                        className={`flex size-11 items-center justify-center rounded-xl ${
+                                            aktif
+                                                ? 'bg-white/15 text-[var(--gold)]'
+                                                : 'bg-[var(--forest)]/10 text-[var(--forest)]'
+                                        }`}
+                                    >
+                                        <Icon size={23} />
+                                    </div>
+
+                                    <ChevronRight
+                                        size={19}
+                                        className={`transition-transform group-hover:translate-x-1 ${
+                                            aktif
+                                                ? 'text-white'
+                                                : 'text-muted-foreground'
+                                        }`}
+                                    />
                                 </div>
-                                <h3 className="mt-6 text-2xl font-[var(--font-display)]">
-                                    Persiapkan dengan teliti
+
+                                <h3 className="mt-5 font-normal md:text-xl">
+                                    {kategori.nama
+                                        .split('Cendekia')
+                                        .map((bagian, index, array) => (
+                                            <span key={index}>
+                                                {bagian}
+                                                {index < array.length - 1 && (
+                                                    <span className="font-bold text-3xl">
+                                                        Cendekia
+                                                    </span>
+                                                )}
+                                            </span>
+                                        ))}
                                 </h3>
-                                <p className="mt-3 text-sm leading-7 text-white/65">
-                                    Pastikan dokumen yang kamu siapkan sesuai
-                                    dengan persyaratan program beasiswa yang
-                                    dipilih.
+
+                                <p
+                                    className={`mt-2 text-xs leading-6 md:text-lg ${
+                                        aktif
+                                            ? 'text-white/70'
+                                            : 'text-muted-foreground'
+                                    }`}
+                                >
+                                    {kategori.slogan}
+                                </p>
+
+                                {aktif && (
+                                    <div className="absolute right-0 bottom-0 h-1 w-full bg-[var(--gold)]" />
+                                )}
+                            </motion.button>
+                        );
+                    })}
+                </div>
+
+                {/* CATEGORY INTRO */}
+
+                {kategoriTerpilih && (
+                    <motion.div
+                        key={kategoriTerpilih.id}
+                        initial={{ opacity: 0, y: 12 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.35 }}
+                        className="mt-12 rounded-3xl bg-[var(--ink)] p-7 text-white md:p-10"
+                    >
+                        <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
+                            <div className="flex size-14 shrink-0 items-center justify-center rounded-2xl bg-[var(--gold)] text-[var(--ink)]">
+                                <kategoriTerpilih.icon size={28} />
+                            </div>
+
+                            <div>
+                                <span className="text-xs font-semibold tracking-widest text-[var(--gold)] uppercase md:text-base">
+                                    Program Beasiswa
+                                </span>
+
+                                <h3 className="mt-1 text-2xl font-[var(--font-display)] font-semibold md:text-3xl">
+                                    {kategoriTerpilih.nama}
+                                </h3>
+
+                                <p className="mt-1 text-sm text-white/65 md:text-lg">
+                                    {kategoriTerpilih.slogan}
                                 </p>
                             </div>
                         </div>
 
-                        <div className="divide-y divide-border border-y border-border">
-                            {persyaratan.map((item) => (
-                                <div
-                                    key={item.nomor}
-                                    className="flex gap-5 py-7 sm:gap-8"
+                        <p className="mt-6 max-w-3xl text-sm leading-8 text-white/70 md:text-lg">
+                            {kategoriTerpilih.deskripsi}
+                        </p>
+                    </motion.div>
+                )}
+
+                {/* SCHOLARSHIP SELECTOR */}
+
+                <div className="mt-12">
+                    <div className="mb-6 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+                        <div>
+                            <span className="eyebrow text-[var(--amber)] md:text-lg">
+                                Pilihan Program
+                            </span>
+
+                            <h3 className="mt-2 text-2xl font-bold text-[var(--ink)]">
+                                Daftar Beasiswa
+                            </h3>
+                        </div>
+
+                        <span className="text-sm text-muted-foreground">
+                            {daftarKategoriAktif.length} program tersedia
+                        </span>
+                    </div>
+
+                    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                        {daftarKategoriAktif.map((item, index) => {
+                            const aktif = beasiswaAktif === item.id;
+                            const Icon = item.icon;
+
+                            return (
+                                <motion.button
+                                    key={item.id}
+                                    type="button"
+                                    onClick={() => setBeasiswaAktif(item.id)}
+                                    initial={{ opacity: 0, y: 20 }}
+                                    animate={{ opacity: 1, y: 0 }}
+                                    transition={{ delay: index * 0.07 }}
+                                    aria-pressed={aktif}
+                                    className={`group flex h-full flex-col rounded-2xl border p-5 text-left transition-all duration-300 ${
+                                        aktif
+                                            ? 'border-[var(--forest)] bg-[var(--forest)]/5 shadow-md'
+                                            : 'border-border bg-card hover:-translate-y-1 hover:border-[var(--forest)]/40 hover:shadow-lg'
+                                    }`}
                                 >
-                                    <span className="text-2xl font-[var(--font-display)] text-[var(--gold)] italic">
-                                        {item.nomor}
-                                    </span>
-                                    <div>
-                                        <h3 className="text-lg font-bold">
-                                            {item.judul}
-                                        </h3>
-                                        <p className="mt-2 text-sm leading-7 text-muted-foreground">
-                                            {item.deskripsi}
+                                    <div className="flex items-center justify-between">
+                                        <div
+                                            className={`flex size-11 items-center justify-center rounded-xl ${
+                                                aktif
+                                                    ? 'bg-[var(--forest)] text-white'
+                                                    : 'bg-[var(--forest)]/10 text-[var(--forest)]'
+                                            }`}
+                                        >
+                                            <Icon size={22} />
+                                        </div>
+
+                                        {aktif && (
+                                            <span className="rounded-full bg-[var(--forest)] px-3 py-1 text-[10px] font-bold text-white">
+                                                DIPILIH
+                                            </span>
+                                        )}
+                                    </div>
+
+                                    <h4 className="mt-5 font-bold text-[var(--ink)] md:text-xl">
+                                        {item.nama}
+                                    </h4>
+
+                                    {item.slogan && (
+                                        <p className="mt-2 text-xs leading-6 text-muted-foreground md:text-base">
+                                            {item.slogan}
+                                        </p>
+                                    )}
+
+                                    <div className="mt-auto flex items-center gap-2 pt-5 text-sm font-semibold text-[var(--forest)] md:text-lg">
+                                        Lihat Detail
+                                        <ArrowRight
+                                            size={20}
+                                            className="transition-transform group-hover:translate-x-1"
+                                        />
+                                    </div>
+                                </motion.button>
+                            );
+                        })}
+                    </div>
+                </div>
+
+                {/* ==================================================
+                    SCHOLARSHIP DETAIL
+                ================================================== */}
+
+                <AnimatePresence mode="wait">
+                    {beasiswaTerpilih && (
+                        <motion.div
+                            key={beasiswaTerpilih.id}
+                            initial={{ opacity: 0, y: 20 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            exit={{ opacity: 0, y: -10 }}
+                            transition={{ duration: 0.3 }}
+                            className="mt-12"
+                        >
+                            {/* DETAIL HEADER */}
+
+                            <div className="mb-8 overflow-hidden rounded-3xl border border-border bg-card">
+                                <div className="relative bg-[var(--forest)] p-7 text-white md:p-10">
+                                    <div className="absolute -top-20 -right-10 size-64 rounded-full border border-white/10" />
+
+                                    <div className="absolute -right-5 -bottom-24 size-48 rounded-full border border-white/10" />
+
+                                    <div className="relative z-10 flex flex-col gap-5 sm:flex-row sm:items-center">
+                                        <div className="flex size-14 shrink-0 items-center justify-center rounded-2xl bg-white/10 text-[var(--gold)]">
+                                            <beasiswaTerpilih.icon size={30} />
+                                        </div>
+
+                                        <div>
+                                            <span className="text-xs font-semibold tracking-widest text-[var(--gold)] uppercase md:text-lg">
+                                                Detail Program Beasiswa
+                                            </span>
+
+                                            <h3 className="mt-2 text-2xl font-[var(--font-display)] font-semibold md:text-3xl">
+                                                {beasiswaTerpilih.nama}
+                                            </h3>
+
+                                            {beasiswaTerpilih.slogan && (
+                                                <p className="mt-2 text-sm text-white/65 md:text-lg">
+                                                    {beasiswaTerpilih.slogan}
+                                                </p>
+                                            )}
+                                        </div>
+                                    </div>
+
+                                    <p className="relative z-10 mt-7 max-w-4xl text-sm leading-8 text-white/75 md:text-lg">
+                                        {beasiswaTerpilih.deskripsi}
+                                    </p>
+                                </div>
+
+                                {/* QUICK INFO */}
+
+                                <div className="grid divide-y divide-border sm:grid-cols-2 sm:divide-x sm:divide-y-0">
+                                    <div className="flex items-center gap-3 p-5">
+                                        <div className="flex size-10 items-center justify-center rounded-xl bg-[var(--forest)]/10 text-[var(--forest)]">
+                                            <FileCheck size={20} />
+                                        </div>
+
+                                        <div>
+                                            <p className="text-xs text-muted-foreground md:text-xl">
+                                                Persyaratan
+                                            </p>
+                                            <p className="font-semibold text-[var(--ink)] md:text-lg">
+                                                {beasiswaTerpilih.persyaratan
+                                                    .length > 0
+                                                    ? `${beasiswaTerpilih.persyaratan.length} Ketentuan`
+                                                    : 'Informasi belum tersedia'}
+                                            </p>
+                                        </div>
+                                    </div>
+
+                                    <div className="flex items-center gap-3 p-5">
+                                        <div className="flex size-10 items-center justify-center rounded-xl bg-[var(--gold)]/20 text-[var(--amber)]">
+                                            <Wallet size={20} />
+                                        </div>
+
+                                        <div>
+                                            <p className="text-xs text-muted-foreground md:text-xl">
+                                                Pembiayaan
+                                            </p>
+                                            <p className="font-semibold text-[var(--ink)] md:text-lg">
+                                                Sesuai Ketentuan Beasiswa
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            {/* DETAIL CONTENT */}
+
+                            <div className="grid gap-5 lg:grid-cols-2">
+                                {beasiswaTerpilih.ketentuanUmum && (
+                                    <DetailSection
+                                        title="Ketentuan Umum"
+                                        icon={ShieldCheck}
+                                        items={beasiswaTerpilih.ketentuanUmum}
+                                    />
+                                )}
+
+                                <DetailSection
+                                    title="Persyaratan Pendaftaran"
+                                    icon={FileCheck}
+                                    items={beasiswaTerpilih.persyaratan}
+                                    variant="number"
+                                />
+
+                                <DetailSection
+                                    title="Mekanisme dan Seleksi"
+                                    icon={ScrollText}
+                                    items={beasiswaTerpilih.seleksi}
+                                    variant="number"
+                                />
+
+                                {beasiswaTerpilih.keunggulan && (
+                                    <DetailSection
+                                        title="Keunggulan Beasiswa"
+                                        icon={Star}
+                                        items={beasiswaTerpilih.keunggulan}
+                                    />
+                                )}
+
+                                {beasiswaTerpilih.mekanisme && (
+                                    <DetailSection
+                                        title="Tahapan Pendaftaran"
+                                        icon={ArrowRight}
+                                        items={beasiswaTerpilih.mekanisme}
+                                        variant="number"
+                                    />
+                                )}
+
+                                {beasiswaTerpilih.pelaksanaan && (
+                                    <div className="rounded-2xl border border-border bg-card p-5 sm:p-7">
+                                        <div className="mb-5 flex items-center gap-3">
+                                            <div className="flex size-10 items-center justify-center rounded-xl bg-[var(--forest)]/10 text-[var(--forest)]">
+                                                <Clock size={20} />
+                                            </div>
+
+                                            <h4 className="text-lg font-bold text-[var(--ink)]">
+                                                Pelaksanaan
+                                            </h4>
+                                        </div>
+
+                                        <p className="text-sm leading-8 text-muted-foreground">
+                                            {beasiswaTerpilih.pelaksanaan}
                                         </p>
                                     </div>
-                                </div>
-                            ))}
-                        </div>
-                    </div>
-                </section>
+                                )}
+                            </div>
 
-                {/* ALUR PENDAFTARAN */}
-                <section
-                    id="alur-pendaftaran"
-                    className="scroll-mt-24 bg-[var(--surface)] section-pad"
-                >
-                    <div className="page-shell">
-                        <div className="mx-auto mb-16 max-w-2xl text-center">
-                            <span className="eyebrow text-[var(--forest)]">
-                                Proses Pengajuan
-                            </span>
-                            <h2 className="mt-4 text-4xl font-[var(--font-display)] sm:text-5xl">
-                                Lima langkah menuju kesempatan baru.
-                            </h2>
-                            <p className="mt-5 leading-7 text-muted-foreground">
-                                Pahami tahapan pengajuan agar kamu dapat
-                                mempersiapkan setiap proses dengan baik.
-                            </p>
-                        </div>
+                            {/* PEMBIAYAAN */}
 
-                        <div className="relative grid gap-10 sm:grid-cols-2 lg:grid-cols-5">
-                            <div className="absolute top-7 right-0 left-0 hidden h-px bg-border lg:block" />
+                            {beasiswaTerpilih.pembiayaan && (
+                                <div className="mt-5 rounded-2xl border border-[var(--gold)]/40 bg-[var(--gold)]/10 p-6 sm:p-8">
+                                    <div className="flex items-start gap-4">
+                                        <div className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-[var(--gold)] text-[var(--ink)]">
+                                            <Wallet size={22} />
+                                        </div>
 
-                            {tahapan.map((item, index) => (
-                                <motion.div
-                                    key={item.nomor}
-                                    initial={{ opacity: 0, y: 20 }}
-                                    whileInView={{ opacity: 1, y: 0 }}
-                                    viewport={{ once: true }}
-                                    transition={{
-                                        duration: 0.5,
-                                        delay: index * 0.1,
-                                    }}
-                                    className="relative"
-                                >
-                                    <div className="relative z-10 flex h-14 w-14 items-center justify-center rounded-full border border-[var(--gold)] bg-[var(--forest)] text-xl font-[var(--font-display)] text-white italic shadow-[var(--forest)]/10 shadow-lg">
-                                        {item.nomor}
+                                        <div>
+                                            <h4 className="font-bold text-[var(--ink)] md:text-xl">
+                                                Ketentuan Pembiayaan
+                                            </h4>
+
+                                            <p className="mt-3 text-sm leading-8 text-muted-foreground md:text-lg">
+                                                {beasiswaTerpilih.pembiayaan}
+                                            </p>
+                                        </div>
                                     </div>
-                                    <h3 className="mt-7 text-lg font-bold">
-                                        {item.judul}
-                                    </h3>
-                                    <p className="mt-3 text-sm leading-7 text-muted-foreground">
-                                        {item.deskripsi}
-                                    </p>
-                                </motion.div>
-                            ))}
-                        </div>
-                    </div>
-                </section>
+                                </div>
+                            )}
 
-                {/* FAQ */}
-                <section className="section-pad">
-                    <div className="page-shell grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
-                        <div>
-                            <span className="eyebrow text-[var(--forest)]">
-                                Pertanyaan Umum
-                            </span>
-                            <h2 className="mt-4 text-4xl font-[var(--font-display)] sm:text-5xl">
-                                Ada yang ingin kamu tanyakan?
-                            </h2>
-                            <p className="mt-5 leading-7 text-muted-foreground">
-                                Temukan jawaban dari beberapa pertanyaan yang
-                                sering diajukan seputar program beasiswa.
-                            </p>
+                            {/* CATATAN */}
 
-                            <div className="mt-8 flex items-center gap-3 text-sm text-muted-foreground">
-                                <MessageCircle
-                                    size={19}
-                                    className="text-[var(--forest)]"
-                                />
-                                Masih memiliki pertanyaan?
-                            </div>
-
-                            <Link
-                                href="/kontak"
-                                className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-[var(--forest)] hover:gap-4"
-                            >
-                                Hubungi kami
-                                <ArrowRight size={17} />
-                            </Link>
-                        </div>
-
-                        <div className="divide-y divide-border border-y border-border">
-                            {faq.map((item, index) => (
-                                <div key={item.pertanyaan} className="py-2">
-                                    <button
-                                        type="button"
-                                        onClick={() =>
-                                            setFaqAktif(
-                                                faqAktif === index
-                                                    ? null
-                                                    : index,
-                                            )
-                                        }
-                                        className="flex w-full items-center justify-between gap-5 py-5 text-left"
-                                        aria-expanded={faqAktif === index}
-                                    >
-                                        <span className="leading-7 font-semibold">
-                                            {item.pertanyaan}
-                                        </span>
-                                        <ChevronDown
+                            {beasiswaTerpilih.catatan && (
+                                <div className="mt-5 rounded-2xl border border-amber-300/50 bg-amber-50 p-6 dark:bg-amber-950/20">
+                                    <div className="flex items-start gap-3">
+                                        <Sparkles
                                             size={20}
-                                            className={`shrink-0 text-[var(--forest)] transition-transform duration-300 ${
-                                                faqAktif === index
-                                                    ? 'rotate-180'
-                                                    : ''
-                                            }`}
+                                            className="mt-1 shrink-0 text-amber-600"
                                         />
-                                    </button>
 
-                                    <AnimatePresence initial={false}>
-                                        {faqAktif === index && (
-                                            <motion.div
-                                                initial={{
-                                                    height: 0,
-                                                    opacity: 0,
-                                                }}
-                                                animate={{
-                                                    height: 'auto',
-                                                    opacity: 1,
-                                                }}
-                                                exit={{
-                                                    height: 0,
-                                                    opacity: 0,
-                                                }}
-                                                transition={{ duration: 0.25 }}
-                                                className="overflow-hidden"
-                                            >
-                                                <p className="max-w-2xl pr-8 pb-6 text-sm leading-7 text-muted-foreground">
-                                                    {item.jawaban}
-                                                </p>
-                                            </motion.div>
+                                        <div>
+                                            <h4 className="font-bold text-[var(--ink)]">
+                                                Catatan Informasi
+                                            </h4>
+
+                                            <ul className="mt-3 space-y-2">
+                                                {beasiswaTerpilih.catatan.map(
+                                                    (catatan, index) => (
+                                                        <li
+                                                            key={index}
+                                                            className="text-sm leading-7 text-muted-foreground"
+                                                        >
+                                                            {catatan}
+                                                        </li>
+                                                    ),
+                                                )}
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            )}
+
+                            {/* PROSEDUR */}
+
+                            {beasiswaTerpilih.statusProsedur && (
+                                <div className="mt-5 rounded-2xl border border-dashed border-border bg-card p-6 sm:p-8">
+                                    <div className="flex items-start gap-4">
+                                        <div className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-[var(--forest)]/10 text-[var(--forest)]">
+                                            <ScrollText size={22} />
+                                        </div>
+
+                                        <div>
+                                            <h4 className="font-bold text-[var(--ink)] md:text-lg">
+                                                Alur Penerimaan Beasiswa
+                                            </h4>
+
+                                            <p className="mt-2 text-sm leading-7 text-muted-foreground md:text-lg">
+                                                {
+                                                    beasiswaTerpilih.statusProsedur
+                                                }
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            )}
+
+                            {/* TAUTAN RESMI */}
+
+                            {beasiswaTerpilih.tautan && (
+                                <div className="mt-5 rounded-2xl border border-border bg-card p-6 sm:p-8">
+                                    <div className="mb-5 flex items-center gap-3">
+                                        <div className="flex size-10 items-center justify-center rounded-xl bg-[var(--forest)]/10 text-[var(--forest)]">
+                                            <ExternalLink size={20} />
+                                        </div>
+
+                                        <h4 className="text-lg font-bold text-[var(--ink)]">
+                                            Tautan Pendaftaran dan Informasi
+                                        </h4>
+                                    </div>
+
+                                    <div className="flex flex-wrap gap-3">
+                                        {beasiswaTerpilih.tautan.map(
+                                            (tautan) => (
+                                                <a
+                                                    key={tautan.url}
+                                                    href={tautan.url}
+                                                    target="_blank"
+                                                    rel="noopener noreferrer"
+                                                    className="inline-flex items-center gap-2 rounded-full bg-[var(--forest)] px-5 py-3 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-[var(--ink)]"
+                                                >
+                                                    {tautan.label}
+                                                    <ArrowUpRight size={16} />
+                                                </a>
+                                            ),
                                         )}
-                                    </AnimatePresence>
+                                    </div>
                                 </div>
-                            ))}
-                        </div>
+                            )}
+                        </motion.div>
+                    )}
+                </AnimatePresence>
+            </section>
+
+            {/* ==================================================
+                CTA
+            ================================================== */}
+
+            <section className="page-shell pb-20">
+                <div className="relative overflow-hidden rounded-[2rem] bg-[var(--ink)] px-7 py-12 text-white md:px-14 md:py-16">
+                    <div className="absolute -top-20 -right-16 size-64 rounded-full border border-white/10" />
+
+                    <div className="absolute -right-10 -bottom-32 size-72 rounded-full border border-white/10" />
+
+                    <div className="relative max-w-2xl">
+                        <span className="eyebrow text-[var(--gold)] md:text-xl">
+                            Wujudkan Masa Depan
+                        </span>
+
+                        <h2 className="mt-4 text-3xl leading-tight font-[var(--font-display)] md:text-4xl">
+                            Jangan lewatkan kesempatan untuk meraih pendidikan
+                            terbaik.
+                        </h2>
+
+                        <p className="mt-4 leading-8 text-white/65 md:text-lg">
+                            Masih memiliki pertanyaan mengenai persyaratan,
+                            mekanisme pendaftaran, atau ketentuan beasiswa? Tim
+                            Penerimaan Mahasiswa Baru Universitas Cendekia
+                            Abditama siap membantu Anda.
+                        </p>
+
+                        <a
+                            href="/kontak"
+                            className="mt-7 inline-flex items-center gap-2 rounded-full bg-[var(--gold)] px-6 py-3 font-semibold text-[var(--ink)] transition hover:-translate-y-1 hover:shadow-xl md:text-lg"
+                        >
+                            Hubungi Kami
+                            <ArrowUpRight size={24} />
+                        </a>
                     </div>
-                </section>
-
-                {/* CTA */}
-                <section className="pb-20">
-                    <div className="page-shell">
-                        <div className="relative overflow-hidden rounded-3xl bg-[var(--forest)] px-7 py-14 text-white sm:px-14 sm:py-16">
-                            <div className="absolute -top-32 -right-20 h-80 w-80 rounded-full border border-white/10" />
-                            <div className="absolute -top-20 -right-8 h-56 w-56 rounded-full border border-white/10" />
-                            <div className="absolute -bottom-32 left-1/3 h-64 w-64 rounded-full bg-[var(--gold)]/10 blur-3xl" />
-
-                            <div className="relative z-10 flex flex-col justify-between gap-10 lg:flex-row lg:items-center">
-                                <div className="max-w-2xl">
-                                    <span className="eyebrow text-[var(--gold)]">
-                                        Mulai Perjalananmu
-                                    </span>
-                                    <h2 className="mt-5 text-4xl leading-tight font-[var(--font-display)] sm:text-5xl">
-                                        Jangan biarkan kesempatan berlalu.
-                                    </h2>
-                                    <p className="mt-5 max-w-xl leading-8 text-white/65">
-                                        Cari tahu informasi lebih lanjut
-                                        mengenai peluang beasiswa dan persiapkan
-                                        masa depan pendidikanmu bersama kami.
-                                    </p>
-                                </div>
-
-                                <div className="flex shrink-0 flex-col gap-3 sm:flex-row lg:flex-col">
-                                    <Link
-                                        href="/kontak"
-                                        className="inline-flex items-center justify-center gap-3 rounded-full bg-[var(--gold)] px-7 py-4 text-sm font-bold text-[var(--forest)] transition hover:bg-white"
-                                    >
-                                        Konsultasi Beasiswa
-                                        <ArrowUpRight size={18} />
-                                    </Link>
-
-                                    <Link
-                                        href="/pmb/daftar"
-                                        className="inline-flex items-center justify-center gap-3 rounded-full border border-white/25 px-7 py-4 text-sm font-semibold text-white transition hover:bg-white/10"
-                                    >
-                                        Daftar Sekarang
-                                        <ArrowRight size={18} />
-                                    </Link>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-            </main>
-        </MotionConfig>
+                </div>
+            </section>
+        </main>
     );
 }

@@ -9,10 +9,16 @@ export interface SiteData {
     instagram: string | null;
     twitter: string | null;
     tiktok: string | null;
+    daftar_url: string | null;
+}
+
+export interface PeriodeAkademikAktif {
+    periode_akademik: string | null;
 }
 
 export interface SharedData {
     // ...props yang sudah ada
     site: SiteData;
+    periodeAkademik: PeriodeAkademikAktif;
     [key: string]: unknown;
 }

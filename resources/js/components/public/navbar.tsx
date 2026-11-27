@@ -3,12 +3,6 @@ import { ChevronDown, Menu, X } from 'lucide-react';
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { Button } from '../ui/button';
-import {
-    DropdownMenu,
-    DropdownMenuContent,
-    DropdownMenuItem,
-    DropdownMenuTrigger,
-} from '../ui/dropdown-menu';
 import fakultasUrl from '@/routes/fakultas';
 import jalurPendaftaran from '@/routes/jalurPendaftaran';
 import biayaKuliah from '@/routes/biayaKuliah';
@@ -18,6 +12,7 @@ import faq from '@/routes/faq';
 import brosur from '@/routes/brosur';
 import kontak from '@/routes/kontak';
 import HoverDropdown from './HoverDropdown';
+import programAkademik from '@/routes/programAkademik';
 
 const berandaLink = { label: 'Beranda', href: '/' };
 
@@ -25,7 +20,22 @@ const navGroups = [
     {
         label: 'Akademik',
         items: [
-            { label: 'Fakultas', href: fakultasUrl.public.url() },
+            {
+                label: 'Program Sarjana',
+                href: programAkademik.programSarjanaPage.url(),
+            },
+            {
+                label: 'Program Magister',
+                href: programAkademik.programMagisterPage.url(),
+            },
+            {
+                label: 'Program Profesi',
+                href: programAkademik.programProfesiPage.url(),
+            },
+            {
+                label: 'Program Internasional',
+                href: programAkademik.programInternaionalPage.url(),
+            },
         ],
     },
     {
@@ -41,7 +51,7 @@ const navGroups = [
         items: [
             { label: 'Brosur', href: brosur.public.url() },
             { label: 'Panduan Pendaftaran', href: panduan.public.url() },
-        ]
+        ],
     },
     {
         label: 'Bantuan',
@@ -76,7 +86,7 @@ export default function NavbarPublic() {
 
     return (
         <header className="sticky top-0 z-50 border-b border-border/70 bg-background/95 backdrop-blur-xl">
-            <div className="page-shell flex md:h-30 items-center justify-between">
+            <div className="page-shell flex items-center justify-between md:h-30">
                 <Link
                     href="/"
                     className="flex min-w-0 items-center gap-3"
@@ -85,20 +95,20 @@ export default function NavbarPublic() {
                     <img
                         src="/logo_uca.jpg"
                         alt="Logo Universitas Cendekia Abditama"
-                        className="max-w-[100px] w-[70px] md:w-[100px] shrink-0 object-contain"
+                        className="w-[70px] max-w-[100px] shrink-0 object-contain md:w-[100px]"
                     />
                     <div className="min-w-0 border-l border-border pl-3">
-                        <strong className="font-light block text-xl md:text-3xl leading-none text-[#0f7134] text-shadow-lg/10">
+                        <strong className="block text-xl leading-none font-light text-[#0f7134] text-shadow-lg/10 md:text-3xl">
                             Penerimaan
                             <br />
-                             Mahasiswa Baru
+                            Mahasiswa Baru
                         </strong>
                     </div>
                 </Link>
 
                 {/* Desktop nav */}
                 <nav
-                    className="hidden items-center gap-1 lg:flex "
+                    className="hidden items-center gap-1 lg:flex"
                     aria-label="Navigasi utama"
                 >
                     <Link
@@ -121,7 +131,7 @@ export default function NavbarPublic() {
                         />
                     ))}
 
-                    <Button asChild className="ml-2 text-xl p-[25px]">
+                    <Button asChild className="ml-2 p-[25px] text-xl">
                         <a
                             href={LOGIN_URL}
                             target="_blank"

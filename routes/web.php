@@ -2,14 +2,13 @@
 
 use App\Http\Controllers\BeasiswaController;
 use App\Http\Controllers\BerandaController;
-use App\Http\Controllers\BeritaController;
 use App\Http\Controllers\BiayaKuliahController;
 use App\Http\Controllers\BrosurController;
 use App\Http\Controllers\FakultasController;
 use App\Http\Controllers\JalurPendaftaranController;
-use App\Http\Controllers\KategoriController;
 use App\Http\Controllers\KontakController;
 use App\Http\Controllers\PanduanPendaftaranController;
+use App\Http\Controllers\PeriodeAkademikController;
 use App\Http\Controllers\ProdiController;
 use App\Http\Controllers\ProgramAkademikController;
 use App\Http\Controllers\SiteSettingsController;
@@ -19,6 +18,10 @@ use Illuminate\Support\Facades\Route;
 // Route::inertia('/', 'welcome')->name('home');
 Route::get('/', [BerandaController::class, 'index'])->name('home');
 Route::get('/list_fakultas', [FakultasController::class, 'public'])->name('fakultas.public');
+Route::get('/program-sarjana', [ProgramAkademikController::class, 'programSarjanaPage'])->name('programAkademik.programSarjanaPage');
+Route::get('/program-magister', [ProgramAkademikController::class, 'programMagisterPage'])->name('programAkademik.programMagisterPage');
+Route::get('/program-profesi', [ProgramAkademikController::class, 'programProfesiPage'])->name('programAkademik.programProfesiPage');
+Route::get('/program-internasional', [ProgramAkademikController::class, 'programInternasionalPage'])->name('programAkademik.programInternaionalPage');
 Route::get('/jalur-pendaftaran', [JalurPendaftaranController::class, 'public'])->name('jalurPendaftaran.public');
 Route::get('/biaya_kuliah', [BiayaKuliahController::class, 'public'])->name('biayaKuliah.public');
 Route::get('/beasiswa', [BeasiswaController::class, 'public'])->name('beasiswa.public');
@@ -36,6 +39,8 @@ Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
         'fakultas' => 'fakultas'
     ])->only('index', 'store', 'update', 'destroy');
 
+    Route::resource('periode-akademik', PeriodeAkademikController::class);
+
     Route::resource('prodi', ProdiController::class);
 
     Route::resource('jalur-pendaftaran', JalurPendaftaranController::class)->only('index', 'store', 'update', 'destroy');
@@ -45,14 +50,6 @@ Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
     Route::resource('brosur', BrosurController::class);
 
     Route::resource('tahap-registrasi', TahapRegistrasiController::class)->only('index', 'store');
-
-    Route::delete('berita/bulk', [BeritaController::class, 'bulkDestroy'])
-        ->name('berita.bulk-destroy');
-    Route::resource('berita', BeritaController::class);
-
-    Route::delete('kategori/bulk', [KategoriController::class, 'bulkDestroy'])
-        ->name('kategori.bulk-destroy');
-    Route::resource('kategori', KategoriController::class)->only('index', 'store', 'update', 'destroy');
 
     Route::resource('/site-settings', SiteSettingsController::class)->only('index', 'update');
 });
