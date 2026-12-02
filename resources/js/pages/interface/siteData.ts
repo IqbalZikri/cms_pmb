@@ -1,6 +1,6 @@
 export interface SiteData {
     nama: string | null;
-    logo: string | null;
+    logo: string | undefined;
     alamat: string | null;
     email: string | null;
     telepon: string | null;
