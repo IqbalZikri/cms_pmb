@@ -4,8 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-return new class extends Migration
-{
+return new class extends Migration {
     /**
      * Run the migrations.
      */
@@ -15,6 +14,11 @@ return new class extends Migration
             $table->id();
             $table->string('nm_jalur_pendaftaran');
             $table->string('gambar');
+            $table->text('ketentuan_umum')->nullable();
+            $table->text('jadwal_pelaksanaan')->nullable();
+            $table->text('prosedur_pendaftaran')->nullable();
+            $table->text('ketentuan_seleksi')->nullable();
+            $table->text('ketentuan_pembiayaan')->nullable();
             $table->string('status');
             $table->timestamps();
         });

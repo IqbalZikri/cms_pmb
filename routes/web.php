@@ -43,7 +43,7 @@ Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
 
     Route::resource('prodi', ProdiController::class);
 
-    Route::resource('jalur-pendaftaran', JalurPendaftaranController::class)->only('index', 'store', 'update', 'destroy');
+    Route::resource('jalur-pendaftaran', JalurPendaftaranController::class);
 
     Route::resource('beasiswa', BeasiswaController::class);
 

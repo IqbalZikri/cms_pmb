@@ -1,4 +1,5 @@
 import Heading from '@/components/heading';
+import { Button } from '@/components/ui/button';
 import {
     Card,
     CardContent,
@@ -6,7 +7,7 @@ import {
     CardHeader,
     CardTitle,
 } from '@/components/ui/card';
-import DialogCreate, { DialogDelete, DialogEdit } from '@/components/ui/dialog-form';
+import { DialogDelete } from '@/components/ui/dialog-form';
 import { FormFieldConfig } from '@/components/ui/form-fields';
 import {
     Table,
@@ -16,19 +17,10 @@ import {
     TableHeader,
     TableRow,
 } from '@/components/ui/table';
-import { destroy, store, update } from '@/routes/admin/jalur-pendaftaran';
+import { create, destroy } from '@/routes/admin/jalur-pendaftaran';
 import { JalurPendaftaran } from '@/types/jalur-pendaftaran';
-import { Head } from '@inertiajs/react';
-import {
-    CheckCircle2,
-    CircleOff,
-    GraduationCap,
-    ImageIcon,
-    MoreHorizontal,
-    Pencil,
-    Plus,
-    Trash2,
-} from 'lucide-react';
+import { Head, Link } from '@inertiajs/react';
+import { GraduationCap, ImageIcon, Plus } from 'lucide-react';
 
 interface Props {
     jalurPendaftaran: PaginatedData<JalurPendaftaran>;
@@ -36,12 +28,6 @@ interface Props {
 
 export default function Index({ jalurPendaftaran }: Props) {
     const data = jalurPendaftaran.data;
-
-    const totalJalur = data.length;
-    const totalAktif = data.filter((item) => item.status === 'Aktif').length;
-    const totalNonaktif = data.filter(
-        (item) => item.status === 'Nonaktif',
-    ).length;
 
     const form: FormFieldConfig[] = [
         {
@@ -77,77 +63,17 @@ export default function Index({ jalurPendaftaran }: Props) {
                         title="Jalur Pendaftaran"
                         description="Kelola dan atur jalur pendaftaran mahasiswa baru."
                     />
-
-                    <DialogCreate
-                        title="Jalur Pendaftaran"
-                        actionUrl={store().url}
-                        form={form}
-                    />
+                    <Link href={create()}>
+                        <Button>
+                            <Plus />
+                            Tambah
+                        </Button>
+                    </Link>
                 </div>
 
-                {/* Statistics */}
-                {/* <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                    <Card className="border-none shadow-sm">
-                        <CardContent className="flex items-center justify-between p-5">
-                            <div className="space-y-1">
-                                <p className="text-sm font-medium text-muted-foreground">
-                                    Total Jalur Pendaftaran
-                                </p>
-                                <h3 className="text-2xl font-bold">
-                                    {totalJalur}
-                                </h3>
-                                <p className="text-xs text-muted-foreground">
-                                    Seluruh jalur terdaftar
-                                </p>
-                            </div>
-                            <div className="rounded-xl bg-blue-100 p-3 text-blue-700 dark:bg-blue-950 dark:text-blue-400">
-                                <GraduationCap className="h-6 w-6" />
-                            </div>
-                        </CardContent>
-                    </Card>
-
-                    <Card className="border-none shadow-sm">
-                        <CardContent className="flex items-center justify-between p-5">
-                            <div className="space-y-1">
-                                <p className="text-sm font-medium text-muted-foreground">
-                                    Jalur Aktif
-                                </p>
-                                <h3 className="text-2xl font-bold">
-                                    {totalAktif}
-                                </h3>
-                                <p className="text-xs text-muted-foreground">
-                                    Jalur yang tersedia
-                                </p>
-                            </div>
-                            <div className="rounded-xl bg-green-100 p-3 text-green-700 dark:bg-green-950 dark:text-green-400">
-                                <CheckCircle2 className="h-6 w-6" />
-                            </div>
-                        </CardContent>
-                    </Card>
-
-                    <Card className="border-none shadow-sm">
-                        <CardContent className="flex items-center justify-between p-5">
-                            <div className="space-y-1">
-                                <p className="text-sm font-medium text-muted-foreground">
-                                    Jalur Nonaktif
-                                </p>
-                                <h3 className="text-2xl font-bold">
-                                    {totalNonaktif}
-                                </h3>
-                                <p className="text-xs text-muted-foreground">
-                                    Jalur yang tidak tersedia
-                                </p>
-                            </div>
-                            <div className="rounded-xl bg-red-100 p-3 text-red-700 dark:bg-red-950 dark:text-red-400">
-                                <CircleOff className="h-6 w-6" />
-                            </div>
-                        </CardContent>
-                    </Card>
-                </div> */}
-
                 {/* Table */}
-                <Card className="overflow-hidden border-none shadow-sm">
-                    <CardHeader className="flex flex-row items-center justify-between gap-4 border-b">
+                <Card className="overflow-hidden shadow-sm">
+                    <CardHeader className="flex flex-row items-center justify-between gap-4">
                         <div className="space-y-1">
                             <CardTitle className="text-lg">
                                 Daftar Jalur Pendaftaran
@@ -171,7 +97,7 @@ export default function Index({ jalurPendaftaran }: Props) {
                                     </TableHead>
                                     <TableHead>Gambar</TableHead>
                                     <TableHead>Status</TableHead>
-                                    <TableHead className="text-right">
+                                    <TableHead>
                                         Aksi
                                     </TableHead>
                                 </TableRow>
@@ -228,21 +154,16 @@ export default function Index({ jalurPendaftaran }: Props) {
                                                 </span>
                                             </TableCell>
 
-                                            <TableCell className="text-right">
-                                                <div className="flex justify-end gap-2">
-                                                    <DialogEdit
-                                                        actionUrl={
-                                                            update(item.id).url
-                                                        }
-                                                        form={form}
-                                                        title="Jalur Pendaftaran"
-                                                        initialData={item}
-                                                    />
-
+                                            <TableCell>
+                                                <div className="flex gap-2">
                                                     <DialogDelete
                                                         title="Jalur Pendaftaran"
-                                                        itemName={item.nm_jalur_pendaftaran}
-                                                        actionUrl={destroy(item.id).url}
+                                                        itemName={
+                                                            item.nm_jalur_pendaftaran
+                                                        }
+                                                        actionUrl={
+                                                            destroy(item.id).url
+                                                        }
                                                     />
                                                 </div>
                                             </TableCell>

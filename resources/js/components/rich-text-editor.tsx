@@ -1,8 +1,8 @@
 import { useEditor, useEditorState, EditorContent } from '@tiptap/react';
 import StarterKit from '@tiptap/starter-kit';
-import Underline from '@tiptap/extension-underline';
 import TextAlign from '@tiptap/extension-text-align';
 import Link from '@tiptap/extension-link';
+import Placeholder from '@tiptap/extension-placeholder';
 import {
     Bold,
     Italic,
@@ -29,20 +29,24 @@ interface RichTextEditorProps {
     value: string;
     onChange: (value: string) => void;
     editable?: boolean;
+    placeholder?: string;
 }
 
 export default function RichTextEditor({
     value,
     onChange,
     editable = true,
+    placeholder,
 }: RichTextEditorProps) {
     const editor = useEditor({
         editable,
         extensions: [
             StarterKit.configure({ link: false }),
-            Underline,
             TextAlign.configure({ types: ['heading', 'paragraph'] }),
             Link.configure({ openOnClick: false, autolink: true }),
+            Placeholder.configure({
+                placeholder,
+            }),
         ],
         content: value,
         onUpdate: ({ editor }) => {

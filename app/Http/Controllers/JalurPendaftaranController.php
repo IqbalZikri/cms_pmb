@@ -23,16 +23,20 @@ class JalurPendaftaranController extends Controller
         ]);
     }
 
+    public function create()
+    {
+        return Inertia::render('admin/jalur_pendaftaran/create');
+    }
+
 
     public function store(Request $request)
     {
         $validated = $request->validate([
             'nm_jalur_pendaftaran' => 'required',
-            'gambar' => 'nullable|image|mimes:png,jpg,jpeg|max:2048',
+            'gambar' => 'nullable|mimes:png,jpg,jpeg|max:2048',
             'status' => 'required',
         ], [
             'nm_jalur_pendaftaran.required' => 'Nama jalur pendaftaran wajib diisi',
-            'gambar.image' => 'File harus berupa gambar',
             'gambar.mimes' => 'Format gambar harus berupa png / jpeg / jpg',
             'gambar.max' => 'Ukuran gambar maksimal 2 MB',
             'status.required' => 'Pilih salah satu status jalur pendaftaran',
@@ -49,7 +53,7 @@ class JalurPendaftaranController extends Controller
 
             JalurPendaftaran::create($validated);
 
-            return back()->with(
+            return to_route('admin.jalur-pendaftaran.index')->with(
                 'success',
                 'Berhasil menambahkan jalur pendaftaran'
             );
@@ -69,11 +73,10 @@ class JalurPendaftaranController extends Controller
     {
         $validated = $request->validate([
             'nm_jalur_pendaftaran' => 'required',
-            'gambar' => 'nullable|image|mimes:png,jpg,jpeg|max:2048',
+            'gambar' => 'nullable|mimes:png,jpg,jpeg|max:2048',
             'status' => 'required',
         ], [
             'nm_jalur_pendaftaran.required' => 'Nama jalur pendaftaran wajib diisi',
-            'gambar.image' => 'File harus berupa gambar',
             'gambar.mimes' => 'Format gambar harus berupa png / jpeg / jpg',
             'gambar.max' => 'Ukuran gambar maksimal 2 MB',
             'status.required' => 'Pilih salah satu status jalur pendaftaran',
