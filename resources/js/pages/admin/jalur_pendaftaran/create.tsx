@@ -227,6 +227,10 @@ export default function Create() {
 Create.layout = {
     breadcrumbs: [
         {
+            title: 'Jalur Pendaftaran',
+            href: index()
+        },
+        {
             title: 'Tambah Jalur Pendaftaran',
         },
     ],

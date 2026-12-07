@@ -9,6 +9,7 @@ export interface SiteSetting {
     email: string | null;
     alamat: string | null;
     whatsapp_number: string | null;
+    daftar_url: string | null;
 }
 
 export interface SharedData {

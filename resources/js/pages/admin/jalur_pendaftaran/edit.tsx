@@ -104,7 +104,7 @@ export default function Edit({ jalurPendaftaran }: EditProps) {
                                         <img
                                             src={`/storage/${jalurPendaftaran.gambar}`}
                                             alt={jalurPendaftaran.nm_jalur_pendaftaran}
-                                            className="h-32 w-auto rounded-md border object-cover"
+                                            className="h-[400px] w-auto rounded-md border object-contain"
                                         />
                                     )}
                                     <Input

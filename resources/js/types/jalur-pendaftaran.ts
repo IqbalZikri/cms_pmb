@@ -1,6 +1,7 @@
 export type JalurPendaftaran = {
-    id: number;
+    id: string;
     nm_jalur_pendaftaran: string;
+    deskripsi: string;
     gambar: File | null;
     ketentuan_umum: string;
     jadwal_pelaksanaan: string;

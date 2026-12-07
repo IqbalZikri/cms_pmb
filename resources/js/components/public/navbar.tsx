@@ -13,6 +13,7 @@ import brosur from '@/routes/brosur';
 import kontak from '@/routes/kontak';
 import HoverDropdown from './HoverDropdown';
 import programAkademik from '@/routes/programAkademik';
+import { SharedData } from '@/pages/interface/siteData';
 
 const berandaLink = { label: 'Beranda', href: '/' };
 
@@ -62,11 +63,13 @@ const navGroups = [
     },
 ];
 
-const LOGIN_URL = 'https://uca.ecampuz.com/eadmisi/';
-
 export default function NavbarPublic() {
     const [open, setOpen] = useState(false);
     const [openGroup, setOpenGroup] = useState<string | null>(null);
+    const { site } = usePage<SharedData>().props;
+
+    console.log(site);
+    
 
     const { url } = usePage();
     const path = url.split('?')[0];
@@ -133,7 +136,7 @@ export default function NavbarPublic() {
 
                     <Button asChild className="ml-2 p-[25px] text-xl">
                         <a
-                            href={LOGIN_URL}
+                            href={site.daftar_url ?? '#'}
                             target="_blank"
                             rel="noopener noreferrer"
                         >
@@ -238,7 +241,7 @@ export default function NavbarPublic() {
 
                             <Button asChild className="mt-3 w-full">
                                 <a
-                                    href={LOGIN_URL}
+                                    href={site.daftar_url ?? "#"}
                                     target="_blank"
                                     rel="noopener noreferrer"
                                 >

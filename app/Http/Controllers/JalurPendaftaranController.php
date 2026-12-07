@@ -12,7 +12,10 @@ class JalurPendaftaranController extends Controller
 {
     public function public()
     {
-        return Inertia::render('public/jalur-pendaftaran');
+        $jalurPendaftaran = JalurPendaftaran::get();
+        return Inertia::render('public/jalur-pendaftaran', [
+            'jalurPendaftaran' => $jalurPendaftaran
+        ]);
     }
 
     public function index()
@@ -34,6 +37,11 @@ class JalurPendaftaranController extends Controller
         $validated = $request->validate([
             'nm_jalur_pendaftaran' => 'required',
             'gambar' => 'nullable|mimes:png,jpg,jpeg|max:2048',
+            'ketentuan_umum' => 'nullable',
+            'jadwal_pelaksanaan' => 'nullable',
+            'prosedur_pendaftaran' => 'nullable',
+            'ketentuan_seleksi' => 'nullable',
+            'ketentuan_pembiayaan' => 'nullable',
             'status' => 'required',
         ], [
             'nm_jalur_pendaftaran.required' => 'Nama jalur pendaftaran wajib diisi',
@@ -69,11 +77,23 @@ class JalurPendaftaranController extends Controller
         }
     }
 
+    public function edit(JalurPendaftaran $jalurPendaftaran)
+    {
+        return Inertia::render('admin/jalur_pendaftaran/edit', [
+            'jalurPendaftaran' => $jalurPendaftaran
+        ]);
+    }
+
     public function update(Request $request, JalurPendaftaran $jalurPendaftaran)
     {
         $validated = $request->validate([
             'nm_jalur_pendaftaran' => 'required',
             'gambar' => 'nullable|mimes:png,jpg,jpeg|max:2048',
+            'ketentuan_umum' => 'nullable',
+            'jadwal_pelaksanaan' => 'nullable',
+            'prosedur_pendaftaran' => 'nullable',
+            'ketentuan_seleksi' => 'nullable',
+            'ketentuan_pembiayaan' => 'nullable',
             'status' => 'required',
         ], [
             'nm_jalur_pendaftaran.required' => 'Nama jalur pendaftaran wajib diisi',
@@ -82,21 +102,25 @@ class JalurPendaftaranController extends Controller
             'status.required' => 'Pilih salah satu status jalur pendaftaran',
         ]);
 
+
         $gambarBaru = null;
         $gambarLama = $jalurPendaftaran->gambar;
 
         try {
             if ($request->hasFile('gambar')) {
-                $gambarBaru = $request->file('gambar')
-                    ->store('jalur_pendaftaran', 'public');
+                $gambarBaru = $request->file('gambar')->store('jalur_pendaftaran', 'public');
                 $validated['gambar'] = $gambarBaru;
+            } else {
+                unset($validated['gambar']);
             }
+
             $jalurPendaftaran->update($validated);
+
             if ($gambarBaru && $gambarLama) {
                 Storage::disk('public')->delete($gambarLama);
             }
 
-            return back()->with(
+            return to_route('admin.jalur-pendaftaran.index')->with(
                 'success',
                 'Berhasil mengedit jalur pendaftaran'
             );

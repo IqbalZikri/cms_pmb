@@ -1,6 +1,6 @@
 export default function AppLogoIconLogin() {
     return (
-        <div className="mb-5 flex items-center gap-3">
+        <div className="mb-5 flex items-center gap-3 border-b-1 p-[30px]">
             <img
                 src={'/logo_uca.jpg'}
                 alt="Logo Universitas Cendekia Abditama"

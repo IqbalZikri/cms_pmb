@@ -326,7 +326,7 @@ export default function FAQ() {
                                                             : ''
                                                     }
                                                 />
-                                                <span className="flex-1 text-sm font-semibold">
+                                                <span className="flex-1 text-sm md:text-base font-semibold">
                                                     {item.label}
                                                 </span>
                                                 <span

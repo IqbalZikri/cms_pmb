@@ -17,10 +17,10 @@ import {
     TableHeader,
     TableRow,
 } from '@/components/ui/table';
-import { create, destroy } from '@/routes/admin/jalur-pendaftaran';
+import { create, destroy, edit } from '@/routes/admin/jalur-pendaftaran';
 import { JalurPendaftaran } from '@/types/jalur-pendaftaran';
 import { Head, Link } from '@inertiajs/react';
-import { GraduationCap, ImageIcon, Plus } from 'lucide-react';
+import { GraduationCap, ImageIcon, Pencil, Plus } from 'lucide-react';
 
 interface Props {
     jalurPendaftaran: PaginatedData<JalurPendaftaran>;
@@ -97,9 +97,7 @@ export default function Index({ jalurPendaftaran }: Props) {
                                     </TableHead>
                                     <TableHead>Gambar</TableHead>
                                     <TableHead>Status</TableHead>
-                                    <TableHead>
-                                        Aksi
-                                    </TableHead>
+                                    <TableHead>Aksi</TableHead>
                                 </TableRow>
                             </TableHeader>
 
@@ -156,6 +154,17 @@ export default function Index({ jalurPendaftaran }: Props) {
 
                                             <TableCell>
                                                 <div className="flex gap-2">
+                                                    <Link
+                                                        href={edit({
+                                                            jalur_pendaftaran:
+                                                                item.id,
+                                                        })}
+                                                        viewTransition
+                                                    >
+                                                        <Button variant={"ghost"} className='border-1'>
+                                                            <Pencil />
+                                                        </Button>
+                                                    </Link>
                                                     <DialogDelete
                                                         title="Jalur Pendaftaran"
                                                         itemName={
