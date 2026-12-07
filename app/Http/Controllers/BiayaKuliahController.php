@@ -7,6 +7,7 @@ use App\Models\BiayaPendaftaran;
 use App\Models\KomponenBiaya;
 use App\Models\Prodi;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
 use Inertia\Inertia;
 
 class BiayaKuliahController extends Controller
@@ -49,6 +50,7 @@ class BiayaKuliahController extends Controller
 
             return back()->with('success', 'Berhasil menambahkan komponen biaya');
         } catch (\Throwable $th) {
+            Log::info($th->getMessage());
             return back()->with('error', 'Terjadi Kesalahan');
         }
     }
@@ -74,32 +76,60 @@ class BiayaKuliahController extends Controller
 
             return back()->with('success', 'Berhasil menambahkan biaya pendaftaran');
         } catch (\Throwable $th) {
+            Log::info($th->getMessage());
             return back()->with('error', 'Terjadi Kesalahan');
         }
     }
 
     /**
-     * Display the specified resource.
-     */
-    public function show(BiayaKuliah $biayaKuliah)
-    {
-        //
-    }
-
-    /**
      * Show the form for editing the specified resource.
      */
-    public function edit(BiayaKuliah $biayaKuliah)
+    public function updateKomponenBiaya(Request $request, string $id)
     {
-        //
+        $validated = $request->validate([
+            'nm_komponen' => 'required',
+            'deskripsi' => 'required'
+        ], [
+            'nm_komponen.required' => 'Nama komponen wajib diisi',
+            'deskripsi.required' => 'Deskripsi wajib diisi'
+        ]);
+
+        try {
+            $data = KomponenBiaya::findOrFail($id);
+            $data->update($validated);
+
+            return back()->with('success', 'Berhasil mengedit komponen biaya');
+        } catch (\Throwable $th) {
+            Log::info($th->getMessage());
+            return back()->with('error', 'Terjadi Kesalahan');
+        }
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, BiayaKuliah $biayaKuliah)
+    public function updateBiayaPendaftaran(Request $request, string $id)
     {
-        //
+        $validated = $request->validate([
+            'prodi_id' => 'required',
+            'tes' => 'nullable',
+            'rapor' => 'nullable',
+            'beasiswa' => 'nullable',
+            'rpl_tk' => 'nullable',
+            'rpl_pk' => 'nullable',
+        ], [
+            'prodi_id.required' => 'Pilih salah satu prodi',
+        ]);
+
+        try {
+            $data = BiayaPendaftaran::findOrFail($id);
+            $data->update($validated);
+
+            return back()->with('success', 'Berhasil mengedit biaya pendaftaran');
+        } catch (\Throwable $th) {
+            Log::info($th->getMessage());
+            return back()->with('error', 'Terjadi Kesalahan');
+        }
     }
 
     /**

@@ -7,7 +7,7 @@ import {
     CardHeader,
     CardTitle,
 } from '@/components/ui/card';
-import DialogCreate from '@/components/ui/dialog-form';
+import DialogCreate, { DialogEdit } from '@/components/ui/dialog-form';
 import { FormFieldConfig } from '@/components/ui/form-fields';
 import {
     Table,
@@ -95,13 +95,13 @@ export default function Index({
                             title="Tambah Komponen Biaya"
                             form={formKomponenBiaya}
                             actionUrl={storeKomponenBiaya().url}
-                            deskripsi='Komponen Biaya'
+                            deskripsi="Komponen Biaya"
                         />
                         <DialogCreate
                             title="Tambah Biaya Pendaftaran"
                             form={formBiayaPendaftaran}
                             actionUrl={biayaKuliah.storeBiayaPendaftaran().url}
-                            deskripsi='Biaya Pendaftaran'
+                            deskripsi="Biaya Pendaftaran"
                         />
                     </div>
                 </div>
@@ -149,7 +149,18 @@ export default function Index({
                                                         {item.deskripsi}
                                                     </TableCell>
                                                     <TableCell>
-                                                        {/* <DialogEdit/> */}
+                                                        <DialogEdit
+                                                            title="Komponen Biaya"
+                                                            form={
+                                                                formKomponenBiaya
+                                                            }
+                                                            actionUrl={
+                                                                biayaKuliah.updateKomponenBiaya(
+                                                                    item.id,
+                                                                ).url
+                                                            }
+                                                            initialData={item}
+                                                        />
                                                     </TableCell>
                                                 </TableRow>
                                             ),

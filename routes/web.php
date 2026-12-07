@@ -48,6 +48,8 @@ Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
     Route::get('biaya_kuliah', [BiayaKuliahController::class, 'index'])->name('biayaKuliah.index');
     Route::post('biaya_kuliah/komponen-biaya', [BiayaKuliahController::class, 'storeKomponenBiaya'])->name('biayaKuliah.storeKomponenBiaya');
     Route::post('biaya_kuliah/biaya-pendaftaran', [BiayaKuliahController::class, 'storeBiayaPendaftaran'])->name('biayaKuliah.storeBiayaPendaftaran');
+    Route::put('biaya_kuliah/komponen-biaya/{id}', [BiayaKuliahController::class, 'updateKomponenBiaya'])->name('biayaKuliah.updateKomponenBiaya');
+    Route::put('biaya_kuliah/biaya-pendaftaran/{id}', [BiayaKuliahController::class, 'updateBiayaPendaftaran'])->name('biayaKuliah.updateBiayaPendaftaran');
 
     Route::resource('beasiswa', BeasiswaController::class);
 
