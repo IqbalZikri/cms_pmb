@@ -36,8 +36,7 @@ class SiteSettingsController extends Controller
             'email' => ['nullable', 'email'],
             'alamat' => ['nullable', 'string'],
             'whatsapp_number' => ['nullable', 'string', 'max:20'],
-            'vision' => ['nullable', 'string'],
-            'mission' => ['nullable', 'string'],
+            'daftar_url' => ['nullable', 'string', 'max:20'],
         ]);
 
         if ($request->hasFile('logo_url')) {

@@ -254,129 +254,164 @@ export default function JalurPendaftaran({ jalurPendaftaran }: Props) {
                                 </p>
                             </div>
 
-                            <div className="space-y-4">
-                                {jalurPendaftaran.map((jalur, index) => {
-                                    // const Icon = jalur.icon;
-                                    const isOpen = openJalur === jalur.id;
+                            {jalurPendaftaran.length === 0 ? (
+                                <motion.div
+                                    initial={{ opacity: 0, y: 20 }}
+                                    animate={{ opacity: 1, y: 0 }}
+                                    transition={{ duration: 0.5 }}
+                                    className="rounded-xl border border-dashed border-border bg-card px-6 py-16 text-center sm:py-20"
+                                >
+                                    <div className="mx-auto flex size-16 items-center justify-center rounded-2xl bg-[var(--forest)]/10 text-[var(--forest)]">
+                                        <FileText size={30} />
+                                    </div>
 
-                                    return (
-                                        <motion.article
-                                            key={jalur.id}
-                                            layout
-                                            className={`overflow-hidden rounded-xl border border-l-4 bg-card transition-colors ${
-                                                isOpen
-                                                    ? 'border-[var(--forest)]/40 border-l-[var(--gold)] shadow-md'
-                                                    : 'border-border border-l-border'
-                                            }`}
-                                        >
-                                            <button
-                                                type="button"
-                                                onClick={() =>
-                                                    setOpenJalur(
-                                                        isOpen
-                                                            ? null
-                                                            : jalur.id,
-                                                    )
-                                                }
-                                                aria-expanded={isOpen}
-                                                className="flex w-full items-center gap-5 p-5 text-left sm:gap-8 sm:p-7"
+                                    <h3 className="mt-6 text-xl font-[var(--font-display)] font-semibold md:text-2xl">
+                                        Jalur pendaftaran belum tersedia
+                                    </h3>
+
+                                    <p className="mx-auto mt-3 max-w-md leading-7 text-muted-foreground md:text-lg">
+                                        Informasi jalur penerimaan mahasiswa
+                                        baru akan segera diumumkan. Silakan
+                                        hubungi kami untuk informasi lebih
+                                        lanjut.
+                                    </p>
+
+                                    <Link
+                                        href="/kontak"
+                                        className="mt-8 inline-flex items-center gap-3 rounded-md bg-[var(--forest)] px-6 py-3 text-sm font-bold text-white transition hover:bg-[var(--gold)] hover:text-[var(--forest)]"
+                                    >
+                                        <MessageCircle size={18} />
+                                        Hubungi Kami
+                                    </Link>
+                                </motion.div>
+                            ) : (
+                                <div className="space-y-4">
+                                    {jalurPendaftaran.map((jalur, index) => {
+                                        // const Icon = jalur.icon;
+                                        const isOpen = openJalur === String(jalur.id);
+
+                                        return (
+                                            <motion.article
+                                                key={jalur.id}
+                                                layout
+                                                className={`overflow-hidden rounded-xl border border-l-4 bg-card transition-colors ${
+                                                    isOpen
+                                                        ? 'border-[var(--forest)]/40 border-l-[var(--gold)] shadow-md'
+                                                        : 'border-border border-l-border'
+                                                }`}
                                             >
-                                                <span
-                                                    className={`text-4xl leading-none font-[var(--font-display)] font-semibold transition-colors sm:text-5xl ${
-                                                        isOpen
-                                                            ? 'text-[var(--gold)]'
-                                                            : 'text-[var(--forest)]/25'
-                                                    }`}
+                                                <button
+                                                    type="button"
+                                                    onClick={() =>
+                                                        setOpenJalur(
+                                                            isOpen
+                                                                ? null
+                                                                : String(jalur.id),
+                                                        )
+                                                    }
+                                                    aria-expanded={isOpen}
+                                                    className="flex w-full items-center gap-5 p-5 text-left sm:gap-8 sm:p-7"
                                                 >
-                                                    {String(index + 1).padStart(
-                                                        2,
-                                                        '0',
-                                                    )}
-                                                </span>
-
-                                                <div className="min-w-0 flex-1">
-                                                    <h3 className="font-semibold sm:text-xl">
-                                                        {
-                                                            jalur.nm_jalur_pendaftaran
-                                                        }
-                                                    </h3>
-
-                                                    {jalur.deskripsi && (
-                                                        <p className="mt-2 text-sm leading-6 text-muted-foreground md:text-lg">
-                                                            {jalur.deskripsi}
-                                                        </p>
-                                                    )}
-                                                </div>
-
-                                                <ChevronDown
-                                                    size={22}
-                                                    className={`shrink-0 text-[var(--forest)] transition-transform duration-300 ${
-                                                        isOpen
-                                                            ? 'rotate-180'
-                                                            : ''
-                                                    }`}
-                                                />
-                                            </button>
-
-                                            <AnimatePresence initial={false}>
-                                                {isOpen && (
-                                                    <motion.div
-                                                        initial={{
-                                                            height: 0,
-                                                            opacity: 0,
-                                                        }}
-                                                        animate={{
-                                                            height: 'auto',
-                                                            opacity: 1,
-                                                        }}
-                                                        exit={{
-                                                            height: 0,
-                                                            opacity: 0,
-                                                        }}
-                                                        transition={{
-                                                            duration: 0.3,
-                                                        }}
-                                                        className="overflow-hidden"
+                                                    <span
+                                                        className={`text-4xl leading-none font-[var(--font-display)] font-semibold transition-colors sm:text-5xl ${
+                                                            isOpen
+                                                                ? 'text-[var(--gold)]'
+                                                                : 'text-[var(--forest)]/25'
+                                                        }`}
                                                     >
-                                                        <div className="border-t border-border bg-[var(--surface)] px-5 py-5 sm:px-7">
-                                                            <DetailSection
-                                                                title="Ketentuan Umum"
-                                                                content={
-                                                                    jalur.ketentuan_umum
+                                                        {String(
+                                                            index + 1,
+                                                        ).padStart(2, '0')}
+                                                    </span>
+
+                                                    <div className="min-w-0 flex-1">
+                                                        <h3 className="font-semibold sm:text-xl">
+                                                            {
+                                                                jalur.nm_jalur_pendaftaran
+                                                            }
+                                                        </h3>
+
+                                                        {jalur.deskripsi && (
+                                                            <p className="mt-2 text-sm leading-6 text-muted-foreground md:text-lg">
+                                                                {
+                                                                    jalur.deskripsi
                                                                 }
-                                                            />
-                                                            <DetailSection
-                                                                title="Jadwal Pelaksanaan"
-                                                                content={
-                                                                    jalur.jadwal_pelaksanaan
-                                                                }
-                                                            />
-                                                            <DetailSection
-                                                                title="Prosedur Pendaftaran"
-                                                                content={
-                                                                    jalur.prosedur_pendaftaran
-                                                                }
-                                                            />
-                                                            <DetailSection
-                                                                title="Ketentuan Seleksi"
-                                                                content={
-                                                                    jalur.ketentuan_seleksi
-                                                                }
-                                                            />
-                                                            <DetailSection
-                                                                title="Ketentuan Pembiayaan"
-                                                                content={
-                                                                    jalur.ketentuan_pembiayaan
-                                                                }
-                                                            />
-                                                        </div>
-                                                    </motion.div>
-                                                )}
-                                            </AnimatePresence>
-                                        </motion.article>
-                                    );
-                                })}
-                            </div>
+                                                            </p>
+                                                        )}
+                                                    </div>
+
+                                                    <ChevronDown
+                                                        size={22}
+                                                        className={`shrink-0 text-[var(--forest)] transition-transform duration-300 ${
+                                                            isOpen
+                                                                ? 'rotate-180'
+                                                                : ''
+                                                        }`}
+                                                    />
+                                                </button>
+
+                                                <AnimatePresence
+                                                    initial={false}
+                                                >
+                                                    {isOpen && (
+                                                        <motion.div
+                                                            initial={{
+                                                                height: 0,
+                                                                opacity: 0,
+                                                            }}
+                                                            animate={{
+                                                                height: 'auto',
+                                                                opacity: 1,
+                                                            }}
+                                                            exit={{
+                                                                height: 0,
+                                                                opacity: 0,
+                                                            }}
+                                                            transition={{
+                                                                duration: 0.3,
+                                                            }}
+                                                            className="overflow-hidden"
+                                                        >
+                                                            <div className="border-t border-border bg-[var(--surface)] px-5 py-5 sm:px-7">
+                                                                <DetailSection
+                                                                    title="Ketentuan Umum"
+                                                                    content={
+                                                                        jalur.ketentuan_umum
+                                                                    }
+                                                                />
+                                                                <DetailSection
+                                                                    title="Jadwal Pelaksanaan"
+                                                                    content={
+                                                                        jalur.jadwal_pelaksanaan
+                                                                    }
+                                                                />
+                                                                <DetailSection
+                                                                    title="Prosedur Pendaftaran"
+                                                                    content={
+                                                                        jalur.prosedur_pendaftaran
+                                                                    }
+                                                                />
+                                                                <DetailSection
+                                                                    title="Ketentuan Seleksi"
+                                                                    content={
+                                                                        jalur.ketentuan_seleksi
+                                                                    }
+                                                                />
+                                                                <DetailSection
+                                                                    title="Ketentuan Pembiayaan"
+                                                                    content={
+                                                                        jalur.ketentuan_pembiayaan
+                                                                    }
+                                                                />
+                                                            </div>
+                                                        </motion.div>
+                                                    )}
+                                                </AnimatePresence>
+                                            </motion.article>
+                                        );
+                                    })}
+                                </div>
+                            )}
                         </div>
                     </div>
                 </section>

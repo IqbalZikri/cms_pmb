@@ -10,9 +10,10 @@ interface DialogCreateProps {
     title: string;
     actionUrl: string;
     form: FormFieldConfig[];
+    deskripsi?: string
 }
 
-export default function DialogCreate({ title, actionUrl, form }: DialogCreateProps) {
+export default function DialogCreate({ title, actionUrl, form, deskripsi }: DialogCreateProps) {
     const [isOpen, setOpen] = useState(false);
 
     return (
@@ -20,7 +21,7 @@ export default function DialogCreate({ title, actionUrl, form }: DialogCreatePro
             <DialogTrigger asChild>
                 <Button>
                     <Plus />
-                    Tambah
+                    Tambah {deskripsi}
                 </Button>
             </DialogTrigger>
             <DialogContent>

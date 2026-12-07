@@ -29,6 +29,7 @@ type TextKey =
     | 'email'
     | 'alamat'
     | 'whatsapp_number'
+    | 'daftar_url';
 
 export default function SiteSettingsPage({ site_setting: s }: Props) {
     const [preview, setPreview] = useState<string | null>(s.logo_url ?? null);
@@ -45,6 +46,7 @@ export default function SiteSettingsPage({ site_setting: s }: Props) {
         email: s.email ?? '',
         alamat: s.alamat ?? '',
         whatsapp_number: s.whatsapp_number ?? '',
+        daftar_url: s.daftar_url ?? '',
     });
 
     // helper supaya tidak menulis value/onChange berulang
@@ -95,6 +97,7 @@ export default function SiteSettingsPage({ site_setting: s }: Props) {
                             <TabsTrigger value="kontak">
                                 Kontak & Alamat
                             </TabsTrigger>
+                            <TabsTrigger value="daftar">Daftar URL</TabsTrigger>
                         </TabsList>
 
                         <TabsContent value="informasi">
@@ -232,6 +235,36 @@ export default function SiteSettingsPage({ site_setting: s }: Props) {
                                                 {...bind('alamat')}
                                                 placeholder="Alamat"
                                             />
+                                        </Field>
+                                    </FieldGroup>
+                                </CardContent>
+                            </Card>
+                        </TabsContent>
+
+                        <TabsContent value="daftar">
+                            <Card>
+                                <CardHeader>
+                                    <CardTitle>Daftar URL</CardTitle>
+                                    <CardDescription>
+                                        Alamat website untuk melakukan
+                                        pendaftaran mahasiswa baru
+                                    </CardDescription>
+                                </CardHeader>
+                                <CardContent>
+                                    <FieldGroup>
+                                        <Field>
+                                            <FieldLabel htmlFor="daftar_url">
+                                                Alamat Web Daftar / Daftar URL
+                                            </FieldLabel>
+                                            <Input
+                                                {...bind('daftar_url')}
+                                                placeholder="Daftar URL"
+                                            />
+                                            {errors.daftar_url && (
+                                                <p className="text-sm text-destructive">
+                                                    {errors.daftar_url}
+                                                </p>
+                                            )}
                                         </Field>
                                     </FieldGroup>
                                 </CardContent>

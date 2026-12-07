@@ -12,6 +12,7 @@ import {
     ListCheck,
     Newspaper,
     University,
+    WalletCards,
 } from 'lucide-react';
 import AppLogo from '@/components/app-logo';
 import { NavFooter } from '@/components/nav-footer';
@@ -37,6 +38,7 @@ import { index as site_settings } from '@/routes/admin/site-settings';
 import { index as brosur } from '@/routes/admin/brosur';
 import programAkademik from '@/routes/admin/program-akademik';
 import periodeAkademik from '@/routes/admin/periode-akademik';
+import biayaKuliah from '@/routes/admin/biayaKuliah';
 
 const mainNavItems: NavItem[] = [
     {
@@ -58,6 +60,11 @@ const mainNavItems: NavItem[] = [
         title: 'Jalur Pendaftaran',
         href: index_jalur_pendaftaran(),
         icon: ListCheck,
+    },
+    {
+        title: 'Biaya Kuliah',
+        href: biayaKuliah.index(),
+        icon: WalletCards,
     },
     {
         title: 'Beasiswa',

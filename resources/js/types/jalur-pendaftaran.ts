@@ -1,5 +1,5 @@
 export type JalurPendaftaran = {
-    id: string;
+    id:  number;
     nm_jalur_pendaftaran: string;
     deskripsi: string;
     gambar: File | null;
