@@ -75,8 +75,8 @@ export default function ProgramAkademik({ datas }: Props) {
                     />
                 </div>
 
-                <Card className="border-none">
-                    <CardHeader className="border-b">
+                <Card>
+                    <CardHeader>
                         <CardTitle>Tabel Program Akademik</CardTitle>
                         <CardDescription>
                             Kumpulan data program akademik

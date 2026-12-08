@@ -13,6 +13,7 @@ use App\Http\Controllers\ProdiController;
 use App\Http\Controllers\ProgramAkademikController;
 use App\Http\Controllers\SiteSettingsController;
 use App\Http\Controllers\TahapRegistrasiController;
+use App\Http\Controllers\WaktuPendaftaranController;
 use Illuminate\Support\Facades\Route;
 
 // Route::inertia('/', 'welcome')->name('home');
@@ -44,6 +45,8 @@ Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
     Route::resource('prodi', ProdiController::class);
 
     Route::resource('jalur-pendaftaran', JalurPendaftaranController::class);
+
+    Route::resource('waktu-pendaftaran', WaktuPendaftaranController::class);
 
     Route::get('biaya_kuliah', [BiayaKuliahController::class, 'index'])->name('biayaKuliah.index');
     Route::post('biaya_kuliah/komponen-biaya', [BiayaKuliahController::class, 'storeKomponenBiaya'])->name('biayaKuliah.storeKomponenBiaya');

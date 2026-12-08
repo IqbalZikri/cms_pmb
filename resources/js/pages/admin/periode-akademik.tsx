@@ -161,7 +161,7 @@ export default function PeriodeAkademik({ datas }: Props) {
                                 ) : (
                                     <TableRow>
                                         <TableCell
-                                            colSpan={5}
+                                            colSpan={6}
                                             className="h-48 text-center"
                                         >
                                             <div className="flex flex-col items-center justify-center gap-2">

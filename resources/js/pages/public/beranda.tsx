@@ -8,7 +8,15 @@ import {
     useReducedMotion,
     type PanInfo,
 } from 'motion/react';
-import { BookOpen, ClipboardList, ImageOff } from 'lucide-react';
+import {
+    ArrowDown,
+    ArrowRight,
+    BookOpen,
+    ClipboardList,
+    Flag,
+    ImageOff,
+    Play,
+} from 'lucide-react';
 import {
     Fragment,
     useCallback,
@@ -771,6 +779,7 @@ export default function Beranda({
                 {/* </Section> */}
 
                 {/* ============ ALUR ============ */}
+
                 <Section
                     id="alur"
                     judul="Langkah menjadi mahasiswa baru"
@@ -778,23 +787,70 @@ export default function Beranda({
                     className="bg-[#e8decd]/45"
                 >
                     {saved.length > 0 ? (
-                        <ol className="grid gap-x-10 gap-y-8 md:grid-cols-2 lg:grid-cols-3">
-                            {saved.map((a, i) => (
-                                <li key={i} className="flex gap-5">
-                                    <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-[#c96517] text-lg font-bold text-white">
-                                        {i + 1}
+                        <div className="overflow-x-auto px-1 pt-8 pb-6">
+                            <ol className="flex flex-col items-center gap-2 lg:w-max lg:min-w-full lg:flex-row lg:items-stretch lg:justify-center-safe lg:gap-0">
+                                {/* Terminator: Mulai */}
+                                <li className="flex shrink-0 items-center">
+                                    <span className="inline-flex items-center gap-2 rounded-full bg-[#0f7134] px-5 py-3 text-sm font-bold tracking-wide text-white uppercase shadow-lg ring-4 ring-[#0f7134]/20">
+                                        <Play className="h-4 w-4 fill-current" />
+                                        Mulai
                                     </span>
-                                    <div>
-                                        <h3 className="text-lg font-bold">
-                                            {a.judul}
-                                        </h3>
-                                        <p className="mt-1 text-neutral-700">
-                                            {a.deskripsi}
-                                        </p>
-                                    </div>
                                 </li>
-                            ))}
-                        </ol>
+
+                                {/* Langkah-langkah */}
+                                {saved.map((a, i) => (
+                                    <Fragment key={i}>
+                                        {/* Penghubung */}
+                                        <li
+                                            aria-hidden
+                                            className="flex shrink-0 items-center justify-center py-1 text-[#c96517] lg:px-3 lg:py-0"
+                                        >
+                                            <ArrowDown className="h-6 w-6 lg:hidden" />
+                                            <span className="hidden items-center lg:flex">
+                                                <span className="h-0.5 w-6 border-t-2 border-dashed border-[#c96517]/60" />
+                                                <ArrowRight className="-ml-1 h-6 w-6" />
+                                            </span>
+                                        </li>
+
+                                        {/* Kartu langkah */}
+                                        <li className="group relative w-full max-w-sm shrink-0 rounded-2xl border border-[#e8decd] bg-white p-5 pt-9 shadow-sm transition hover:-translate-y-1 hover:border-[#c96517]/60 hover:shadow-lg lg:w-64">
+                                            <span className="absolute -top-5 left-5 grid h-11 w-11 place-items-center rounded-full bg-[#c96517] text-lg font-bold text-white shadow-lg ring-4 ring-white">
+                                                {i + 1}
+                                            </span>
+                                            <span className="text-xs font-bold tracking-widest text-[#0f7134] uppercase">
+                                                Langkah {i + 1}
+                                            </span>
+                                            <h3 className="mt-1 text-lg font-bold text-neutral-900">
+                                                {a.judul}
+                                            </h3>
+                                            <p className="mt-1 text-neutral-700">
+                                                {a.deskripsi}
+                                            </p>
+                                        </li>
+                                    </Fragment>
+                                ))}
+
+                                {/* Penghubung ke Selesai */}
+                                <li
+                                    aria-hidden
+                                    className="flex shrink-0 items-center justify-center py-1 text-[#c96517] lg:px-3 lg:py-0"
+                                >
+                                    <ArrowDown className="h-6 w-6 lg:hidden" />
+                                    <span className="hidden items-center lg:flex">
+                                        <span className="h-0.5 w-6 border-t-2 border-dashed border-[#c96517]/60" />
+                                        <ArrowRight className="-ml-1 h-6 w-6" />
+                                    </span>
+                                </li>
+
+                                {/* Terminator: Selesai */}
+                                <li className="flex shrink-0 items-center">
+                                    <span className="inline-flex items-center gap-2 rounded-full bg-[#0f7134] px-5 py-3 text-sm font-bold tracking-wide text-white uppercase shadow-lg ring-4 ring-[#0f7134]/20">
+                                        <Flag className="h-4 w-4" />
+                                        Mahasiswa Baru
+                                    </span>
+                                </li>
+                            </ol>
+                        </div>
                     ) : (
                         <div className="flex flex-col items-center justify-center rounded-3xl border border-dashed border-[#e8decd] bg-white px-6 py-16 text-center">
                             <div className="flex h-16 w-16 items-center justify-center rounded-full bg-[#0f7134]/10 text-[#0f7134]">

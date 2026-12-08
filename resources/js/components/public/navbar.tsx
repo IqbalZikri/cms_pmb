@@ -68,9 +68,6 @@ export default function NavbarPublic() {
     const [openGroup, setOpenGroup] = useState<string | null>(null);
     const { site } = usePage<SharedData>().props;
 
-    console.log(site);
-    
-
     const { url } = usePage();
     const path = url.split('?')[0];
 

@@ -86,6 +86,8 @@ interface Props {
 // ========================================
 
 export default function JalurPendaftaran({ jalurPendaftaran }: Props) {
+    console.log(jalurPendaftaran);
+    
     const [openJalur, setOpenJalur] = useState<string | null>(null);
     return (
         <MotionConfig reducedMotion="user">

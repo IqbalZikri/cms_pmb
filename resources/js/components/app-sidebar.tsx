@@ -11,6 +11,7 @@ import {
     LayoutGrid,
     ListCheck,
     Newspaper,
+    Timer,
     University,
     WalletCards,
 } from 'lucide-react';
@@ -39,6 +40,7 @@ import { index as brosur } from '@/routes/admin/brosur';
 import programAkademik from '@/routes/admin/program-akademik';
 import periodeAkademik from '@/routes/admin/periode-akademik';
 import biayaKuliah from '@/routes/admin/biayaKuliah';
+import waktuPendaftaran from '@/routes/admin/waktu-pendaftaran';
 
 const mainNavItems: NavItem[] = [
     {
@@ -62,16 +64,6 @@ const mainNavItems: NavItem[] = [
         icon: ListCheck,
     },
     {
-        title: 'Biaya Kuliah',
-        href: biayaKuliah.index(),
-        icon: WalletCards,
-    },
-    {
-        title: 'Beasiswa',
-        href: beasiswa(),
-        icon: Award,
-    },
-    {
         title: 'Fakultas',
         href: index_fakultas(),
         icon: University,
@@ -85,6 +77,21 @@ const mainNavItems: NavItem[] = [
         title: 'Tahap Registrasi',
         href: tahap_registrasi(),
         icon: ClipboardList,
+    },
+    {
+        title: 'Waktu Pendaftaran',
+        href: waktuPendaftaran.index(),
+        icon: Timer,
+    },
+    {
+        title: 'Biaya Kuliah',
+        href: biayaKuliah.index(),
+        icon: WalletCards,
+    },
+    {
+        title: 'Beasiswa',
+        href: beasiswa(),
+        icon: Award,
     },
     {
         title: 'Brosur',
