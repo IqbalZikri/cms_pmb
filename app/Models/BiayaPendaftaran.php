@@ -11,6 +11,7 @@ class BiayaPendaftaran extends Model
         'tes',
         'rapor',
         'beasiswa',
+        'pindahan',
         'rpl_tk',
         'rpl_pk',
     ];

@@ -7,7 +7,10 @@ import {
     CardHeader,
     CardTitle,
 } from '@/components/ui/card';
-import DialogCreate, { DialogEdit } from '@/components/ui/dialog-form';
+import DialogCreate, {
+    DialogDelete,
+    DialogEdit,
+} from '@/components/ui/dialog-form';
 import { FormFieldConfig } from '@/components/ui/form-fields';
 import {
     Table,
@@ -55,29 +58,39 @@ export default function Index({
             name: 'prodi_id',
             type: 'select',
             options: prodi.map((p) => ({
-                label: p.nm_prodi,
+                label: `${p.jenjang} ${p.nm_prodi}`,
                 value: String(p.id),
             })),
         },
         {
             label: 'Biaya Tes',
             name: 'tes',
+            type: 'number',
+            placeholder: 'Biaya Tes',
         },
         {
             label: 'Biaya Rapor',
             name: 'rapor',
+            type: 'number',
+            placeholder: 'Biaya Rapor',
         },
         {
             label: 'Biaya Beasiswa',
             name: 'beasiswa',
+            type: 'number',
+            placeholder: 'Biaya Beasiswa',
         },
         {
             label: 'Biaya RPL TK',
             name: 'rpl_tk',
+            type: 'number',
+            placeholder: 'Biaya RPL TK',
         },
         {
             label: 'Biaya RPL PK',
             name: 'rpl_pk',
+            type: 'number',
+            placeholder: 'Biaya RPL PK',
         },
     ];
 
@@ -128,7 +141,7 @@ export default function Index({
                                 {komponenBiaya.data.length === 0 ? (
                                     <TableRow>
                                         <TableCell
-                                            colSpan={3}
+                                            colSpan={4}
                                             className="text-center"
                                         >
                                             Komponen biaya belum ditambahkan.
@@ -149,18 +162,30 @@ export default function Index({
                                                         {item.deskripsi}
                                                     </TableCell>
                                                     <TableCell>
-                                                        <DialogEdit
-                                                            title="Komponen Biaya"
-                                                            form={
-                                                                formKomponenBiaya
-                                                            }
-                                                            actionUrl={
-                                                                biayaKuliah.updateKomponenBiaya(
-                                                                    item.id,
-                                                                ).url
-                                                            }
-                                                            initialData={item}
-                                                        />
+                                                        <div className="flex gap-2">
+                                                            <DialogEdit
+                                                                title="Komponen Biaya"
+                                                                form={
+                                                                    formKomponenBiaya
+                                                                }
+                                                                actionUrl={
+                                                                    biayaKuliah.updateKomponenBiaya(
+                                                                        item.id,
+                                                                    ).url
+                                                                }
+                                                                initialData={
+                                                                    item
+                                                                }
+                                                            />
+                                                            <DialogDelete
+                                                                title="Komponen Biaya"
+                                                                actionUrl={
+                                                                    biayaKuliah.destroyKomponenBiaya(
+                                                                        item.id,
+                                                                    ).url
+                                                                }
+                                                            />
+                                                        </div>
                                                     </TableCell>
                                                 </TableRow>
                                             ),
@@ -187,6 +212,7 @@ export default function Index({
                             <TableHeader>
                                 <TableRow>
                                     <TableHead>No.</TableHead>
+                                    <TableHead>Nama Prodi</TableHead>
                                     <TableHead>Tes</TableHead>
                                     <TableHead>Rapor</TableHead>
                                     <TableHead>Beasiswa</TableHead>
@@ -211,7 +237,10 @@ export default function Index({
                                             (item, index) => (
                                                 <TableRow>
                                                     <TableCell>
-                                                        {index++}
+                                                        {index + 1}
+                                                    </TableCell>
+                                                    <TableCell>
+                                                        {item.prodis.nm_prodi}
                                                     </TableCell>
                                                     <TableCell>
                                                         {item.tes}
@@ -227,6 +256,20 @@ export default function Index({
                                                     </TableCell>
                                                     <TableCell>
                                                         {item.rpl_pk}
+                                                    </TableCell>
+                                                    <TableCell className="flex">
+                                                        <DialogEdit
+                                                            actionUrl={
+                                                                biayaKuliah.updateBiayaPendaftaran(
+                                                                    item.id,
+                                                                ).url
+                                                            }
+                                                            form={
+                                                                formBiayaPendaftaran
+                                                            }
+                                                            initialData={item}
+                                                            title="Biaya Pendaftaran"
+                                                        />
                                                     </TableCell>
                                                 </TableRow>
                                             ),

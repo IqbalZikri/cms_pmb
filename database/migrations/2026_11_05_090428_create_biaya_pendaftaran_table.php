@@ -17,6 +17,7 @@ return new class extends Migration
             $table->decimal('tes', 15, 2)->nullable()->default(0);
             $table->decimal('rapor', 15, 2)->nullable()->default(0);
             $table->decimal('beasiswa', 15, 2)->nullable()->default(0);
+            $table->decimal('pindahan', 15, 2)->nullable()->default(0);
             $table->decimal('rpl_tk', 15, 2)->nullable()->default(0);
             $table->decimal('rpl_pk', 15, 2)->nullable()->default(0);
             $table->timestamps();

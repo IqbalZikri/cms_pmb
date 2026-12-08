@@ -18,8 +18,8 @@ class BiayaKuliahController extends Controller
     public function index()
     {
         $komponenBiaya = KomponenBiaya::latest()->paginate(10);
-        $biayaPendaftaran = BiayaPendaftaran::latest()->paginate(10);
-        $prodi = Prodi::select('id', 'nm_prodi')->get();
+        $biayaPendaftaran = BiayaPendaftaran::with('prodis')->latest()->paginate(10);
+        $prodi = Prodi::select('id', 'nm_prodi', 'jenjang')->get();
         return Inertia::render('admin/biaya_kuliah/index', [
             'komponenBiaya' => $komponenBiaya,
             'biayaPendaftaran' => $biayaPendaftaran,
@@ -29,7 +29,12 @@ class BiayaKuliahController extends Controller
 
     public function public()
     {
-        return Inertia::render('public/biaya-kuliah');
+        $komponenBiaya = KomponenBiaya::get();
+        $biayaPendaftaran = BiayaPendaftaran::get();
+        return Inertia::render('public/biaya-kuliah', [
+            'komponenBiaya' => $komponenBiaya,
+            'biayaPendaftaran' => $biayaPendaftaran,
+        ]);
     }
 
     /**
@@ -135,8 +140,29 @@ class BiayaKuliahController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(BiayaKuliah $biayaKuliah)
+    public function destroyKomponenBiaya(string $id)
     {
-        //
+        try {
+            $data = KomponenBiaya::findOrFail($id);
+            $data->delete();
+
+            return back()->with('success', 'Berhasil menghapus komponen biaya');
+        } catch (\Throwable $th) {
+            Log::info($th);
+            return back()->with('error', 'Terjadi Kesalahan');
+        }
+    }
+
+    public function destroyBiayaPendaftaran(string $id)
+    {
+        try {
+            $data = BiayaPendaftaran::findOrFail($id);
+            $data->delete();
+
+            return back()->with('success', 'Berhasil menghapus biaya pendaftaran');
+        } catch (\Throwable $th) {
+            Log::info($th);
+            return back()->with('error', 'Terjadi Kesalahan');
+        }
     }
 }

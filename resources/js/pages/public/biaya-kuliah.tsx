@@ -19,152 +19,7 @@ import {
 } from 'lucide-react';
 import { AnimatePresence, motion, MotionConfig } from 'motion/react';
 import kontak from '@/routes/kontak';
-
-const komponenBiaya = [
-    {
-        number: '01',
-        title: 'Biaya Pendaftaran',
-        description:
-            'Biaya administrasi untuk mengikuti proses penerimaan mahasiswa baru.',
-        icon: FileText,
-    },
-    {
-        number: '02',
-        title: 'Biaya Penunjang Pendidikan',
-        description:
-            'Biaya penunjang pendidikan merupakan biaya masuk penerimaan mahasiswa baru.',
-        icon: GraduationCap,
-    },
-];
-
-const informasiBiayaPendaftaran = [
-    {
-        program: 'S1 Keperawatan',
-        tes: 'Rp400.000',
-        raport: 'Rp400.000',
-        beasiswa: 'Rp400.000',
-        pindahan: 'Rp400.000',
-        rplTk: 'Rp400.000',
-        rplPk: 'Rp400.000',
-    },
-    {
-        program: 'Profesi Ners',
-        tes: 'Rp400.000',
-        raport: 'Rp400.000',
-        beasiswa: 'Rp400.000',
-        pindahan: 'Rp400.000',
-        rplTk: 'Rp400.000',
-        rplPk: 'Rp400.000',
-    },
-    {
-        program: 'S1 Keselamatan dan Kesehatan Kerja',
-        tes: 'Rp400.000',
-        raport: 'Rp400.000',
-        beasiswa: 'Rp400.000',
-        pindahan: 'Rp400.000',
-        rplTk: 'Rp400.000',
-        rplPk: 'Rp400.000',
-    },
-    {
-        program: 'S1 Teknik Informatika',
-        tes: 'Rp400.000',
-        raport: 'Rp400.000',
-        beasiswa: 'Rp400.000',
-        pindahan: 'Rp400.000',
-        rplTk: 'Rp400.000',
-        rplPk: 'Rp400.000',
-    },
-    {
-        program: 'S1 Teknik Elektro',
-        tes: 'Rp400.000',
-        raport: 'Rp400.000',
-        beasiswa: 'Rp400.000',
-        pindahan: 'Rp400.000',
-        rplTk: 'Rp400.000',
-        rplPk: 'Rp400.000',
-    },
-    {
-        program: 'S1 Robotika dan Kecerdasan Buatan',
-        tes: 'Rp400.000',
-        raport: 'Rp400.000',
-        beasiswa: 'Rp400.000',
-        pindahan: 'Rp400.000',
-        rplTk: 'Rp400.000',
-        rplPk: 'Rp400.000',
-    },
-    {
-        program: 'S1 Ekonomi Syariah',
-        tes: 'Rp400.000',
-        raport: 'Rp400.000',
-        beasiswa: 'Rp400.000',
-        pindahan: 'Rp400.000',
-        rplTk: 'Rp400.000',
-        rplPk: 'Rp400.000',
-    },
-    {
-        program: 'S1 Perbankan Syariah',
-        tes: 'Rp400.000',
-        raport: 'Rp400.000',
-        beasiswa: 'Rp400.000',
-        pindahan: 'Rp400.000',
-        rplTk: 'Rp400.000',
-        rplPk: 'Rp400.000',
-    },
-    {
-        program: 'S1 Akuntansi',
-        tes: 'Rp400.000',
-        raport: 'Rp400.000',
-        beasiswa: 'Rp400.000',
-        pindahan: 'Rp400.000',
-        rplTk: 'Rp400.000',
-        rplPk: 'Rp400.000',
-    },
-    {
-        program: 'S1 Bisnis Digital',
-        tes: 'Rp400.000',
-        raport: 'Rp400.000',
-        beasiswa: 'Rp400.000',
-        pindahan: 'Rp400.000',
-        rplTk: 'Rp400.000',
-        rplPk: 'Rp400.000',
-    },
-    {
-        program: 'S1 Pendidikan Agama Islam',
-        tes: 'Rp400.000',
-        raport: 'Rp400.000',
-        beasiswa: 'Rp400.000',
-        pindahan: 'Rp400.000',
-        rplTk: 'Rp400.000',
-        rplPk: 'Rp400.000',
-    },
-    {
-        program: 'S1 Pendidikan Islam Anak Usia Dini',
-        tes: 'Rp400.000',
-        raport: 'Rp400.000',
-        beasiswa: 'Rp400.000',
-        pindahan: 'Rp400.000',
-        rplTk: 'Rp400.000',
-        rplPk: 'Rp400.000',
-    },
-    {
-        program: 'S1 Manajemen Pendidikan Islam',
-        tes: 'Rp400.000',
-        raport: 'Rp400.000',
-        beasiswa: 'Rp400.000',
-        pindahan: 'Rp400.000',
-        rplTk: 'Rp400.000',
-        rplPk: 'Rp400.000',
-    },
-    {
-        program: 'S2 Pendidikan Agama Islam',
-        tes: 'Rp400.000',
-        raport: 'Rp400.000',
-        beasiswa: 'Rp400.000',
-        pindahan: 'Rp400.000',
-        rplTk: 'Rp400.000',
-        rplPk: 'Rp400.000',
-    },
-];
+import { biayaPendaftaran, komponenBiaya } from '@/types/biaya-kuliah';
 
 const metodePembayaran = [
     {
@@ -224,7 +79,15 @@ const reveal = {
     },
 };
 
-export default function BiayaKuliah() {
+interface Props {
+    komponenBiaya: komponenBiaya[];
+    biayaPendaftaran: biayaPendaftaran[];
+}
+
+export default function BiayaKuliah({
+    komponenBiaya,
+    biayaPendaftaran,
+}: Props) {
     const [openFaq, setOpenFaq] = useState<number | null>(0);
 
     return (
@@ -403,11 +266,9 @@ export default function BiayaKuliah() {
 
                         <div className="flex justify-center gap-5">
                             {komponenBiaya.map((item, index) => {
-                                const Icon = item.icon;
-
                                 return (
                                     <motion.article
-                                        key={item.number}
+                                        key={index + 1}
                                         initial="hidden"
                                         whileInView="visible"
                                         viewport={{ once: true }}
@@ -421,20 +282,20 @@ export default function BiayaKuliah() {
                                     >
                                         <div className="flex items-center justify-between">
                                             <span className="text-xs font-bold tracking-[0.18em] text-muted-foreground md:text-xl">
-                                                {item.number}
+                                                {index + 1}
                                             </span>
 
-                                            <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[var(--forest)] text-[var(--gold)]">
+                                            {/* <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[var(--forest)] text-[var(--gold)]">
                                                 <Icon size={32} />
-                                            </div>
+                                            </div> */}
                                         </div>
 
                                         <h3 className="mt-7 text-xl font-[var(--font-display)] font-semibold md:text-3xl">
-                                            {item.title}
+                                            {item.nm_komponen}
                                         </h3>
 
                                         <p className="mt-3 text-sm leading-7 text-muted-foreground md:text-xl">
-                                            {item.description}
+                                            {item.deskripsi}
                                         </p>
 
                                         <div className="mt-6 border-t border-border pt-4">
@@ -523,7 +384,7 @@ export default function BiayaKuliah() {
 
                             {/* TABLE */}
                             <div className="overflow-x-auto">
-                                {informasiBiayaPendaftaran.length > 0 ? (
+                                {biayaPendaftaran.length > 0 ? (
                                     <table className="w-full min-w-[1000px] border-collapse text-sm">
                                         <thead>
                                             <tr className="bg-[var(--surface)] text-foreground">
@@ -535,7 +396,7 @@ export default function BiayaKuliah() {
                                                 </th>
                                                 <th
                                                     rowSpan={2}
-                                                    className="border border-border px-5 py-4 font-bold text-center md:text-lg"
+                                                    className="border border-border px-5 py-4 text-center font-bold md:text-lg"
                                                 >
                                                     Program Studi
                                                 </th>
@@ -576,10 +437,10 @@ export default function BiayaKuliah() {
                                         </thead>
 
                                         <tbody>
-                                            {informasiBiayaPendaftaran.map(
+                                            {biayaPendaftaran.map(
                                                 (item, index) => (
                                                     <tr
-                                                        key={item.program}
+                                                        key={item.prodis.nm_prodi}
                                                         className={`transition-colors hover:bg-[var(--forest)]/5 ${
                                                             index % 2 === 0
                                                                 ? 'bg-card'
@@ -590,8 +451,8 @@ export default function BiayaKuliah() {
                                                             {index + 1}
                                                         </td>
 
-                                                        <td className="border border-border px-5 py-4 font-semibold text-foreground text-center md:text-lg">
-                                                            {item.program}
+                                                        <td className="border border-border px-5 py-4 text-center font-semibold text-foreground md:text-lg">
+                                                            {item.prodis.nm_prodi}
                                                         </td>
 
                                                         <td className="border border-border px-4 py-4 text-center text-muted-foreground md:text-lg">
@@ -599,7 +460,7 @@ export default function BiayaKuliah() {
                                                         </td>
 
                                                         <td className="border border-border px-4 py-4 text-center text-muted-foreground md:text-lg">
-                                                            {item.raport}
+                                                            {item.rapor}
                                                         </td>
 
                                                         <td className="border border-border px-4 py-4 text-center text-muted-foreground md:text-lg">
@@ -611,11 +472,11 @@ export default function BiayaKuliah() {
                                                         </td>
 
                                                         <td className="border border-border px-4 py-4 text-center text-muted-foreground md:text-lg">
-                                                            {item.rplTk}
+                                                            {item.rpl_tk}
                                                         </td>
 
                                                         <td className="border border-border px-4 py-4 text-center text-muted-foreground md:text-lg">
-                                                            {item.rplPk}
+                                                            {item.rpl_tk}
                                                         </td>
                                                     </tr>
                                                 ),
@@ -717,11 +578,11 @@ export default function BiayaKuliah() {
                                         <BookOpen className="size-10 text-muted-foreground/50" />
                                     </div>
 
-                                    <h3 className="mt-4 md:text-xl font-semibold text-foreground">
+                                    <h3 className="mt-4 font-semibold text-foreground md:text-xl">
                                         Data Biaya Belum Tersedia
                                     </h3>
 
-                                    <p className="mt-2 max-w-md text-sm md:text-lg leading-6 text-muted-foreground">
+                                    <p className="mt-2 max-w-md text-sm leading-6 text-muted-foreground md:text-lg">
                                         Informasi biaya pendaftaran berdasarkan
                                         program studi dan jalur masuk belum
                                         tersedia. Silakan kunjungi kembali
@@ -770,11 +631,11 @@ export default function BiayaKuliah() {
                                         />
 
                                         <div>
-                                            <h3 className="text-sm md:text-xl font-bold">
+                                            <h3 className="text-sm font-bold md:text-xl">
                                                 Perhatikan Jadwal Pembayaran
                                             </h3>
 
-                                            <p className="mt-2 text-xs md:text-lg leading-6 text-muted-foreground">
+                                            <p className="mt-2 text-xs leading-6 text-muted-foreground md:text-lg">
                                                 Pastikan pembayaran dilakukan
                                                 sesuai jadwal dan ketentuan yang
                                                 diinformasikan oleh pihak
@@ -812,7 +673,7 @@ export default function BiayaKuliah() {
                                             </div>
 
                                             <div>
-                                                <span className="text-xs md:text-base font-bold tracking-[0.15em] text-[var(--gold)]">
+                                                <span className="text-xs font-bold tracking-[0.15em] text-[var(--gold)] md:text-base">
                                                     TAHAP {item.number}
                                                 </span>
 
@@ -820,7 +681,7 @@ export default function BiayaKuliah() {
                                                     {item.title}
                                                 </h3>
 
-                                                <p className="mt-2 text-sm md:text-lg leading-7 text-muted-foreground">
+                                                <p className="mt-2 text-sm leading-7 text-muted-foreground md:text-lg">
                                                     {item.description}
                                                 </p>
                                             </div>
@@ -880,7 +741,7 @@ export default function BiayaKuliah() {
                                                 aria-expanded={isOpen}
                                                 className="flex w-full items-center justify-between gap-5 p-5 text-left sm:p-6"
                                             >
-                                                <span className="font-semibold text-base md:text-lg">
+                                                <span className="text-base font-semibold md:text-lg">
                                                     {faq.question}
                                                 </span>
 
@@ -919,7 +780,7 @@ export default function BiayaKuliah() {
                                                         }}
                                                         className="overflow-hidden"
                                                     >
-                                                        <p className="px-5 pb-6 text-sm md:text-lg leading-7 text-muted-foreground sm:px-6">
+                                                        <p className="px-5 pb-6 text-sm leading-7 text-muted-foreground sm:px-6 md:text-lg">
                                                             {faq.answer}
                                                         </p>
                                                     </motion.div>
@@ -963,7 +824,7 @@ export default function BiayaKuliah() {
                                     Perencanaan Pendidikanmu.
                                 </h2>
 
-                                <p className="mt-6 leading-8 text-white/70 text-base md:text-xl">
+                                <p className="mt-6 text-base leading-8 text-white/70 md:text-xl">
                                     Jangan ragu untuk bertanya mengenai biaya
                                     pendidikan, pilihan pembayaran, maupun
                                     informasi lainnya. Tim PMB siap membantu
@@ -973,7 +834,7 @@ export default function BiayaKuliah() {
                                 <div className="mt-9 flex flex-wrap justify-center gap-4">
                                     <Link
                                         href="/kontak"
-                                        className="inline-flex items-center gap-3 rounded-md bg-[var(--gold)] px-7 py-3.5 text-sm md:text-lg font-bold text-[var(--forest)] transition hover:bg-white"
+                                        className="inline-flex items-center gap-3 rounded-md bg-[var(--gold)] px-7 py-3.5 text-sm font-bold text-[var(--forest)] transition hover:bg-white md:text-lg"
                                     >
                                         Hubungi PMB
                                         <ArrowRight size={24} />
@@ -981,7 +842,7 @@ export default function BiayaKuliah() {
 
                                     <Link
                                         href="/pmb/daftar"
-                                        className="inline-flex items-center gap-3 rounded-md border border-white/30 px-7 py-3.5 text-sm md:text-lg font-semibold text-white transition hover:bg-white/10"
+                                        className="inline-flex items-center gap-3 rounded-md border border-white/30 px-7 py-3.5 text-sm font-semibold text-white transition hover:bg-white/10 md:text-lg"
                                     >
                                         Daftar Sekarang
                                         <ArrowUpRight size={24} />

@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('fakultas', function (Blueprint $table) {
             $table->id();
             $table->string('nm_fakultas');
-            $table->string('gambar');
+            $table->string('gambar')->nullable();
             $table->string('link_web');
             $table->timestamps();
         });

@@ -8,7 +8,7 @@ import {
     useReducedMotion,
     type PanInfo,
 } from 'motion/react';
-import { BookOpen, ClipboardList } from 'lucide-react';
+import { BookOpen, ClipboardList, ImageOff } from 'lucide-react';
 import {
     Fragment,
     useCallback,
@@ -207,7 +207,9 @@ function Faq({ q, a }: { q: string; a: string }) {
                         transition={{ duration: 0.3 }}
                         className="overflow-hidden"
                     >
-                        <p className="max-w-2xl pb-6 text-neutral-600 text-xl">{a}</p>
+                        <p className="max-w-2xl pb-6 text-xl text-neutral-600">
+                            {a}
+                        </p>
                     </motion.div>
                 )}
             </AnimatePresence>
@@ -576,12 +578,24 @@ export default function Beranda({
                                 >
                                     {/* Gambar Fakultas */}
                                     <div className="aspect-[16/10] w-full overflow-hidden bg-[#e8efea]">
-                                        <img
-                                            src={`/storage/${item.gambar}`}
-                                            alt={item.nm_fakultas}
-                                            className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-105"
-                                            loading="lazy"
-                                        />
+                                        {item.gambar ? (
+                                            <img
+                                                src={`/storage/${item.gambar}`}
+                                                alt={item.nm_fakultas}
+                                                className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-105"
+                                                loading="lazy"
+                                            />
+                                        ) : (
+                                            <div className="flex h-full w-full flex-col items-center justify-center gap-2 text-[#6b0f1a]/50">
+                                                <ImageOff
+                                                    size={40}
+                                                    strokeWidth={1.5}
+                                                />
+                                                <span className="text-sm font-medium">
+                                                    Gambar belum tersedia
+                                                </span>
+                                            </div>
+                                        )}
                                     </div>
 
                                     {/* Informasi Fakultas */}
@@ -594,7 +608,7 @@ export default function Beranda({
                                             <Link
                                                 className="inline-flex items-center gap-2 text-xl font-semibold text-[#0f7134] transition group-hover:text-[#c96517]"
                                                 href={item.link_web}
-                                                target='__blank'
+                                                target="__blank"
                                                 viewTransition
                                             >
                                                 Kenali fakultas
@@ -875,7 +889,7 @@ export default function Beranda({
                             <h2 className="text-3xl leading-tight font-bold md:text-5xl">
                                 Siap menjadi bagian dari kampus kami?
                             </h2>
-                            <p className="mt-4 text-lg md:text-xl text-white/85">
+                            <p className="mt-4 text-lg text-white/85 md:text-xl">
                                 Buat akun, isi formulir, dan selesaikan
                                 pendaftaranmu hari ini.
                             </p>

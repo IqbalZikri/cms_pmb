@@ -1,4 +1,5 @@
 import Heading from '@/components/heading';
+import Pagination from '@/components/pagination';
 import { Button } from '@/components/ui/button';
 import {
     Card,
@@ -38,7 +39,6 @@ import { Fakultas } from '@/types/fakultas';
 import { Prodi } from '@/types/prodi';
 import { Head, Link } from '@inertiajs/react';
 import { BookOpen, Eye, Plus } from 'lucide-react';
-import { useState } from 'react';
 
 interface Props {
     prodi: PaginatedData<Prodi>;
@@ -47,7 +47,6 @@ interface Props {
 
 export default function Index({ prodi, fakultas }: Props) {
     const data = prodi.data;
-    const [isOpen, setOpen] = useState(false);
 
     const form: FormFieldConfig[] = [
         {
@@ -349,6 +348,12 @@ export default function Index({ prodi, fakultas }: Props) {
                                 )}
                             </TableBody>
                         </Table>
+                        <Pagination
+                            links={prodi.links}
+                            from={prodi.from}
+                            to={prodi.to}
+                            total={prodi.total}
+                        />
                     </CardContent>
                 </Card>
             </div>
