@@ -7,37 +7,7 @@ import {
     GraduationCap,
     Sparkles,
 } from 'lucide-react';
-
-const brosurList = [
-    {
-        id: 1,
-        fakultas: 'Fakultas Ilmu Kesehatan',
-        singkatan: 'FIKes',
-        gambar: '/brosur_fakultas/fikes.jpeg',
-        file: '#',
-    },
-    {
-        id: 2,
-        fakultas: 'Fakultas Teknik dan Ilmu Komputer',
-        singkatan: 'FTIKOM',
-        gambar: '/brosur_fakultas/ftikom.jpeg',
-        file: '#',
-    },
-    {
-        id: 3,
-        fakultas: 'Fakultas Ekonomi dan Bisnis Islam',
-        singkatan: 'FEBI',
-        gambar: '/brosur_fakultas/febi.jpeg',
-        file: '#',
-    },
-    {
-        id: 4,
-        fakultas: 'Fakultas Tarbiyah dan Ilmu Keguruan',
-        singkatan: 'FTIK',
-        gambar: '/brosur_fakultas/ftik.jpeg',
-        file: '#',
-    },
-];
+import { Brosur as typeBrosur } from '@/types/brosur';
 
 const fadeUp = {
     hidden: {
@@ -54,7 +24,11 @@ const fadeUp = {
     },
 };
 
-export default function Brosur() {
+interface Props {
+    brosur: typeBrosur[];
+}
+
+export default function Brosur({ brosur }: Props) {
     return (
         <main className="overflow-hidden bg-[var(--surface)]">
             {/* Hero */}
@@ -115,7 +89,7 @@ export default function Brosur() {
                             </span>
                         </h1>
 
-                        <p className="mt-6 max-w-2xl text-base md:text-xl leading-8 text-white/75 md:text-lg">
+                        <p className="mt-6 max-w-2xl text-base leading-8 text-white/75 md:text-lg md:text-xl">
                             Akses berbagai brosur resmi untuk membantu Anda
                             mengenal kampus, program studi, biaya pendidikan,
                             dan informasi penerimaan mahasiswa baru.
@@ -136,7 +110,10 @@ export default function Brosur() {
                 KOLEKSI BROSUR FAKULTAS
             ============================== */}
 
-            <section id="daftar-brosur" className="page-shell pb-20 md:pb-28 mt-20">
+            <section
+                id="daftar-brosur"
+                className="page-shell mt-20 pb-20 md:pb-28"
+            >
                 {/* Heading */}
                 <div className="mb-10 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
                     <div>
@@ -156,15 +133,15 @@ export default function Brosur() {
                     </div>
 
                     <span className="text-sm text-muted-foreground">
-                        {brosurList.length} Fakultas
+                        {brosur.length} Fakultas
                     </span>
                 </div>
 
                 {/* Grid Brosur */}
                 <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-                    {brosurList.map((brosur, index) => (
+                    {brosur.map((item, index) => (
                         <motion.article
-                            key={brosur.id}
+                            key={item.id}
                             initial={{
                                 opacity: 0,
                                 y: 25,
@@ -183,34 +160,34 @@ export default function Brosur() {
                             }}
                             className="group overflow-hidden rounded-2xl border border-border bg-card shadow-sm transition-all duration-300 hover:-translate-y-2 hover:shadow-xl"
                         >
-                            {/* Gambar Brosur */}
                             <div className="relative overflow-hidden bg-neutral-100">
                                 <img
-                                    src={brosur.gambar}
-                                    alt={`Brosur ${brosur.fakultas}`}
+                                    src={`/storage/${item.gambar}`}
+                                    alt={`item ${item.nm_brosur}`}
                                     loading="lazy"
                                     className="aspect-[3/4] w-full object-contain transition-transform duration-500 group-hover:scale-[1.03]"
                                 />
 
-                                {/* Label Fakultas */}
                                 <div className="absolute top-3 left-3">
                                     <span className="rounded-full bg-[var(--forest)] px-3 py-1.5 text-xs font-bold tracking-wide text-white shadow-lg">
-                                        {brosur.singkatan}
+                                        {item.singkatan}
                                     </span>
                                 </div>
                             </div>
 
-                            {/* Informasi Brosur */}
+                            {/* Informasi item */}
                             <div className="p-5">
                                 <h3 className="text-lg leading-snug font-semibold text-[var(--ink)]">
-                                    {brosur.fakultas}
+                                    {item.nm_brosur}
                                 </h3>
 
                                 {/* Format File */}
                                 <div className="mt-4 flex items-center gap-2 border-t border-border pt-4 text-xs text-muted-foreground">
                                     <FileText size={16} />
 
-                                    <span className='md:text-lg'>Dokumen PDF</span>
+                                    <span className="md:text-lg">
+                                        Dokumen PDF
+                                    </span>
 
                                     <span className="ml-auto md:text-lg">
                                         Brosur Resmi
@@ -219,10 +196,10 @@ export default function Brosur() {
 
                                 {/* Tombol Buka PDF */}
                                 <a
-                                    href={brosur.file}
+                                    href={item.file}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="mt-5 flex w-full items-center justify-center gap-2 rounded-full bg-[var(--forest)] px-5 py-3 text-sm md:text-lg font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-[var(--ink)] hover:shadow-lg"
+                                    className="mt-5 flex w-full items-center justify-center gap-2 rounded-full bg-[var(--forest)] px-5 py-3 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-[var(--ink)] hover:shadow-lg md:text-lg"
                                 >
                                     <ArrowDownToLine size={17} />
                                     Lihat / Unduh Brosur
@@ -253,7 +230,7 @@ export default function Brosur() {
                         </p>
                         <a
                             href="/kontak"
-                            className="mt-7 inline-flex items-center gap-2 rounded-full bg-[var(--gold)] md:text-xl px-6 py-3 font-semibold text-[var(--ink)] transition hover:-translate-y-1"
+                            className="mt-7 inline-flex items-center gap-2 rounded-full bg-[var(--gold)] px-6 py-3 font-semibold text-[var(--ink)] transition hover:-translate-y-1 md:text-xl"
                         >
                             Hubungi Kami
                             <ArrowUpRight size={24} />

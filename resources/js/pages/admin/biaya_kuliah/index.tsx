@@ -20,11 +20,11 @@ import {
     TableHeader,
     TableRow,
 } from '@/components/ui/table';
+import { formatAngka } from '@/lib/utils';
 import biayaKuliah, { storeKomponenBiaya } from '@/routes/admin/biayaKuliah';
 import { biayaPendaftaran, komponenBiaya } from '@/types/biaya-kuliah';
 import { Prodi } from '@/types/prodi';
 import { Head, Link } from '@inertiajs/react';
-import { Plus } from 'lucide-react';
 
 interface Props {
     komponenBiaya: PaginatedData<komponenBiaya>;
@@ -81,6 +81,12 @@ export default function Index({
             placeholder: 'Biaya Beasiswa',
         },
         {
+            label: 'Biaya Pindahan',
+            name: 'pindahan',
+            type: 'number',
+            placeholder: 'Biaya Pindahan',
+        },
+        {
             label: 'Biaya RPL TK',
             name: 'rpl_tk',
             type: 'number',
@@ -98,12 +104,12 @@ export default function Index({
         <>
             <Head title="Biaya Kuliah" />
             <div className="flex h-full flex-1 flex-col gap-4 overflow-x-auto rounded-xl p-4">
-                <div className="flex justify-between">
+                <div className="flex justify-between flex-wrap">
                     <Heading
                         title="Biaya Kuliah"
                         description="Biaya kuliah masing-masing program studi"
                     />
-                    <div className="flex gap-2">
+                    <div className="flex gap-2 flex-wrap">
                         <DialogCreate
                             title="Tambah Komponen Biaya"
                             form={formKomponenBiaya}
@@ -216,6 +222,7 @@ export default function Index({
                                     <TableHead>Tes</TableHead>
                                     <TableHead>Rapor</TableHead>
                                     <TableHead>Beasiswa</TableHead>
+                                    <TableHead>Pindahan</TableHead>
                                     <TableHead>RPL TK</TableHead>
                                     <TableHead>RPL PK</TableHead>
                                     <TableHead>Aksi</TableHead>
@@ -235,29 +242,43 @@ export default function Index({
                                     <>
                                         {biayaPendaftaran.data.map(
                                             (item, index) => (
-                                                <TableRow>
+                                                <TableRow key={item.id}>
                                                     <TableCell>
                                                         {index + 1}
                                                     </TableCell>
                                                     <TableCell>
-                                                        {item.prodis.nm_prodi}
+                                                        {item.prodi.jenjang}{' '}
+                                                        {item.prodi.nm_prodi}
                                                     </TableCell>
                                                     <TableCell>
-                                                        {item.tes}
+                                                        {formatAngka(item.tes)}
                                                     </TableCell>
                                                     <TableCell>
-                                                        {item.rapor}
+                                                        {formatAngka(
+                                                            item.rapor,
+                                                        )}
                                                     </TableCell>
                                                     <TableCell>
-                                                        {item.beasiswa}
+                                                        {formatAngka(
+                                                            item.beasiswa,
+                                                        )}
                                                     </TableCell>
                                                     <TableCell>
-                                                        {item.rpl_tk}
+                                                        {formatAngka(
+                                                            item.pindahan,
+                                                        )}
                                                     </TableCell>
                                                     <TableCell>
-                                                        {item.rpl_pk}
+                                                        {formatAngka(
+                                                            item.rpl_tk,
+                                                        )}
                                                     </TableCell>
-                                                    <TableCell className="flex">
+                                                    <TableCell>
+                                                        {formatAngka(
+                                                            item.rpl_pk,
+                                                        )}
+                                                    </TableCell>
+                                                    <TableCell className="flex gap-2">
                                                         <DialogEdit
                                                             actionUrl={
                                                                 biayaKuliah.updateBiayaPendaftaran(
@@ -269,6 +290,14 @@ export default function Index({
                                                             }
                                                             initialData={item}
                                                             title="Biaya Pendaftaran"
+                                                        />
+                                                        <DialogDelete
+                                                            title="Biaya Pendaftaran"
+                                                            actionUrl={
+                                                                biayaKuliah.destroyBiayaPendaftaran(
+                                                                    item.id,
+                                                                ).url
+                                                            }
                                                         />
                                                     </TableCell>
                                                 </TableRow>

@@ -1,5 +1,6 @@
 import Heading from '@/components/heading';
 import { Button } from '@/components/ui/button';
+import { formatTanggal } from '@/lib/utils';
 import {
     Card,
     CardContent,
@@ -20,67 +21,13 @@ import {
 import waktuPendaftaran, { index } from '@/routes/admin/waktu-pendaftaran';
 import { WaktuPendaftaran } from '@/types/waktu-pendaftaran';
 import { Head, Link } from '@inertiajs/react';
-import { Pencil } from 'lucide-react';
+import { Pencil, Plus } from 'lucide-react';
 
 interface Props {
     data: PaginatedData<WaktuPendaftaran>;
 }
 
 export default function Index({ data }: Props) {
-    const form: FormFieldConfig[] = [
-        {
-            label: 'Jenjang',
-            name: 'jenjang',
-            placeholder: 'Jenjang',
-        },
-        {
-            label: 'Tes',
-            name: 'tes',
-            type: 'number',
-            placeholder: 'Tes',
-        },
-        {
-            label: 'Rapor',
-            name: 'rapor',
-            type: 'number',
-            placeholder: 'Rapor',
-        },
-        {
-            label: 'Pindahan',
-            name: 'pindahan',
-            type: 'number',
-            placeholder: 'Pindahan',
-        },
-        {
-            label: 'Beasiswa',
-            name: 'beasiswa',
-            type: 'number',
-            placeholder: 'Beasiswa',
-        },
-        {
-            label: 'RPL TK',
-            name: 'rpl_tk',
-            type: 'number',
-            placeholder: 'RPL TK',
-        },
-        {
-            label: 'RPL PK',
-            name: 'rpl_pk',
-            type: 'number',
-            placeholder: 'RPL PK',
-        },
-        {
-            label: 'Waktu Mulai',
-            name: 'waktu_mulai',
-            type: 'date',
-        },
-        {
-            label: 'Waktu Berakhir',
-            name: 'waktu_berakhir',
-            type: 'date',
-        },
-    ];
-
     return (
         <>
             <Head title="Waktu Pendaftaran" />
@@ -90,11 +37,12 @@ export default function Index({ data }: Props) {
                         title="Waktu Pendaftaran"
                         description="Sesuaikan waktu pendaftaran penerimaan mahasiswa baru"
                     />
-                    <DialogCreate
-                        form={form}
-                        actionUrl={waktuPendaftaran.store().url}
-                        title="Waktu Pendaftaran"
-                    />
+                    <Link href={waktuPendaftaran.create()} viewTransition>
+                        <Button>
+                            <Plus />
+                            Tambah Waktu Pendaftaran
+                        </Button>
+                    </Link>
                 </div>
                 <Card>
                     <CardHeader>
@@ -115,8 +63,6 @@ export default function Index({ data }: Props) {
                                     <TableHead>Beasiswa</TableHead>
                                     <TableHead>RPL TK</TableHead>
                                     <TableHead>RPL PK</TableHead>
-                                    <TableHead>Waktu Mulai</TableHead>
-                                    <TableHead>Waktu Berakhir</TableHead>
                                     <TableHead>Aksi</TableHead>
                                 </TableRow>
                             </TableHeader>
@@ -142,31 +88,61 @@ export default function Index({ data }: Props) {
                                                         {item.jenjang}
                                                     </TableCell>
                                                     <TableCell>
-                                                        {item.tes}
+                                                        {formatTanggal(
+                                                            item.tanggal_mulai_tes,
+                                                        )}{' '}
+                                                        -{' '}
+                                                        {formatTanggal(
+                                                            item.tanggal_berakhir_tes,
+                                                        )}
                                                     </TableCell>
                                                     <TableCell>
-                                                        {item.rapor}
+                                                        {formatTanggal(
+                                                            item.tanggal_mulai_rapor,
+                                                        )}{' '}
+                                                        -{' '}
+                                                        {formatTanggal(
+                                                            item.tanggal_berakhir_rapor,
+                                                        )}
                                                     </TableCell>
                                                     <TableCell>
-                                                        {item.pindahan}
+                                                        {formatTanggal(
+                                                            item.tanggal_mulai_pindahan,
+                                                        )}{' '}
+                                                        -{' '}
+                                                        {formatTanggal(
+                                                            item.tanggal_berakhir_pindahan,
+                                                        )}
                                                     </TableCell>
                                                     <TableCell>
-                                                        {item.beasiswa}
+                                                        {formatTanggal(
+                                                            item.tanggal_mulai_beasiswa,
+                                                        )}{' '}
+                                                        -{' '}
+                                                        {formatTanggal(
+                                                            item.tanggal_berakhir_beasiswa,
+                                                        )}
                                                     </TableCell>
                                                     <TableCell>
-                                                        {item.rpl_tk}
+                                                        {formatTanggal(
+                                                            item.tanggal_mulai_rpl_tk,
+                                                        )}{' '}
+                                                        -{' '}
+                                                        {formatTanggal(
+                                                            item.tanggal_berakhir_rpl_tk,
+                                                        )}
                                                     </TableCell>
                                                     <TableCell>
-                                                        {item.rpl_pk}
+                                                        {formatTanggal(
+                                                            item.tanggal_mulai_rpl_pk,
+                                                        )}{' '}
+                                                        -{' '}
+                                                        {formatTanggal(
+                                                            item.tanggal_berakhir_rpl_pk,
+                                                        )}
                                                     </TableCell>
                                                     <TableCell>
-                                                        {item.waktu_mulai}
-                                                    </TableCell>
-                                                    <TableCell>
-                                                        {item.waktu_berakhir}
-                                                    </TableCell>
-                                                    <TableCell>
-                                                        <div className="flex">
+                                                        <div className="flex gap-3">
                                                             <Link
                                                                 href={waktuPendaftaran.edit(
                                                                     item.id,

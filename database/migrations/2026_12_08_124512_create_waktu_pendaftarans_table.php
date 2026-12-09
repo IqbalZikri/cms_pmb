@@ -14,14 +14,18 @@ return new class extends Migration
         Schema::create('waktu_pendaftarans', function (Blueprint $table) {
             $table->id();
             $table->string('jenjang');
-            $table->string('tes');
-            $table->string('rapor');
-            $table->string('pindahan');
-            $table->string('beasiswa');
-            $table->string('rpl_tk');
-            $table->string('rpl_pk');
-            $table->date('waktu_mulai');
-            $table->date('waktu_berakhir');
+            $table->date('tanggal_mulai_tes');
+            $table->date('tanggal_berakhir_tes');
+            $table->date('tanggal_mulai_rapor');
+            $table->date('tanggal_berakhir_rapor');
+            $table->date('tanggal_mulai_pindahan');
+            $table->date('tanggal_berakhir_pindahan');
+            $table->date('tanggal_mulai_beasiswa');
+            $table->date('tanggal_berakhir_beasiswa');
+            $table->date('tanggal_mulai_rpl_tk');
+            $table->date('tanggal_berakhir_rpl_tk');
+            $table->date('tanggal_mulai_rpl_pk');
+            $table->string('tanggal_berakhir_rpl_pk');
             $table->timestamps();
         });
     }

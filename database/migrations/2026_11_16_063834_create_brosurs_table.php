@@ -14,6 +14,7 @@ return new class extends Migration
         Schema::create('brosurs', function (Blueprint $table) {
             $table->id();
             $table->string('nm_brosur');
+            $table->string('singkatan')->nullable();
             $table->string('gambar');
             $table->string('file');
             $table->timestamps();

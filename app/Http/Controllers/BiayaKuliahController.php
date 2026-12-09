@@ -18,7 +18,7 @@ class BiayaKuliahController extends Controller
     public function index()
     {
         $komponenBiaya = KomponenBiaya::latest()->paginate(10);
-        $biayaPendaftaran = BiayaPendaftaran::with('prodis')->latest()->paginate(10);
+        $biayaPendaftaran = BiayaPendaftaran::with('prodi')->latest()->paginate(10);
         $prodi = Prodi::select('id', 'nm_prodi', 'jenjang')->get();
         return Inertia::render('admin/biaya_kuliah/index', [
             'komponenBiaya' => $komponenBiaya,
@@ -30,7 +30,7 @@ class BiayaKuliahController extends Controller
     public function public()
     {
         $komponenBiaya = KomponenBiaya::get();
-        $biayaPendaftaran = BiayaPendaftaran::get();
+        $biayaPendaftaran = BiayaPendaftaran::with('prodi')->get();
         return Inertia::render('public/biaya-kuliah', [
             'komponenBiaya' => $komponenBiaya,
             'biayaPendaftaran' => $biayaPendaftaran,
@@ -70,6 +70,7 @@ class BiayaKuliahController extends Controller
             'tes' => 'nullable',
             'rapor' => 'nullable',
             'beasiswa' => 'nullable',
+            'pindahan' => 'nullable',
             'rpl_tk' => 'nullable',
             'rpl_pk' => 'nullable',
         ], [

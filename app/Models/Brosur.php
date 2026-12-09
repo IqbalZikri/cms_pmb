@@ -8,6 +8,7 @@ class Brosur extends Model
 {
     protected $fillable = [
         'nm_brosur',
+        'singkatan',
         'gambar',
         'file',
     ];

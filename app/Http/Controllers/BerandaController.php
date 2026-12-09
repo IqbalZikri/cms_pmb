@@ -8,6 +8,7 @@ use App\Models\Fakultas;
 use App\Models\JalurPendaftaran;
 use App\Models\ProgramAkademik;
 use App\Models\TahapRegistrasi;
+use App\Models\WaktuPendaftaran;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 
@@ -20,6 +21,7 @@ class BerandaController extends Controller
         $fakultas = Fakultas::get();
         $tahapRegistrasi = TahapRegistrasi::first();
         $beasiswa = Beasiswa::get();
+        $waktuPendaftaran = WaktuPendaftaran::get();
 
         return Inertia::render('public/beranda', [
             'programAkademik' => $programAkademik,
@@ -27,6 +29,7 @@ class BerandaController extends Controller
             'fakultas' => $fakultas,
             'tahapRegistrasi' => $tahapRegistrasi,
             'beasiswa' => $beasiswa,
+            'waktuPendaftaran' => $waktuPendaftaran,
         ]);
     }
 }

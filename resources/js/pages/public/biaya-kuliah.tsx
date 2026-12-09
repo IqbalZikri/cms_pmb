@@ -20,6 +20,7 @@ import {
 import { AnimatePresence, motion, MotionConfig } from 'motion/react';
 import kontak from '@/routes/kontak';
 import { biayaPendaftaran, komponenBiaya } from '@/types/biaya-kuliah';
+import { formatAngka } from '@/lib/utils';
 
 const metodePembayaran = [
     {
@@ -440,7 +441,7 @@ export default function BiayaKuliah({
                                             {biayaPendaftaran.map(
                                                 (item, index) => (
                                                     <tr
-                                                        key={item.prodis.nm_prodi}
+                                                        key={item.id}
                                                         className={`transition-colors hover:bg-[var(--forest)]/5 ${
                                                             index % 2 === 0
                                                                 ? 'bg-card'
@@ -452,31 +453,31 @@ export default function BiayaKuliah({
                                                         </td>
 
                                                         <td className="border border-border px-5 py-4 text-center font-semibold text-foreground md:text-lg">
-                                                            {item.prodis.nm_prodi}
+                                                            {item.prodi.jenjang} {item.prodi.nm_prodi}
                                                         </td>
 
                                                         <td className="border border-border px-4 py-4 text-center text-muted-foreground md:text-lg">
-                                                            {item.tes}
+                                                            {formatAngka(item.tes)}
                                                         </td>
 
                                                         <td className="border border-border px-4 py-4 text-center text-muted-foreground md:text-lg">
-                                                            {item.rapor}
+                                                            {formatAngka(item.rapor)}
                                                         </td>
 
                                                         <td className="border border-border px-4 py-4 text-center text-muted-foreground md:text-lg">
-                                                            {item.beasiswa}
+                                                            {formatAngka(item.beasiswa)}
                                                         </td>
 
                                                         <td className="border border-border px-4 py-4 text-center text-muted-foreground md:text-lg">
-                                                            {item.pindahan}
+                                                            {formatAngka(item.pindahan)}
                                                         </td>
 
                                                         <td className="border border-border px-4 py-4 text-center text-muted-foreground md:text-lg">
-                                                            {item.rpl_tk}
+                                                            {formatAngka(item.rpl_tk)}
                                                         </td>
 
                                                         <td className="border border-border px-4 py-4 text-center text-muted-foreground md:text-lg">
-                                                            {item.rpl_tk}
+                                                            {formatAngka(item.rpl_tk)}
                                                         </td>
                                                     </tr>
                                                 ),

@@ -29,3 +29,14 @@ export function formatTanggal(tanggal: Date) {
         year: 'numeric',
     }).format(new Date(tanggal));
 }
+
+export function formatAngka(value: number | string | null | undefined): string {
+    if (value === null || value === undefined || value === '') return '-';
+    const angka = Number(value);
+    if (Number.isNaN(angka)) return '-';
+
+    return new Intl.NumberFormat('id-ID', {
+        minimumFractionDigits: 0,
+        maximumFractionDigits: 2,
+    }).format(angka);
+}

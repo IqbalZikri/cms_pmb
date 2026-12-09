@@ -32,6 +32,7 @@ import PageBackground from '@/components/page-background';
 import { Beasiswa } from '@/types/beasiswa';
 import { SharedData } from '../interface/siteData';
 import JadwalPendaftaran from '@/components/jadwal-pendaftaran';
+import { WaktuPendaftaran } from '@/types/waktu-pendaftaran';
 
 interface Props {
     fakultas: Fakultas[];
@@ -39,6 +40,7 @@ interface Props {
     tahapRegistrasi: TahapRegistrasi;
     programAkademik: ProgramAkademik[];
     beasiswa: Beasiswa[];
+    waktuPendaftaran: WaktuPendaftaran[];
 }
 
 const slides = ['/hero/hero1.jpeg', '/hero/hero2.jpeg', '/hero/hero3.jpeg'];
@@ -235,6 +237,7 @@ export default function Beranda({
     tahapRegistrasi,
     programAkademik,
     beasiswa,
+    waktuPendaftaran,
 }: Props) {
     const { site } = usePage<SharedData>().props;
     const JUDUL = 'PMB UCA';
@@ -243,7 +246,6 @@ export default function Beranda({
     const VIDEO_SRC = '/Profil_UCA_2025.mp4';
 
     const [index, setIndex] = useState(0);
-    const [filter, setFilter] = useState('Semua');
     const [direction, setDirection] = useState(1);
 
     const [videoReady, setVideoReady] = useState(false);
@@ -257,11 +259,6 @@ export default function Beranda({
         () => setIndex((i) => (i - 1 + slides.length) % slides.length),
         [],
     );
-    const goTo = (i: number) => {
-        if (i === index) return;
-        setDirection(i > index ? 1 : -1);
-        setIndex(i);
-    };
 
     useEffect(() => {
         const t = setTimeout(next, DURASI);
@@ -876,7 +873,7 @@ export default function Beranda({
                     judul="Masa / Waktu Pendaftaran Mahasiswa Baru"
                     sub="Program Sarjana, Profesi dan Magister. Daftar lebih awal supaya persiapanmu lebih tenang."
                 >
-                    <JadwalPendaftaran />
+                    <JadwalPendaftaran waktuPendaftaran={waktuPendaftaran} />
                 </Section>
 
                 {/* ============ BIAYA & BEASISWA ============ */}
@@ -907,22 +904,38 @@ export default function Beranda({
                         </div>
                         <div className="rounded-3xl bg-[#0f7134] p-8 text-white md:p-10">
                             <h3 className="text-2xl font-bold">Beasiswa</h3>
-                            <ul className="mt-6 space-y-4">
-                                {beasiswa.map((b) => (
-                                    <li
-                                        key={b.id}
-                                        className="flex items-start gap-3"
-                                    >
-                                        <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-[#ffb652] text-[#3b1d00]">
-                                            <Icon
-                                                name="check"
-                                                className="h-3.5 w-3.5"
-                                            />
-                                        </span>
-                                        {b.nm_beasiswa}
-                                    </li>
-                                ))}
-                            </ul>
+                            {beasiswa.length > 0 ? (
+                                <ul className="mt-6 space-y-4">
+                                    {beasiswa.map((b) => (
+                                        <li
+                                            key={b.id}
+                                            className="flex items-start gap-3"
+                                        >
+                                            <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-[#ffb652] text-[#3b1d00]">
+                                                <Icon
+                                                    name="check"
+                                                    className="h-3.5 w-3.5"
+                                                />
+                                            </span>
+                                            {b.nm_beasiswa}
+                                        </li>
+                                    ))}
+                                </ul>
+                            ) : (
+                                <div className="mt-6 flex flex-col items-center gap-3 rounded-2xl border border-dashed border-[#e8decd] bg-[#f3f6f5] px-6 py-8 text-center">
+                                    <span className="grid h-12 w-12 place-items-center rounded-full bg-[#ffb652]/25 text-[#8a4a00]">
+                                        <Icon name="cap" className="h-6 w-6" />
+                                    </span>
+                                    <p className="font-semibold text-neutral-800">
+                                        Informasi beasiswa belum tersedia
+                                    </p>
+                                    <p className="max-w-xs text-sm text-neutral-600">
+                                        Daftar beasiswa akan ditampilkan di sini
+                                        setelah dipublikasikan. Silakan cek
+                                        kembali nanti.
+                                    </p>
+                                </div>
+                            )}
                         </div>
                     </div>
                 </Section>

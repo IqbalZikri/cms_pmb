@@ -1,8 +1,9 @@
 import { SharedData } from '@/pages/interface/siteData';
 import { Icon } from '@/pages/public/beranda';
+import { WaktuPendaftaran } from '@/types/waktu-pendaftaran';
 import { usePage } from '@inertiajs/react';
 import { motion } from 'motion/react';
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 
 type StatusJalur = 'dibuka' | 'segera' | 'ditutup';
 
@@ -18,36 +19,30 @@ interface GrupJadwal {
     jalur: JalurJadwal[];
 }
 
-const jadwalPendaftaran: GrupJadwal[] = [
-    {
-        jenjang: 'Sarjana',
-        icon: 'cap',
-        jalur: [
-            { nama: 'TES', mulai: '2026-12-01', selesai: '2027-08-31' },
-            { nama: 'RAPORT', mulai: '2027-01-01', selesai: '2027-08-31' },
-            { nama: 'PINDAHAN', mulai: '2026-12-01', selesai: '2027-08-31' },
-            { nama: 'BEASISWA*', mulai: '2027-01-01', selesai: '2027-08-31' },
-            { nama: 'RPL-TK', mulai: '2026-12-01', selesai: '2027-08-31' },
-            { nama: 'PRL-PK', mulai: '2026-12-01', selesai: '2027-08-31' },
-        ],
-    },
-    {
-        jenjang: 'Profesi',
-        icon: 'briefcase',
-        jalur: [
-            { nama: 'TES', mulai: '2026-12-01', selesai: '2027-06-30' },
-            { nama: 'PINDAHAN', mulai: '2026-12-01', selesai: '2027-06-30' },
-        ],
-    },
-    {
-        jenjang: 'Magister',
-        icon: 'book',
-        jalur: [
-            { nama: 'TES', mulai: '2026-12-01', selesai: '2027-08-31' },
-            { nama: 'BEASISWA*', mulai: '2026-12-01', selesai: '2027-08-31' },
-        ],
-    },
-];
+// Urutan & label jalur di tabel. `key` = potongan nama kolom di database
+// (tanggal_mulai_{key} dan tanggal_berakhir_{key})
+const JALUR_CONFIG = [
+    { nama: 'TES', key: 'tes' },
+    { nama: 'RAPORT', key: 'rapor' },
+    { nama: 'PINDAHAN', key: 'pindahan' },
+    { nama: 'BEASISWA*', key: 'beasiswa' },
+    { nama: 'RPL-TK', key: 'rpl_tk' },
+    { nama: 'RPL-PK', key: 'rpl_pk' },
+] as const;
+
+// Ikon per jenjang (nama ikon harus ada di ICONS)
+const ICON_JENJANG: Record<string, string> = {
+    sarjana: 'cap',
+    profesi: 'briefcase',
+    magister: 'book',
+};
+
+// Laravel mengirim cast 'date' sebagai ISO string ("2026-12-01T00:00:00.000000Z"),
+// dipotong menjadi YYYY-MM-DD agar cocok dengan formatTanggal & hitungStatus
+const toYmd = (v: string | Date | null | undefined): string | null => {
+    if (!v) return null;
+    return (v instanceof Date ? v.toISOString() : String(v)).slice(0, 10);
+};
 
 const formatTanggal = (iso: string) =>
     new Intl.DateTimeFormat('id-ID', {
@@ -67,6 +62,7 @@ const hitungStatus = (mulai: string, selesai: string): StatusJalur => {
 const hitungProgress = (mulai: string, selesai: string) => {
     const a = new Date(mulai).getTime();
     const b = new Date(selesai).getTime();
+    if (b <= a) return 100;
     return Math.min(100, Math.max(0, ((Date.now() - a) / (b - a)) * 100));
 };
 
@@ -108,9 +104,34 @@ const rowVariants = {
     },
 };
 
-export default function JadwalPendaftaran() {
+interface Props {
+    waktuPendaftaran: WaktuPendaftaran[];
+}
+
+export default function JadwalPendaftaran({ waktuPendaftaran }: Props) {
     const { periodeAkademik } = usePage<SharedData>().props;
     const [aktif, setAktif] = useState('Semua');
+
+    // Transformasi data dari controller -> struktur yang dipakai tabel
+    const jadwalPendaftaran: GrupJadwal[] = useMemo(
+        () =>
+            (waktuPendaftaran ?? [])
+                .map((item) => ({
+                    jenjang: item.jenjang,
+                    icon: ICON_JENJANG[item.jenjang.toLowerCase()] ?? 'cap',
+                    jalur: JALUR_CONFIG.flatMap(({ nama, key }) => {
+                        const mulai = toYmd(item[`tanggal_mulai_${key}`]);
+                        const selesai = toYmd(item[`tanggal_berakhir_${key}`]);
+                        // jalur yang tanggalnya kosong tidak ditampilkan
+                        return mulai && selesai
+                            ? [{ nama, mulai, selesai }]
+                            : [];
+                    }),
+                }))
+                .filter((g) => g.jalur.length > 0),
+        [waktuPendaftaran],
+    );
+
     const tabs = ['Semua', ...jadwalPendaftaran.map((g) => g.jenjang)];
 
     const data =
@@ -188,6 +209,17 @@ export default function JadwalPendaftaran() {
                         initial="hidden"
                         animate="show"
                     >
+                        {data.length === 0 && (
+                            <tr>
+                                <td
+                                    colSpan={4}
+                                    className="px-6 py-12 text-center text-neutral-500"
+                                >
+                                    Jadwal pendaftaran belum tersedia.
+                                </td>
+                            </tr>
+                        )}
+
                         {data.map((grup) =>
                             grup.jalur.map((j, i) => {
                                 const status = hitungStatus(j.mulai, j.selesai);
@@ -241,7 +273,7 @@ export default function JadwalPendaftaran() {
                                         )}
 
                                         <td className="px-6 py-4">
-                                            <span className="justfiy-center inline-flex items-center rounded-lg bg-[#e8decd]/50 px-3 py-1 text-sm font-bold tracking-wide text-neutral-800 transition group-hover:bg-[#ffb652] group-hover:text-[#3b1d00]">
+                                            <span className="inline-flex items-center justify-center rounded-lg bg-[#e8decd]/50 px-3 py-1 text-sm font-bold tracking-wide text-neutral-800 transition group-hover:bg-[#ffb652] group-hover:text-[#3b1d00]">
                                                 {j.nama}
                                             </span>
                                         </td>

@@ -25,7 +25,7 @@ class WaktuPendaftaranController extends Controller
      */
     public function create()
     {
-        //
+        return Inertia::render('admin/waktu_pendaftaran/create');
     }
 
     /**
@@ -35,14 +35,18 @@ class WaktuPendaftaranController extends Controller
     {
         $validated = $request->validate([
             'jenjang' => 'required',
-            'tes' => 'required',
-            'rapor' => 'required',
-            'pindahan' => 'required',
-            'beasiswa' => 'required',
-            'rpl_tk' => 'required',
-            'rpl_pk' => 'required',
-            'waktu_mulai' => 'required',
-            'waktu_berakhir' => 'required'
+            'tanggal_mulai_tes' => 'required',
+            'tanggal_berakhir_tes' => 'required',
+            'tanggal_mulai_rapor' => 'required',
+            'tanggal_berakhir_rapor' => 'required',
+            'tanggal_mulai_pindahan' => 'required',
+            'tanggal_berakhir_pindahan' => 'required',
+            'tanggal_mulai_beasiswa' => 'required',
+            'tanggal_berakhir_beasiswa' => 'required',
+            'tanggal_mulai_rpl_tk' => 'required',
+            'tanggal_berakhir_rpl_tk' => 'required',
+            'tanggal_mulai_rpl_pk' => 'required',
+            'tanggal_berakhir_rpl_pk' => 'required',
         ]);
 
         try {
@@ -68,7 +72,7 @@ class WaktuPendaftaranController extends Controller
      */
     public function edit(WaktuPendaftaran $waktuPendaftaran)
     {
-        
+
     }
 
     /**

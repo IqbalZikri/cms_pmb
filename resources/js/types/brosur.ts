@@ -1,10 +1,7 @@
-import { Fakultas } from "./fakultas";
-
 export type Brosur = {
+    id: number;
     nm_brosur: string;
-    fakultas_id: number;
-    fakultas?: Fakultas;
+    singkatan: string | null;
     gambar: string;
-    deskripsi: string;
     file: string;
 }

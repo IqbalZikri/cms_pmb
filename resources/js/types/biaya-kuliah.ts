@@ -3,7 +3,7 @@ import { Prodi } from "./prodi";
 export type biayaPendaftaran = {
     id: number;
     prodi_id: number;
-    prodis: Prodi;
+    prodi: Prodi;
     tes: number | null;
     rapor: number | null;
     beasiswa: number | null;

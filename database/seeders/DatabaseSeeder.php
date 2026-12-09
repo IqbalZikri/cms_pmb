@@ -24,7 +24,9 @@ class DatabaseSeeder extends Seeder
         ]);
 
         $this->call([
-            SiteSettingSeeder::class
+            SiteSettingSeeder::class,
+            FakultasSeeder::class,
+            ProdiSeeder::class
         ]);
     }
 }

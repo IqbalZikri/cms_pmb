@@ -28,7 +28,7 @@ Route::get('/biaya_kuliah', [BiayaKuliahController::class, 'public'])->name('bia
 Route::get('/beasiswa', [BeasiswaController::class, 'public'])->name('beasiswa.public');
 Route::get('/panduan', [PanduanPendaftaranController::class, 'public'])->name('panduan.public');
 Route::inertia('/faq', 'public/faq')->name('faq.public');
-Route::inertia('/brosur', 'public/brosur')->name('brosur.public');
+Route::get('/brosur', [BrosurController::class, 'public'])->name('brosur.public');
 Route::get('/kontak', [KontakController::class, 'index'])->name('kontak.public');
 
 Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {

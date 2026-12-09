@@ -16,7 +16,7 @@ class BiayaPendaftaran extends Model
         'rpl_pk',
     ];
 
-    public function prodis()
+    public function prodi()
     {
         return $this->belongsTo(Prodi::class);
     }
