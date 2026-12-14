@@ -4,8 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-return new class extends Migration
-{
+return new class extends Migration {
     /**
      * Run the migrations.
      */
@@ -17,8 +16,10 @@ return new class extends Migration
             $table->string('nm_prodi');
             $table->enum('jenjang', ['D3', 'S1', 'S2', 'S3', 'Profesi']);
             $table->string('akreditasi');
-            $table->boolean('tersedia_reguler');
-            $table->boolean('tersedia_rpl');
+            $table->boolean('tersedia_reguler_jalur_masuk');
+            $table->boolean('tersedia_rpl_jalur_masuk');
+            $table->boolean('tersedia_reguler_jenis_kelas');
+            $table->boolean('tersedia_hybrid_jenis_kelas');
             $table->timestamps();
         });
     }

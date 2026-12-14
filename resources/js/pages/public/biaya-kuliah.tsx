@@ -648,10 +648,12 @@ export default function BiayaKuliah({
                                             {dpp.map((item, index) => {
                                                 const total =
                                                     Number(item.spp_bulan) +
-                                                    Number(item.dana_pengembangan) +
+                                                    Number(
+                                                        item.dana_pengembangan,
+                                                    ) +
                                                     Number(item.kegiatan) +
                                                     Number(item.kebutuhan);
-                                                    
+
                                                 return (
                                                     <tr
                                                         key={item.id}
@@ -674,7 +676,9 @@ export default function BiayaKuliah({
                                                         </td>
 
                                                         <td className="border border-border px-4 py-4 text-center text-muted-foreground md:text-lg">
-                                                            {capitalizeFirst(item.jenis_kelas)}
+                                                            {capitalizeFirst(
+                                                                item.jenis_kelas,
+                                                            )}
                                                         </td>
 
                                                         <td className="border border-border px-4 py-4 text-center text-muted-foreground md:text-lg">
@@ -710,8 +714,8 @@ export default function BiayaKuliah({
                                         </tbody>
                                     </table>
                                 ) : (
-                                    <div className="flex flex-col items-center justify-center">
-                                        <div className="flex size-14 items-center justify-center rounded-full bg-[var(--surface)]">
+                                    <div className="my-5 flex flex-col items-center justify-center px-6 py-10 text-center">
+                                        <div className="flex size-19 items-center justify-center rounded-full bg-[var(--surface)]">
                                             <BookOpen className="size-10 text-muted-foreground/50" />
                                         </div>
 
@@ -719,7 +723,7 @@ export default function BiayaKuliah({
                                             Data Biaya Belum Tersedia
                                         </h3>
 
-                                        <p className="mt-2 max-w-md text-sm leading-6 text-muted-foreground md:text-lg">
+                                        <p className="mt-2 mb-[20px] max-w-md text-sm leading-6 text-muted-foreground md:text-lg">
                                             Informasi biaya pendaftaran
                                             berdasarkan program studi dan jalur
                                             masuk belum tersedia. Silakan

@@ -418,7 +418,7 @@ export default function ProgramSarjanaPage({
                                                             {/* JALUR REGULER */}
 
                                                             <td className="border border-border px-5 py-5 text-center">
-                                                                {prodi.tersedia_reguler ? (
+                                                                {prodi.tersedia_reguler_jalur_masuk ? (
                                                                     <Check className="mx-auto size-7 text-emerald-600" />
                                                                 ) : (
                                                                     <X className="mx-auto size-7 text-muted-foreground/40" />
@@ -428,7 +428,7 @@ export default function ProgramSarjanaPage({
                                                             {/* JALUR RPL */}
 
                                                             <td className="border border-border px-5 py-5 text-center">
-                                                                {prodi.tersedia_rpl ? (
+                                                                {prodi.tersedia_rpl_jalur_masuk ? (
                                                                     <Check className="mx-auto size-7 text-emerald-600" />
                                                                 ) : (
                                                                     <X className="mx-auto size-7 text-muted-foreground/40" />
@@ -438,7 +438,7 @@ export default function ProgramSarjanaPage({
                                                             {/* KELAS REGULER */}
 
                                                             <td className="border border-border px-5 py-5 text-center">
-                                                                {prodi.tersedia_kelas_reguler ? (
+                                                                {prodi.tersedia_reguler_jenis_kelas ? (
                                                                     <Check className="mx-auto size-7 text-emerald-600" />
                                                                 ) : (
                                                                     <X className="mx-auto size-7 text-muted-foreground/40" />
@@ -448,7 +448,7 @@ export default function ProgramSarjanaPage({
                                                             {/* KELAS HYBRID */}
 
                                                             <td className="border border-border px-5 py-5 text-center">
-                                                                {prodi.tersedia_hybrid ? (
+                                                                {prodi.tersedia_hybrid_jenis_kelas ? (
                                                                     <Check className="mx-auto size-7 text-emerald-600" />
                                                                 ) : (
                                                                     <X className="mx-auto size-7 text-muted-foreground/40" />

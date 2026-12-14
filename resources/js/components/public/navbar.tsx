@@ -44,7 +44,7 @@ const navGroups = [
         items: [
             { label: 'Jalur Pendaftaran', href: jalurPendaftaran.public.url() },
             { label: 'Biaya Kuliah', href: biayaKuliah.public.url() },
-            { label: 'Beasiswa', href: beasiswa.public.url() },
+            { label: 'Beasiswa', href: beasiswa.publicBeasiswa.url() },
         ],
     },
     {

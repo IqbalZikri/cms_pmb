@@ -29,17 +29,18 @@ import { Fakultas } from '@/types/fakultas';
 import fakultasUrl from '@/routes/fakultas';
 import { ProgramAkademik } from '@/types/program-akademik';
 import PageBackground from '@/components/page-background';
-import { Beasiswa } from '@/types/beasiswa';
 import { SharedData } from '../interface/siteData';
 import JadwalPendaftaran from '@/components/jadwal-pendaftaran';
 import { WaktuPendaftaran } from '@/types/waktu-pendaftaran';
+import { ProgramBeasiswa } from '@/types/program-beasiswa';
+import JalurPendaftaranController from '@/actions/App/Http/Controllers/JalurPendaftaranController';
 
 interface Props {
     fakultas: Fakultas[];
     jalurPendaftaran: JalurPendaftaran[];
     tahapRegistrasi: TahapRegistrasi;
     programAkademik: ProgramAkademik[];
-    beasiswa: Beasiswa[];
+    beasiswa: ProgramBeasiswa[];
     waktuPendaftaran: WaktuPendaftaran[];
 }
 
@@ -76,6 +77,28 @@ const slideVariants = {
     exit: (dir: number) => ({ x: dir > 0 ? '-100%' : '100%' }),
 };
 
+/*
+ * Jumlah kolom grid gambar yang menyesuaikan layar:
+ *  - HP     : 1 kolom
+ *  - Tablet : maksimal 2 kolom
+ *  - Laptop : maksimal 4 kolom (sama seperti kode asli)
+ * Nama class ditulis lengkap supaya terdeteksi Tailwind.
+ */
+const GRID_MD: Record<number, string> = {
+    1: 'md:grid-cols-1',
+    2: 'md:grid-cols-2',
+};
+
+const GRID_LG: Record<number, string> = {
+    1: 'lg:grid-cols-1',
+    2: 'lg:grid-cols-2',
+    3: 'lg:grid-cols-3',
+    4: 'lg:grid-cols-4',
+};
+
+const kelasGrid = (jumlah: number) =>
+    `grid-cols-1 ${GRID_MD[Math.max(1, Math.min(jumlah, 2))]} ${GRID_LG[Math.max(1, Math.min(jumlah, 4))]}`;
+
 const ICONS: Record<string, string> = {
     book: 'M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14zM20 17v4H6.5A2.5 2.5 0 0 1 4 18.5',
     users: 'M17 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2M10 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM21 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75',
@@ -90,6 +113,132 @@ const ICONS: Record<string, string> = {
     chat: 'M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z',
     cap: 'M2 9l10-5 10 5-10 5zM6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5',
 };
+
+function TeksDenganLink({ teks }: { teks: string }) {
+    const bagian = teks.split(/(https?:\/\/[^\s,]*[^\s,.])/g);
+
+    return (
+        <>
+            {bagian.map((item, i) =>
+                i % 2 === 1 ? (
+                    <a
+                        key={i}
+                        href={item}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="font-semibold break-all text-[#0f7134] underline underline-offset-2 hover:text-[#c96517]"
+                    >
+                        {item.replace(/^https?:\/\//, '')}
+                    </a>
+                ) : (
+                    <span key={i}>{item}</span>
+                ),
+            )}
+        </>
+    );
+}
+
+function AlurRegistrasi({ tahap }: { tahap: Tahap[] }) {
+    const reduceMotion = useReducedMotion();
+
+    return (
+        <div className="relative mx-auto max-w-5xl">
+            {/* Garis utama yang menghubungkan semua langkah */}
+            <div
+                aria-hidden
+                className="absolute top-8 bottom-8 left-5 w-0.5 -translate-x-1/2 bg-gradient-to-b from-[#0f7134]/60 via-[#c96517]/60 to-[#0f7134]/60 lg:left-1/2"
+            />
+
+            {/* MULAI */}
+            <div className="relative flex lg:justify-center">
+                <span className="inline-flex items-center gap-2 rounded-full bg-[#0f7134] px-5 py-3 text-sm font-bold tracking-wide text-white uppercase shadow-lg ring-4 ring-[#0f7134]/20">
+                    <Play className="h-4 w-4 fill-current" />
+                    Mulai
+                    <span className="rounded-full bg-white/20 px-2.5 py-0.5 text-xs font-semibold tracking-normal normal-case">
+                        {tahap.length} langkah
+                    </span>
+                </span>
+            </div>
+
+            {/* LANGKAH-LANGKAH */}
+            <ol className="relative mt-10 space-y-10 lg:space-y-14">
+                {tahap.map((a, i) => {
+                    const kiri = i % 2 === 0;
+
+                    return (
+                        <motion.li
+                            key={i}
+                            initial={
+                                reduceMotion ? false : { opacity: 0, y: 28 }
+                            }
+                            whileInView={{ opacity: 1, y: 0 }}
+                            viewport={{ once: true, amount: 0.3 }}
+                            transition={{ duration: 0.5 }}
+                            className="relative pl-14 lg:grid lg:grid-cols-2 lg:gap-x-20 lg:pl-0"
+                        >
+                            {/* Penanda nomor di garis */}
+                            <span className="absolute top-5 left-5 z-10 grid h-10 w-10 -translate-x-1/2 place-items-center rounded-full bg-[#c96517] text-base font-bold text-white shadow-lg ring-4 ring-[#f5f0e8] lg:left-1/2">
+                                {i + 1}
+                            </span>
+
+                            {/* Kartu */}
+                            <div
+                                className={`group relative rounded-2xl border border-[#e8decd] bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:border-[#c96517]/60 hover:shadow-lg sm:p-6 ${
+                                    kiri ? 'lg:col-start-1' : 'lg:col-start-2'
+                                }`}
+                            >
+                                {/* Penyambung kartu ke garis (desktop) */}
+                                <span
+                                    aria-hidden
+                                    className={`absolute top-10 hidden h-0.5 w-10 bg-[#c96517]/40 lg:block ${
+                                        kiri ? '-right-10' : '-left-10'
+                                    }`}
+                                />
+                                {/* Penyambung kartu ke garis (mobile) */}
+                                <span
+                                    aria-hidden
+                                    className="absolute top-10 -left-4 h-0.5 w-4 bg-[#c96517]/40 lg:hidden"
+                                />
+
+                                {/* Angka besar sebagai latar */}
+                                <div
+                                    aria-hidden
+                                    className="pointer-events-none absolute inset-0 overflow-hidden rounded-2xl"
+                                >
+                                    <span className="absolute -top-2 right-4 text-7xl font-black text-[#0f7134]/[0.07] select-none">
+                                        {String(i + 1).padStart(2, '0')}
+                                    </span>
+                                </div>
+
+                                <div className="relative">
+                                    <span className="text-xs font-bold tracking-widest text-[#0f7134] uppercase">
+                                        Langkah {i + 1} dari {tahap.length}
+                                    </span>
+
+                                    <h3 className="mt-2 text-lg font-bold text-neutral-900 sm:text-xl">
+                                        {a.judul}
+                                    </h3>
+
+                                    <p className="mt-2 leading-7 text-neutral-700">
+                                        <TeksDenganLink teks={a.deskripsi} />
+                                    </p>
+                                </div>
+                            </div>
+                        </motion.li>
+                    );
+                })}
+            </ol>
+
+            {/* SELESAI */}
+            <div className="relative mt-10 flex lg:justify-center">
+                <span className="inline-flex items-center gap-2 rounded-full bg-[#0f7134] px-5 py-3 text-sm font-bold tracking-wide text-white uppercase shadow-lg ring-4 ring-[#0f7134]/20">
+                    <Flag className="h-4 w-4" />
+                    Mahasiswa Baru
+                </span>
+            </div>
+        </div>
+    );
+}
 
 /* Teks putih dengan sorotan oranye yang mengikuti kursor */
 function SpotlightText({
@@ -174,18 +323,18 @@ function Section({
     return (
         <section
             id={id}
-            className={`px-6 py-20 md:px-16 md:py-28 ${className}`}
+            className={`px-5 py-14 sm:px-6 sm:py-20 md:px-16 md:py-28 ${className}`}
         >
             <div className="mx-auto max-w-full">
-                <h2 className="max-w-2xl text-3xl leading-tight font-bold tracking-tight md:text-5xl">
+                <h2 className="max-w-2xl text-2xl leading-tight font-bold tracking-tight sm:text-3xl md:text-4xl lg:text-5xl">
                     {judul}
                 </h2>
                 {sub && (
-                    <p className="mt-4 max-w-2xl text-base text-current/70 md:text-2xl">
+                    <p className="mt-4 max-w-2xl text-base text-current/70 md:text-xl lg:text-2xl">
                         {sub}
                     </p>
                 )}
-                <div className="mt-12">{children}</div>
+                <div className="mt-8 sm:mt-12">{children}</div>
             </div>
         </section>
     );
@@ -198,7 +347,7 @@ function Faq({ q, a }: { q: string; a: string }) {
             <button
                 onClick={() => setOpen(!open)}
                 aria-expanded={open}
-                className="flex w-full items-center justify-between gap-6 py-5 text-left text-xl font-semibold focus-visible:outline-2 focus-visible:outline-[#0f7134]"
+                className="flex w-full items-center justify-between gap-4 py-4 text-left text-base font-semibold focus-visible:outline-2 focus-visible:outline-[#0f7134] sm:py-5 sm:text-lg lg:gap-6 lg:text-xl"
             >
                 {q}
                 <motion.span
@@ -217,7 +366,7 @@ function Faq({ q, a }: { q: string; a: string }) {
                         transition={{ duration: 0.3 }}
                         className="overflow-hidden"
                     >
-                        <p className="max-w-2xl pb-6 text-xl text-neutral-600">
+                        <p className="max-w-2xl pb-5 text-base text-neutral-600 sm:pb-6 sm:text-lg lg:text-xl">
                             {a}
                         </p>
                     </motion.div>
@@ -244,6 +393,9 @@ export default function Beranda({
     const SUBJUDUL = 'Sistem Informasi Penerimaan Mahasiswa Baru';
     const WA_LINK = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent('Halo, saya ingin bertanya tentang PMB.')}`;
     const VIDEO_SRC = '/Profil_UCA_2025.mp4';
+    const jalurDitampilkan = jalurPendaftaran.filter(
+        (item) => item.nm_jalur_pendaftaran !== 'RPL-PK (Perolehan Kredit)',
+    );
 
     const [index, setIndex] = useState(0);
     const [direction, setDirection] = useState(1);
@@ -327,7 +479,7 @@ export default function Beranda({
                     <div className="pointer-events-none absolute -right-24 -bottom-24 h-96 w-96 rounded-full bg-[#c96517]/20 blur-3xl" />
 
                     {/* Konten Hero */}
-                    <div className="relative z-10 mx-auto flex w-full flex-col items-center gap-3 px-5 py-12 text-center sm:px-8 md:mt-[-50px] md:gap-2 md:py-16">
+                    <div className="relative z-10 mx-auto flex w-full flex-col items-center gap-3 px-4 py-12 text-center sm:px-8 md:gap-3 md:py-16 lg:mt-[-50px] lg:gap-2">
                         {/* Judul utama */}
                         <motion.div
                             initial={{ opacity: 0, y: 24 }}
@@ -354,14 +506,14 @@ export default function Beranda({
                                 as="p"
                                 text={SUBJUDUL}
                                 radius={110}
-                                className="text-sm leading-snug font-medium sm:text-base md:text-3xl"
+                                className="text-sm leading-snug font-medium sm:text-base md:text-2xl lg:text-3xl"
                             />
 
                             <SpotlightText
                                 as="p"
                                 text={'Universitas Cendekia Abditama'}
                                 radius={130}
-                                className="text-base leading-snug font-medium sm:text-lg md:text-3xl"
+                                className="text-base leading-snug font-medium sm:text-lg md:text-2xl lg:text-3xl"
                             />
                         </motion.div>
 
@@ -372,7 +524,7 @@ export default function Beranda({
                             transition={{ duration: 0.8, delay: 0.3 }}
                             className="w-full max-w-[2100px]"
                         >
-                            <div className="relative aspect-[21/9] w-full overflow-hidden transition-opacity duration-300 hover:opacity-30 md:my-[-60px]">
+                            <div className="relative aspect-[21/9] w-full overflow-hidden transition-opacity duration-300 hover:opacity-30 lg:my-[-60px]">
                                 <AnimatePresence
                                     initial={false}
                                     custom={direction}
@@ -423,7 +575,7 @@ export default function Beranda({
                             <a
                                 href={site.daftar_url ?? '#'}
                                 target="__blank"
-                                className="group inline-flex items-center gap-2 rounded-full bg-[#ffb652] px-7 py-3 text-xl font-bold text-[#3b1d00] shadow-lg shadow-[#ffb652]/30 transition hover:-translate-y-0.5 hover:bg-[#ffc574] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white md:px-8 md:py-3.5"
+                                className="group inline-flex items-center gap-2 rounded-full bg-[#ffb652] px-6 py-3 text-base font-bold text-[#3b1d00] shadow-lg shadow-[#ffb652]/30 transition hover:-translate-y-0.5 hover:bg-[#ffc574] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:px-7 sm:text-lg md:px-8 md:py-3.5 md:text-xl"
                             >
                                 Daftar sekarang
                                 <Icon
@@ -433,32 +585,36 @@ export default function Beranda({
                             </a>
 
                             <Link
-                                href={fakultasUrl.public.url()}
-                                className="inline-flex items-center rounded-full border border-white/50 bg-white/10 px-7 py-3 text-xl font-semibold backdrop-blur transition hover:-translate-y-0.5 hover:bg-white/25 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white md:px-8 md:py-3.5"
+                                href="#fakultas"
+                                className="inline-flex items-center rounded-full border border-white/50 bg-white/10 px-6 py-3 text-base font-semibold backdrop-blur transition hover:-translate-y-0.5 hover:bg-white/25 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:px-7 sm:text-lg md:px-8 md:py-3.5 md:text-xl"
                                 viewTransition
                             >
-                                Lihat Program Studi
+                                Lihat Fakultas
                             </Link>
                         </motion.div>
                     </div>
                 </section>
 
                 {/* ============ INFO CEPAT ============ */}
-                <div className="relative z-10 mx-auto -mt-1 max-w-6xl px-6 md:px-16">
-                    <div className="overflow-hidden rounded-b-3xl bg-white px-8 py-6 shadow-xl shadow-[#0f7134]/10">
-                        <p className="text-center text-3xl font-bold text-neutral-500">
+                <div className="relative z-10 mx-auto -mt-1 max-w-6xl px-4 sm:px-6 md:px-16">
+                    <div className="overflow-hidden rounded-b-3xl bg-white px-5 py-5 shadow-xl shadow-[#0f7134]/10 sm:px-8 sm:py-6">
+                        <p className="text-center text-xl font-bold text-neutral-500 sm:text-2xl md:text-3xl">
                             Jenis Pendaftaran
                         </p>
 
                         <div className="mt-3 grid gap-3 md:grid-cols-2">
                             {['Jalur Reguler', 'Jalur Beasiswa'].map(
                                 (jalur) => (
-                                    <p
+                                    <a
+                                        href={
+                                            JalurPendaftaranController.public()
+                                                .url
+                                        }
                                         key={jalur}
-                                        className="rounded-xl bg-[#f3f6f5] px-5 py-3 text-center text-2xl font-bold text-[#0f7134]"
+                                        className="rounded-xl bg-[#f3f6f5] px-5 py-3 text-center text-xl font-bold text-[#0f7134] md:text-2xl"
                                     >
                                         {jalur}
-                                    </p>
+                                    </a>
                                 ),
                             )}
                         </div>
@@ -466,13 +622,10 @@ export default function Beranda({
                 </div>
 
                 {programAkademik.length > 0 && (
-                    <section className="md:px-16 md:py-28">
+                    <section className="px-4 py-10 sm:px-6 md:px-16 md:py-28">
                         <div className="mx-auto">
                             <div
-                                className="grid justify-items-center gap-6"
-                                style={{
-                                    gridTemplateColumns: `repeat(${Math.min(programAkademik.length, 4)}, minmax(0, 1fr))`,
-                                }}
+                                className={`grid justify-items-center gap-4 sm:gap-6 ${kelasGrid(programAkademik.length)}`}
                             >
                                 {programAkademik.map((item, index) => (
                                     <motion.div
@@ -511,43 +664,61 @@ export default function Beranda({
 
                 {jalurPendaftaran.length > 0 && (
                     <>
-                        <h1 className="text-center text-6xl font-bold text-[#20673d] text-shadow-lg/10">
+                        <h1 className="px-4 pt-6 text-center text-3xl font-bold text-[#20673d] text-shadow-lg/10 sm:text-4xl md:pt-0 md:text-5xl lg:text-6xl">
                             Jalur Pendaftaran Program Sarjana
                         </h1>
-                        <section className="md:px-16 md:py-28">
-                            <div className="mx-auto">
-                                <div
-                                    className="grid justify-items-center gap-6"
-                                    style={{
-                                        gridTemplateColumns: `repeat(${Math.min(jalurPendaftaran.length, 4)}, minmax(0, 1fr))`,
-                                    }}
-                                >
-                                    {jalurPendaftaran.map((item, index) => (
+
+                        <section className="px-4 py-10 sm:px-6 md:px-10 lg:px-16 lg:py-20">
+                            <div className="">
+                                <div className="justify-items-center gap-6 flex flex-wrap items-center justify-center mx-auto lg:gap-8">
+                                    {jalurDitampilkan.map((item, index) => (
                                         <motion.div
                                             key={item.id}
                                             initial={{ opacity: 0, y: 40 }}
-                                            whileInView={{ opacity: 1, y: 0 }}
+                                            whileInView={{
+                                                opacity: 1,
+                                                y: 0,
+                                            }}
                                             viewport={{
                                                 once: true,
-                                                amount: 0.3,
+                                                amount: 0.2,
                                             }}
                                             transition={{
-                                                duration: 0.6,
-                                                delay: index * 0.15,
+                                                duration: 0.5,
+                                                delay: index * 0.1,
                                             }}
-                                            className="group relative w-full max-w-[500px] overflow-hidden rounded-xl"
+                                            className="group relative w-full max-w-[420px] overflow-hidden rounded-2xl bg-white shadow-md transition-shadow duration-300 hover:shadow-xl"
                                         >
-                                            <img
-                                                src={`/storage/${item.gambar}`}
-                                                alt="jalur pendaftaran"
-                                                className="block w-full transition-transform duration-500 ease-out group-hover:scale-110"
-                                            />
-                                            <div className="pointer-events-none" />
+                                            <div className="relative aspect-[16/10] w-full overflow-hidden bg-gradient-to-br from-[#e8f0e9] to-[#d1e2d4]">
+                                                {item.gambar ? (
+                                                    <img
+                                                        src={`/storage/${item.gambar}`}
+                                                        alt={
+                                                            item.nm_jalur_pendaftaran
+                                                        }
+                                                        className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-105"
+                                                    />
+                                                ) : (
+                                                    <div className="flex h-full flex-col items-center justify-center gap-3 p-6 text-center">
+                                                        <ImageOff className="size-12 text-[#20673d]/50" />
+                                                        <p className="font-semibold text-[#20673d]">
+                                                            {item.nm_jalur_pendaftaran.includes(
+                                                                'RPL',
+                                                            )
+                                                                ? 'Jalur Rekognisi Pembelajaran Lampau (RPL)'
+                                                                : item.nm_jalur_pendaftaran}
+                                                        </p>
+                                                        <p className="text-sm text-gray-500">
+                                                            Gambar belum
+                                                            tersedia
+                                                        </p>
+                                                    </div>
+                                                )}
 
-                                            {/* Overlay gelap */}
-                                            {item.status === 'Nonaktif' && (
-                                                <div className="absolute inset-0 bg-black/30" />
-                                            )}
+                                                {item.status === 'Nonaktif' && (
+                                                    <div className="absolute inset-0 bg-black/40" />
+                                                )}
+                                            </div>
                                         </motion.div>
                                     ))}
                                 </div>
@@ -564,8 +735,11 @@ export default function Beranda({
                     className="bg-[#f3f6f5]"
                 >
                     {fakultas.length > 0 ? (
-                        <motion.div layout className="flex gap-6">
-                            {fakultas.map((item) => (
+                        <motion.div
+                            layout
+                            className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:flex"
+                        >
+                            {fakultas.map((item, i) => (
                                 <motion.div
                                     layout
                                     key={item.id}
@@ -577,7 +751,7 @@ export default function Beranda({
                                     }}
                                     transition={{
                                         duration: 0.6,
-                                        delay: index * 0.15,
+                                        delay: i * 0.15,
                                     }}
                                     className="group flex flex-col overflow-hidden rounded-2xl bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-[#0f7134]/10"
                                 >
@@ -604,14 +778,14 @@ export default function Beranda({
                                     </div>
 
                                     {/* Informasi Fakultas */}
-                                    <div className="flex flex-1 flex-col p-6">
-                                        <h3 className="text-3xl font-bold text-neutral-800">
+                                    <div className="flex flex-1 flex-col p-5 sm:p-6">
+                                        <h3 className="text-2xl font-bold text-neutral-800 md:text-3xl">
                                             Fakultas {item.nm_fakultas}
                                         </h3>
 
                                         <div className="mt-auto pt-5">
                                             <Link
-                                                className="inline-flex items-center gap-2 text-xl font-semibold text-[#0f7134] transition group-hover:text-[#c96517]"
+                                                className="inline-flex items-center gap-2 text-lg font-semibold text-[#0f7134] transition group-hover:text-[#c96517] md:text-xl"
                                                 href={item.link_web}
                                                 target="__blank"
                                                 viewTransition
@@ -628,19 +802,19 @@ export default function Beranda({
                             ))}
                         </motion.div>
                     ) : (
-                        <div className="flex flex-col items-center justify-center rounded-3xl border border-dashed border-[#e8decd] bg-white px-6 py-16 text-center">
-                            <div className="flex h-20 w-20 items-center justify-center rounded-full bg-[#0f7134]/10 text-[#0f7134]">
+                        <div className="flex flex-col items-center justify-center rounded-3xl border border-dashed border-[#e8decd] bg-white px-5 py-12 text-center sm:px-6 sm:py-16">
+                            <div className="flex h-16 w-16 items-center justify-center rounded-full bg-[#0f7134]/10 text-[#0f7134] sm:h-20 sm:w-20">
                                 <BookOpen
-                                    className="h-12 w-12"
+                                    className="h-9 w-9 sm:h-12 sm:w-12"
                                     strokeWidth={1.8}
                                 />
                             </div>
 
-                            <h3 className="mt-5 text-2xl font-bold text-neutral-800">
+                            <h3 className="mt-5 text-xl font-bold text-neutral-800 sm:text-2xl">
                                 Belum ada Fakultas
                             </h3>
 
-                            <p className="mt-2 max-w-md text-2xl text-neutral-600">
+                            <p className="mt-2 max-w-md text-base text-neutral-600 sm:text-xl lg:text-2xl">
                                 Informasi fakultas akan segera ditampilkan di
                                 sini. Silakan kembali lagi nanti.
                             </p>
@@ -649,207 +823,19 @@ export default function Beranda({
                 </Section>
 
                 {/* ============ BERITA ============ */}
-                {/* <Section
-                    id="berita"
-                    judul="Berita dan informasi terbaru"
-                    sub="Pengumuman, jadwal, dan kegiatan terbaru seputar penerimaan mahasiswa baru."
-                > */}
-                {/* {berita.length === 0 ? (
-                        <div className="flex flex-col items-center justify-center rounded-3xl border border-dashed border-[#e8decd] bg-white px-6 py-16 text-center">
-                            <div className="flex h-16 w-16 items-center justify-center rounded-full bg-[#0f7134]/10 text-[#0f7134]">
-                                <svg
-                                    xmlns="http://www.w3.org/2000/svg"
-                                    viewBox="0 0 24 24"
-                                    fill="none"
-                                    stroke="currentColor"
-                                    strokeWidth={1.8}
-                                    strokeLinecap="round"
-                                    strokeLinejoin="round"
-                                    className="h-8 w-8"
-                                >
-                                    <path d="M4 5a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v14a2 2 0 0 0 2 2H6a2 2 0 0 1-2-2V5Z" />
-                                    <path d="M19 8h2v11a2 2 0 0 1-2 2" />
-                                    <path d="M8 8h7M8 12h7M8 16h4" />
-                                </svg>
-                            </div>
-                            <h3 className="mt-5 text-xl font-bold text-neutral-800">
-                                Belum ada berita
-                            </h3>
-                            <p className="mt-2 max-w-md text-neutral-600">
-                                Pengumuman dan informasi terbaru seputar
-                                penerimaan mahasiswa baru akan tampil di sini.
-                                Silakan kembali lagi nanti.
-                            </p>
-                        </div>
-                    ) : (
-                        <>
-                            <div className="grid gap-6 lg:grid-cols-5">
-                                <a
-                                    href={`/berita/${berita[0].slug}`}
-                                    className="group relative flex min-h-[420px] flex-col justify-end overflow-hidden rounded-3xl bg-[#0f7134] text-white lg:col-span-3 lg:row-span-2"
-                                >
-                                    <img
-                                        src={berita[0].gambar}
-                                        alt={berita[0].judul}
-                                        className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-105"
-                                    />
-                                    <div className="absolute inset-0 bg-gradient-to-t from-[#07381a]/95 via-black/30 to-transparent" />
-                                    <div className="relative p-8 md:p-10">
-                                        <div className="flex items-center gap-3 text-sm">
-                                            <span className="rounded-full bg-[#ffb652] px-3 py-1 font-semibold text-[#3b1d00]">
-                                                {
-                                                    berita[0].kategori
-                                                        ?.nm_kategori
-                                                }
-                                            </span>
-                                            <span className="text-white/80">
-                                                {berita[0].published_at}
-                                            </span>
-                                        </div>
-                                        <h3 className="mt-4 text-2xl leading-tight font-bold md:text-4xl">
-                                            {berita[0].judul}
-                                        </h3>
-                                        <p className="mt-3 line-clamp-2 max-w-xl text-white/85">
-                                            {berita[0].ringkasan_berita}
-                                        </p>
-                                        <span className="mt-5 inline-flex items-center gap-2 font-semibold text-[#ffb652]">
-                                            Baca selengkapnya
-                                            <Icon
-                                                name="arrow"
-                                                className="h-5 w-5 transition group-hover:translate-x-1"
-                                            />
-                                        </span>
-                                    </div>
-                                </a>
-
-                                {berita.slice(1).map((b) => (
-                                    <a
-                                        key={b.slug}
-                                        href={`/berita/${b.slug}`}
-                                        className="group flex overflow-hidden rounded-3xl border border-[#e8decd] bg-white transition hover:shadow-lg hover:shadow-[#0f7134]/10 lg:col-span-2"
-                                    >
-                                        <div className="w-2/5 shrink-0 overflow-hidden">
-                                            <img
-                                                src={b.gambar}
-                                                alt={b.judul}
-                                                className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
-                                            />
-                                        </div>
-                                        <div className="flex flex-1 flex-col p-6">
-                                            <div className="flex flex-wrap items-center gap-2 text-xs">
-                                                <span className="rounded-full bg-[#0f7134]/10 px-3 py-1 font-semibold text-[#0f7134]">
-                                                    {b.kategori?.nm_kategori}
-                                                </span>
-                                                <span className="text-neutral-500">
-                                                    {b.published_at}
-                                                </span>
-                                            </div>
-                                            <h3 className="mt-3 line-clamp-2 text-lg leading-snug font-bold">
-                                                {b.judul}
-                                            </h3>
-                                            <p className="mt-2 line-clamp-2 text-sm text-neutral-600">
-                                                {b.ringkasan_berita}
-                                            </p>
-                                            <span className="mt-auto inline-flex items-center gap-1.5 pt-4 text-sm font-semibold text-[#c96517]">
-                                                Baca selengkapnya
-                                                <Icon
-                                                    name="arrow"
-                                                    className="h-4 w-4 transition group-hover:translate-x-1"
-                                                />
-                                            </span>
-                                        </div>
-                                    </a>
-                                ))}
-                            </div> */}
-
-                {/* <div className="mt-10 text-center">
-                                <a
-                                    href={index}
-                                    className="inline-flex items-center gap-2 rounded-full border border-[#0f7134] px-7 py-3 font-semibold text-[#0f7134] transition hover:bg-[#0f7134] hover:text-white"
-                                >
-                                    Lihat semua berita
-                                    <Icon name="arrow" className="h-5 w-5" />
-                                </a>
-                            </div> */}
-                {/* </>
-                    )} */}
-                {/* </Section> */}
+                {/* Blok Berita yang sebelumnya dikomentari dihilangkan di versi ini. */}
 
                 {/* ============ ALUR ============ */}
-
                 <Section
                     id="alur"
                     judul="Langkah menjadi mahasiswa baru"
-                    sub="Seluruh proses dilakukan online lewat portal pendaftaran."
+                    sub="Seluruh proses dilakukan online lewat portal pendaftaran. Ikuti urutan dari atas ke bawah."
                     className="bg-[#e8decd]/45"
                 >
                     {saved.length > 0 ? (
-                        <div className="overflow-x-auto px-1 pt-8 pb-6">
-                            <ol className="flex flex-col items-center gap-2 lg:w-max lg:min-w-full lg:flex-row lg:items-stretch lg:justify-center-safe lg:gap-0">
-                                {/* Terminator: Mulai */}
-                                <li className="flex shrink-0 items-center">
-                                    <span className="inline-flex items-center gap-2 rounded-full bg-[#0f7134] px-5 py-3 text-sm font-bold tracking-wide text-white uppercase shadow-lg ring-4 ring-[#0f7134]/20">
-                                        <Play className="h-4 w-4 fill-current" />
-                                        Mulai
-                                    </span>
-                                </li>
-
-                                {/* Langkah-langkah */}
-                                {saved.map((a, i) => (
-                                    <Fragment key={i}>
-                                        {/* Penghubung */}
-                                        <li
-                                            aria-hidden
-                                            className="flex shrink-0 items-center justify-center py-1 text-[#c96517] lg:px-3 lg:py-0"
-                                        >
-                                            <ArrowDown className="h-6 w-6 lg:hidden" />
-                                            <span className="hidden items-center lg:flex">
-                                                <span className="h-0.5 w-6 border-t-2 border-dashed border-[#c96517]/60" />
-                                                <ArrowRight className="-ml-1 h-6 w-6" />
-                                            </span>
-                                        </li>
-
-                                        {/* Kartu langkah */}
-                                        <li className="group relative w-full max-w-sm shrink-0 rounded-2xl border border-[#e8decd] bg-white p-5 pt-9 shadow-sm transition hover:-translate-y-1 hover:border-[#c96517]/60 hover:shadow-lg lg:w-64">
-                                            <span className="absolute -top-5 left-5 grid h-11 w-11 place-items-center rounded-full bg-[#c96517] text-lg font-bold text-white shadow-lg ring-4 ring-white">
-                                                {i + 1}
-                                            </span>
-                                            <span className="text-xs font-bold tracking-widest text-[#0f7134] uppercase">
-                                                Langkah {i + 1}
-                                            </span>
-                                            <h3 className="mt-1 text-lg font-bold text-neutral-900">
-                                                {a.judul}
-                                            </h3>
-                                            <p className="mt-1 text-neutral-700">
-                                                {a.deskripsi}
-                                            </p>
-                                        </li>
-                                    </Fragment>
-                                ))}
-
-                                {/* Penghubung ke Selesai */}
-                                <li
-                                    aria-hidden
-                                    className="flex shrink-0 items-center justify-center py-1 text-[#c96517] lg:px-3 lg:py-0"
-                                >
-                                    <ArrowDown className="h-6 w-6 lg:hidden" />
-                                    <span className="hidden items-center lg:flex">
-                                        <span className="h-0.5 w-6 border-t-2 border-dashed border-[#c96517]/60" />
-                                        <ArrowRight className="-ml-1 h-6 w-6" />
-                                    </span>
-                                </li>
-
-                                {/* Terminator: Selesai */}
-                                <li className="flex shrink-0 items-center">
-                                    <span className="inline-flex items-center gap-2 rounded-full bg-[#0f7134] px-5 py-3 text-sm font-bold tracking-wide text-white uppercase shadow-lg ring-4 ring-[#0f7134]/20">
-                                        <Flag className="h-4 w-4" />
-                                        Mahasiswa Baru
-                                    </span>
-                                </li>
-                            </ol>
-                        </div>
+                        <AlurRegistrasi tahap={saved} />
                     ) : (
-                        <div className="flex flex-col items-center justify-center rounded-3xl border border-dashed border-[#e8decd] bg-white px-6 py-16 text-center">
+                        <div className="flex flex-col items-center justify-center rounded-3xl border border-dashed border-[#e8decd] bg-white px-5 py-12 text-center sm:px-6 sm:py-16">
                             <div className="flex h-16 w-16 items-center justify-center rounded-full bg-[#0f7134]/10 text-[#0f7134]">
                                 <ClipboardList
                                     className="h-8 w-8"
@@ -882,9 +868,9 @@ export default function Beranda({
                     judul="Biaya kuliah dan beasiswa"
                     className="bg-[#f3f6f5]"
                 >
-                    <div className="grid gap-6 lg:grid-cols-2">
-                        <div className="rounded-3xl bg-white p-8 md:p-10">
-                            <h3 className="text-2xl font-bold">
+                    <div className="grid gap-4 sm:gap-6 lg:grid-cols-2">
+                        <div className="rounded-3xl bg-white p-6 sm:p-8 md:p-10">
+                            <h3 className="text-xl font-bold sm:text-2xl">
                                 Rincian biaya
                             </h3>
                             <p className="mt-3 text-neutral-600">
@@ -896,14 +882,19 @@ export default function Beranda({
                                 href={WA_LINK}
                                 target="_blank"
                                 rel="noreferrer"
-                                className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#0f7134] px-6 py-3 font-semibold text-white transition hover:bg-[#0c5c2a]"
+                                className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#0f7134] px-5 py-3 font-semibold text-white transition hover:bg-[#0c5c2a] sm:px-6"
                             >
-                                <Icon name="chat" className="h-5 w-5" />
+                                <Icon
+                                    name="chat"
+                                    className="h-5 w-5 shrink-0"
+                                />
                                 Tanya biaya via WhatsApp
                             </a>
                         </div>
-                        <div className="rounded-3xl bg-[#0f7134] p-8 text-white md:p-10">
-                            <h3 className="text-2xl font-bold">Beasiswa</h3>
+                        <div className="rounded-3xl bg-[#0f7134] p-6 text-white sm:p-8 md:p-10">
+                            <h3 className="text-xl font-bold sm:text-2xl">
+                                Beasiswa
+                            </h3>
                             {beasiswa.length > 0 ? (
                                 <ul className="mt-6 space-y-4">
                                     {beasiswa.map((b) => (
@@ -917,12 +908,12 @@ export default function Beranda({
                                                     className="h-3.5 w-3.5"
                                                 />
                                             </span>
-                                            {b.nm_beasiswa}
+                                            {b.nama}
                                         </li>
                                     ))}
                                 </ul>
                             ) : (
-                                <div className="mt-6 flex flex-col items-center gap-3 rounded-2xl border border-dashed border-[#e8decd] bg-[#f3f6f5] px-6 py-8 text-center">
+                                <div className="mt-6 flex flex-col items-center gap-3 rounded-2xl border border-dashed border-[#e8decd] bg-[#f3f6f5] px-5 py-8 text-center sm:px-6">
                                     <span className="grid h-12 w-12 place-items-center rounded-full bg-[#ffb652]/25 text-[#8a4a00]">
                                         <Icon name="cap" className="h-6 w-6" />
                                     </span>
@@ -950,22 +941,22 @@ export default function Beranda({
                 </Section>
 
                 {/* ============ CTA AKHIR ============ */}
-                <section className="px-6 pb-20 md:px-16 md:pb-28">
-                    <div className="relative mx-auto max-w-6xl overflow-hidden rounded-[2rem] bg-[#0f7134] px-8 py-16 text-white md:px-16 md:py-20">
+                <section className="px-4 pb-14 sm:px-6 sm:pb-20 md:px-16 md:pb-28">
+                    <div className="relative mx-auto max-w-6xl overflow-hidden rounded-[2rem] bg-[#0f7134] px-6 py-12 text-white sm:px-8 sm:py-16 md:px-16 md:py-20">
                         <div className="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-[#ffb652]/25" />
                         <div className="pointer-events-none absolute right-40 -bottom-32 h-64 w-64 rounded-full bg-[#c96517]/30" />
                         <div className="relative max-w-2xl">
-                            <h2 className="text-3xl leading-tight font-bold md:text-5xl">
+                            <h2 className="text-3xl leading-tight font-bold sm:text-4xl md:text-5xl">
                                 Siap menjadi bagian dari kampus kami?
                             </h2>
-                            <p className="mt-4 text-lg text-white/85 md:text-xl">
+                            <p className="mt-4 text-base text-white/85 sm:text-lg md:text-xl">
                                 Buat akun, isi formulir, dan selesaikan
                                 pendaftaranmu hari ini.
                             </p>
                             <div className="mt-8 flex flex-wrap gap-3">
                                 <a
                                     href={site.daftar_url ?? '#'}
-                                    className="rounded-full bg-[#ffb652] px-7 py-3.5 font-semibold text-[#3b1d00] transition hover:bg-[#ffc574]"
+                                    className="rounded-full bg-[#ffb652] px-6 py-3 font-semibold text-[#3b1d00] transition hover:bg-[#ffc574] sm:px-7 sm:py-3.5"
                                 >
                                     Daftar sekarang
                                 </a>
@@ -973,7 +964,7 @@ export default function Beranda({
                                     href={WA_LINK}
                                     target="_blank"
                                     rel="noreferrer"
-                                    className="rounded-full border border-white/50 px-7 py-3.5 font-semibold transition hover:bg-white/15"
+                                    className="rounded-full border border-white/50 px-6 py-3 font-semibold transition hover:bg-white/15 sm:px-7 sm:py-3.5"
                                 >
                                     Hubungi panitia
                                 </a>
@@ -988,9 +979,9 @@ export default function Beranda({
                     target="_blank"
                     rel="noreferrer"
                     aria-label="Chat panitia PMB lewat WhatsApp"
-                    className="fixed right-5 bottom-5 z-50 grid h-14 w-14 place-items-center rounded-full bg-[#c96517] text-white shadow-lg shadow-black/25 transition hover:scale-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c96517]"
+                    className="fixed right-4 bottom-4 z-50 grid h-12 w-12 place-items-center rounded-full bg-[#c96517] text-white shadow-lg shadow-black/25 transition hover:scale-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c96517] sm:right-5 sm:bottom-5 sm:h-14 sm:w-14"
                 >
-                    <Icon name="chat" className="h-7 w-7" />
+                    <Icon name="chat" className="h-6 w-6 sm:h-7 sm:w-7" />
                 </a>
             </PageBackground>
         </>

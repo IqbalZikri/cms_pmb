@@ -1,8 +1,7 @@
 <?php
 
-namespace App\Http\Controllers\Admin;
+namespace App\Http\Controllers;
 
-use App\Http\Controllers\Controller;
 use App\Models\KategoriBeasiswa;
 use App\Models\ProgramBeasiswa;
 use Illuminate\Http\Request;
@@ -20,6 +19,21 @@ class ProgramBeasiswaController extends Controller
         'mekanisme',
         'catatan',
     ];
+
+    public function publicBeasiswa()
+    {
+        $kategori = KategoriBeasiswa::aktif()
+            ->urut()
+            ->with(['programs' => fn($query) => $query->aktif()->urut()])
+            ->get()
+            // kategori tanpa program aktif tidak perlu ditampilkan
+            ->filter(fn($item) => $item->programs->isNotEmpty())
+            ->values();
+
+        return Inertia::render('public/beasiswa', [
+            'kategori' => $kategori,
+        ]);
+    }
 
     public function index()
     {

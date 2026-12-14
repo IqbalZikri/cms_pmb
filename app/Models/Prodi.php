@@ -11,11 +11,14 @@ class Prodi extends Model
         'nm_prodi',
         'jenjang',
         'akreditasi',
-        'tersedia_reguler',
-        'tersedia_rpl',
+        'tersedia_reguler_jalur_masuk',
+        'tersedia_rpl_jalur_masuk',
+        'tersedia_reguler_jenis_kelas',
+        'tersedia_hybrid_jenis_kelas',
     ];
 
-    public function fakultas(){
+    public function fakultas()
+    {
         return $this->belongsTo(Fakultas::class);
     }
 }

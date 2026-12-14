@@ -47,7 +47,7 @@ export default function FormProdi({ fakultas }: Props) {
                             <FieldGroup>
                                 <Field>
                                     <Label>Fakultas</Label>
-                                    <Select name='fakultas_id'>
+                                    <Select name="fakultas_id">
                                         <SelectTrigger className="w-[180px]">
                                             <SelectValue placeholder="Pilih Fakultas" />
                                         </SelectTrigger>
@@ -85,7 +85,7 @@ export default function FormProdi({ fakultas }: Props) {
                                 </Field>
                                 <Field>
                                     <Label>Jenjang</Label>
-                                    <Select name='jenjang'>
+                                    <Select name="jenjang">
                                         <SelectTrigger>
                                             <SelectValue placeholder="Pilih Jenjang" />
                                         </SelectTrigger>
@@ -112,7 +112,7 @@ export default function FormProdi({ fakultas }: Props) {
                                 </Field>
                                 <Field>
                                     <Label>Akreditasi</Label>
-                                    <Select name='akreditasi'>
+                                    <Select name="akreditasi">
                                         <SelectTrigger>
                                             <SelectValue placeholder="Pilih Akreditasi" />
                                         </SelectTrigger>
@@ -137,9 +137,13 @@ export default function FormProdi({ fakultas }: Props) {
                                         </small>
                                     )}
                                 </Field>
+                                <h2>Jalur Masuk</h2>
                                 <Field>
                                     <Label>Tersedia Reguler</Label>
-                                    <RadioGroup className="flex" name='tersedia_reguler'>
+                                    <RadioGroup
+                                        className="flex"
+                                        name="tersedia_reguler"
+                                    >
                                         <div className="flex items-center gap-3">
                                             <RadioGroupItem
                                                 value={String(1)}
@@ -165,7 +169,10 @@ export default function FormProdi({ fakultas }: Props) {
                                 </Field>
                                 <Field>
                                     <Label>Tersedia RPL</Label>
-                                    <RadioGroup className="flex" name='tersedia_rpl'>
+                                    <RadioGroup
+                                        className="flex"
+                                        name="tersedia_rpl"
+                                    >
                                         <div className="flex items-center gap-3">
                                             <RadioGroupItem
                                                 value={String(1)}
@@ -180,7 +187,71 @@ export default function FormProdi({ fakultas }: Props) {
                                                 value={String(0)}
                                                 id="tidak_rpl"
                                             />
-                                            <Label htmlFor="tidak_rpl">Tidak</Label>
+                                            <Label htmlFor="tidak_rpl">
+                                                Tidak
+                                            </Label>
+                                        </div>
+                                    </RadioGroup>
+                                    {errors.tersedia_rpl && (
+                                        <small className="text-red-500">
+                                            {errors.tersedia_rpl}
+                                        </small>
+                                    )}
+                                </Field>
+                                <hr />
+                                <h2>Jenis Kelas</h2>
+                                <Field>
+                                    <Label>Tersedia Reguler </Label>
+                                    <RadioGroup
+                                        className="flex"
+                                        name="tersedia_reguler"
+                                    >
+                                        <div className="flex items-center gap-3">
+                                            <RadioGroupItem
+                                                value={String(1)}
+                                                id="tersedia"
+                                            />
+                                            <Label htmlFor="tersedia">
+                                                Tersedia
+                                            </Label>
+                                        </div>
+                                        <div className="flex items-center gap-3">
+                                            <RadioGroupItem
+                                                value={String(0)}
+                                                id="tidak"
+                                            />
+                                            <Label htmlFor="tidak">Tidak</Label>
+                                        </div>
+                                    </RadioGroup>
+                                    {errors.tersedia_reguler && (
+                                        <small className="text-red-500">
+                                            {errors.tersedia_reguler}
+                                        </small>
+                                    )}
+                                </Field>
+                                <Field>
+                                    <Label>Tersedia Hybrid</Label>
+                                    <RadioGroup
+                                        className="flex"
+                                        name="tersedia_rpl"
+                                    >
+                                        <div className="flex items-center gap-3">
+                                            <RadioGroupItem
+                                                value={String(1)}
+                                                id="tersedia_rpl"
+                                            />
+                                            <Label htmlFor="tersedia_rpl">
+                                                Tersedia
+                                            </Label>
+                                        </div>
+                                        <div className="flex items-center gap-3">
+                                            <RadioGroupItem
+                                                value={String(0)}
+                                                id="tidak_rpl"
+                                            />
+                                            <Label htmlFor="tidak_rpl">
+                                                Tidak
+                                            </Label>
                                         </div>
                                     </RadioGroup>
                                     {errors.tersedia_rpl && (

@@ -67,7 +67,8 @@ function DetailSection({ title, content }: { title: string; content: string }) {
                         transition={{ duration: 0.25 }}
                         className="overflow-hidden"
                     >
-                        <div className="pb-5">
+                        {/* overflow-x-auto: tabel atau konten lebar di rich text bisa digeser di HP */}
+                        <div className="overflow-x-auto pb-5">
                             <RichTextContent content={content} />
                         </div>
                     </motion.div>
@@ -86,8 +87,6 @@ interface Props {
 // ========================================
 
 export default function JalurPendaftaran({ jalurPendaftaran }: Props) {
-    console.log(jalurPendaftaran);
-    
     const [openJalur, setOpenJalur] = useState<string | null>(null);
     return (
         <MotionConfig reducedMotion="user">
@@ -132,7 +131,7 @@ export default function JalurPendaftaran({ jalurPendaftaran }: Props) {
                     />
 
                     <div className="page-shell section-pad">
-                        <div className="grid items-center gap-14 lg:grid-cols-[1.1fr_0.9fr]">
+                        <div className="grid items-center gap-10 sm:gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14">
                             <motion.div
                                 initial="hidden"
                                 animate="visible"
@@ -147,7 +146,7 @@ export default function JalurPendaftaran({ jalurPendaftaran }: Props) {
                                     </span>
                                 </div>
 
-                                <h1 className="mt-8 max-w-2xl text-4xl leading-[1.12] font-[var(--font-display)] font-semibold sm:text-5xl lg:text-6xl">
+                                <h1 className="mt-6 max-w-2xl text-3xl leading-[1.12] font-[var(--font-display)] font-semibold min-[420px]:text-4xl sm:mt-8 sm:text-5xl lg:text-6xl">
                                     Satu Langkah Menuju{' '}
                                     <span className="text-[var(--gold)]">
                                         Masa Depan
@@ -155,17 +154,17 @@ export default function JalurPendaftaran({ jalurPendaftaran }: Props) {
                                     yang Lebih Baik.
                                 </h1>
 
-                                <p className="mt-7 max-w-xl text-base leading-8 text-white/70 sm:text-lg md:text-xl">
+                                <p className="mt-5 max-w-xl text-base leading-8 text-white/70 sm:mt-7 sm:text-lg md:text-xl">
                                     Temukan jalur penerimaan mahasiswa baru yang
                                     sesuai dengan potensi dan impianmu. Mulai
                                     perjalanan akademikmu bersama Universitas
                                     Cendekia Abditama.
                                 </p>
 
-                                <div className="mt-9 flex flex-wrap gap-4">
+                                <div className="mt-8 flex flex-wrap gap-3 sm:mt-9 sm:gap-4">
                                     <a
                                         href="#pilihan-jalur"
-                                        className="inline-flex items-center gap-3 rounded-md bg-[var(--gold)] px-6 py-3.5 text-sm font-bold text-[var(--forest)] transition hover:bg-white"
+                                        className="inline-flex w-full items-center justify-center gap-3 rounded-md bg-[var(--gold)] px-6 py-3.5 text-sm font-bold text-[var(--forest)] transition hover:bg-white sm:w-auto sm:justify-start"
                                     >
                                         Temukan Jalurmu
                                         <ArrowRight size={18} />
@@ -173,7 +172,7 @@ export default function JalurPendaftaran({ jalurPendaftaran }: Props) {
 
                                     <a
                                         href="#alur-pendaftaran"
-                                        className="inline-flex items-center gap-3 rounded-md border border-white/30 px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-white/10"
+                                        className="inline-flex w-full items-center justify-center gap-3 rounded-md border border-white/30 px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-white/10 sm:w-auto sm:justify-start"
                                     >
                                         Pelajari Alur
                                         <ArrowUpRight size={18} />
@@ -198,25 +197,25 @@ export default function JalurPendaftaran({ jalurPendaftaran }: Props) {
                             >
                                 <div className="absolute inset-0 rotate-6 rounded-[2rem] border border-[var(--gold)]/30" />
 
-                                <div className="relative overflow-hidden rounded-[2rem] border border-white/15 bg-white/[0.06] p-8 backdrop-blur-sm sm:p-10">
-                                    <div className="relative flex min-h-[19rem] flex-col justify-between">
+                                <div className="relative overflow-hidden rounded-[2rem] border border-white/15 bg-white/[0.06] p-6 backdrop-blur-sm sm:p-10">
+                                    <div className="relative flex min-h-[16rem] flex-col justify-between sm:min-h-[19rem]">
                                         <div>
-                                            <div className="flex size-16 items-center justify-center rounded-2xl bg-[var(--gold)] text-[var(--forest)]">
+                                            <div className="flex size-14 items-center justify-center rounded-2xl bg-[var(--gold)] text-[var(--forest)] sm:size-16">
                                                 <GraduationCap size={34} />
                                             </div>
 
-                                            <p className="mt-8 text-sm font-medium tracking-[0.2em] text-white/50 uppercase">
+                                            <p className="mt-6 text-xs font-medium tracking-[0.2em] text-white/50 uppercase sm:mt-8 sm:text-sm">
                                                 Your Journey Starts Here
                                             </p>
 
-                                            <h2 className="mt-3 text-4xl leading-tight font-[var(--font-display)] font-semibold text-white">
+                                            <h2 className="mt-3 text-3xl leading-tight font-[var(--font-display)] font-semibold text-white sm:text-4xl">
                                                 Raih Impian,
                                                 <br />
                                                 Bangun Masa Depan.
                                             </h2>
                                         </div>
 
-                                        <div className="mt-10 flex items-center justify-between border-t border-white/15 pt-6">
+                                        <div className="mt-8 flex items-center justify-between border-t border-white/15 pt-6 sm:mt-10">
                                             <div>
                                                 <p className="text-xs text-white/50">
                                                     Mulai perjalananmu
@@ -241,12 +240,12 @@ export default function JalurPendaftaran({ jalurPendaftaran }: Props) {
                 <section className="section-pad">
                     <div className="page-shell">
                         <div>
-                            <div className="mb-10 text-center">
+                            <div className="mb-8 text-center sm:mb-10">
                                 <span className="text-sm font-semibold text-[var(--forest)] md:text-xl">
                                     PILIHAN PENDAFTARAN
                                 </span>
 
-                                <h2 className="mt-3 text-3xl font-[var(--font-display)] font-semibold">
+                                <h2 className="mt-3 text-2xl font-[var(--font-display)] font-semibold sm:text-3xl">
                                     Temukan Jalur yang Tepat
                                 </h2>
 
@@ -261,7 +260,7 @@ export default function JalurPendaftaran({ jalurPendaftaran }: Props) {
                                     initial={{ opacity: 0, y: 20 }}
                                     animate={{ opacity: 1, y: 0 }}
                                     transition={{ duration: 0.5 }}
-                                    className="rounded-xl border border-dashed border-border bg-card px-6 py-16 text-center sm:py-20"
+                                    className="rounded-xl border border-dashed border-border bg-card px-5 py-12 text-center sm:px-6 sm:py-20"
                                 >
                                     <div className="mx-auto flex size-16 items-center justify-center rounded-2xl bg-[var(--forest)]/10 text-[var(--forest)]">
                                         <FileText size={30} />
@@ -287,10 +286,11 @@ export default function JalurPendaftaran({ jalurPendaftaran }: Props) {
                                     </Link>
                                 </motion.div>
                             ) : (
-                                <div className="space-y-4">
+                                <div className="space-y-3 sm:space-y-4">
                                     {jalurPendaftaran.map((jalur, index) => {
                                         // const Icon = jalur.icon;
-                                        const isOpen = openJalur === String(jalur.id);
+                                        const isOpen =
+                                            openJalur === String(jalur.id);
 
                                         return (
                                             <motion.article
@@ -308,14 +308,16 @@ export default function JalurPendaftaran({ jalurPendaftaran }: Props) {
                                                         setOpenJalur(
                                                             isOpen
                                                                 ? null
-                                                                : String(jalur.id),
+                                                                : String(
+                                                                      jalur.id,
+                                                                  ),
                                                         )
                                                     }
                                                     aria-expanded={isOpen}
-                                                    className="flex w-full items-center gap-5 p-5 text-left sm:gap-8 sm:p-7"
+                                                    className="flex w-full items-center gap-4 p-4 text-left sm:gap-8 sm:p-7"
                                                 >
                                                     <span
-                                                        className={`text-4xl leading-none font-[var(--font-display)] font-semibold transition-colors sm:text-5xl ${
+                                                        className={`text-3xl leading-none font-[var(--font-display)] font-semibold transition-colors sm:text-5xl ${
                                                             isOpen
                                                                 ? 'text-[var(--gold)]'
                                                                 : 'text-[var(--forest)]/25'
@@ -327,7 +329,7 @@ export default function JalurPendaftaran({ jalurPendaftaran }: Props) {
                                                     </span>
 
                                                     <div className="min-w-0 flex-1">
-                                                        <h3 className="font-semibold sm:text-xl">
+                                                        <h3 className="font-semibold break-words sm:text-xl">
                                                             {
                                                                 jalur.nm_jalur_pendaftaran
                                                             }
@@ -374,7 +376,7 @@ export default function JalurPendaftaran({ jalurPendaftaran }: Props) {
                                                             }}
                                                             className="overflow-hidden"
                                                         >
-                                                            <div className="border-t border-border bg-[var(--surface)] px-5 py-5 sm:px-7">
+                                                            <div className="border-t border-border bg-[var(--surface)] px-4 py-4 sm:px-7 sm:py-5">
                                                                 <DetailSection
                                                                     title="Ketentuan Umum"
                                                                     content={
@@ -424,7 +426,7 @@ export default function JalurPendaftaran({ jalurPendaftaran }: Props) {
 
                 <section className="bg-[var(--surface)] section-pad">
                     <div className="page-shell">
-                        <div className="grid items-center gap-12 lg:grid-cols-2">
+                        <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-12">
                             <motion.div
                                 initial="hidden"
                                 whileInView="visible"
@@ -436,7 +438,7 @@ export default function JalurPendaftaran({ jalurPendaftaran }: Props) {
                                     Persiapan Pendaftaran
                                 </span>
 
-                                <h2 className="mt-5 text-3xl leading-tight font-[var(--font-display)] font-semibold sm:text-4xl">
+                                <h2 className="mt-5 text-2xl leading-tight font-[var(--font-display)] font-semibold sm:text-4xl">
                                     Persiapkan Dokumen Pendaftaranmu
                                 </h2>
 
@@ -484,14 +486,14 @@ export default function JalurPendaftaran({ jalurPendaftaran }: Props) {
                                 transition={{ duration: 0.7 }}
                                 className="relative"
                             >
-                                <div className="absolute -inset-4 rounded-xl bg-[var(--forest)]/5" />
+                                <div className="absolute -inset-2 rounded-xl bg-[var(--forest)]/5 sm:-inset-4" />
 
-                                <div className="relative rounded-xl border border-border bg-card p-8 shadow-sm sm:p-10">
-                                    <div className="flex size-16 items-center justify-center rounded-2xl bg-[var(--forest)] text-[var(--gold)]">
+                                <div className="relative rounded-xl border border-border bg-card p-6 shadow-sm sm:p-10">
+                                    <div className="flex size-14 items-center justify-center rounded-2xl bg-[var(--forest)] text-[var(--gold)] sm:size-16">
                                         <FileText size={32} />
                                     </div>
 
-                                    <h3 className="mt-7 text-2xl font-[var(--font-display)] font-semibold">
+                                    <h3 className="mt-6 text-xl font-[var(--font-display)] font-semibold sm:mt-7 sm:text-2xl">
                                         Lengkapi Persyaratanmu
                                     </h3>
 
@@ -534,7 +536,7 @@ export default function JalurPendaftaran({ jalurPendaftaran }: Props) {
                             }}
                             viewport={{ once: true }}
                             transition={{ duration: 0.6 }}
-                            className="relative overflow-hidden rounded-xl bg-[var(--forest)] px-6 py-16 text-center text-white sm:px-12 sm:py-20"
+                            className="relative overflow-hidden rounded-xl bg-[var(--forest)] px-5 py-12 text-center text-white sm:px-12 sm:py-20"
                         >
                             <div className="absolute inset-0 bg-heritage-pattern opacity-20" />
 
@@ -545,7 +547,7 @@ export default function JalurPendaftaran({ jalurPendaftaran }: Props) {
                                     Your Future Starts Here
                                 </span>
 
-                                <h2 className="mt-5 text-3xl leading-tight font-[var(--font-display)] font-semibold sm:text-5xl">
+                                <h2 className="mt-5 text-3xl leading-tight font-[var(--font-display)] font-semibold sm:text-4xl md:text-5xl">
                                     Saatnya Mewujudkan
                                     <br />
                                     Impianmu!
@@ -558,12 +560,12 @@ export default function JalurPendaftaran({ jalurPendaftaran }: Props) {
                                     Cendekia Abditama.
                                 </p>
 
-                                <div className="mt-9 flex flex-wrap justify-center gap-4">
+                                <div className="mt-8 flex flex-wrap justify-center gap-3 sm:mt-9 sm:gap-4">
                                     <a
                                         href="https://uca.ecampuz.com/eadmisi/"
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className="inline-flex items-center gap-3 rounded-md bg-[var(--gold)] px-7 py-3.5 text-sm font-bold text-[var(--forest)] transition hover:bg-white md:text-xl"
+                                        className="inline-flex w-full items-center justify-center gap-3 rounded-md bg-[var(--gold)] px-7 py-3.5 text-sm font-bold text-[var(--forest)] transition hover:bg-white sm:w-auto md:text-xl"
                                     >
                                         Daftar Sekarang
                                         <ArrowRight size={24} />
@@ -571,7 +573,7 @@ export default function JalurPendaftaran({ jalurPendaftaran }: Props) {
 
                                     <Link
                                         href="/kontak"
-                                        className="inline-flex items-center gap-3 rounded-md border border-white/30 px-7 py-3.5 text-sm font-semibold text-white transition hover:bg-white/10 md:text-xl"
+                                        className="inline-flex w-full items-center justify-center gap-3 rounded-md border border-white/30 px-7 py-3.5 text-sm font-semibold text-white transition hover:bg-white/10 sm:w-auto md:text-xl"
                                     >
                                         <MessageCircle size={24} />
                                         Hubungi Kami

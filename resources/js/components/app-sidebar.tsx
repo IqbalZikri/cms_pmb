@@ -34,7 +34,6 @@ import { dashboard } from '@/routes/admin';
 import type { NavItem } from '@/types';
 import { index as index_fakultas } from '@/routes/admin/fakultas';
 import { index as index_jalur_pendaftaran } from '@/routes/admin/jalur-pendaftaran';
-import { index as beasiswa } from '@/routes/admin/beasiswa';
 import { index as index_prodi } from '@/routes/admin/prodi';
 import { index as tahap_registrasi } from '@/routes/admin/tahap-registrasi';
 import { index as site_settings } from '@/routes/admin/site-settings';
@@ -45,6 +44,8 @@ import biayaKuliah from '@/routes/admin/biayaKuliah';
 import waktuPendaftaran from '@/routes/admin/waktu-pendaftaran';
 import faq from '@/routes/admin/faq';
 import panduanPendaftaran from '@/routes/admin/panduan-pendaftaran';
+import kategori from '@/routes/admin/kategori';
+import program from '@/routes/admin/program';
 
 const mainNavItems: NavItem[] = [
     {
@@ -93,8 +94,13 @@ const mainNavItems: NavItem[] = [
         icon: WalletCards,
     },
     {
-        title: 'Beasiswa',
-        href: beasiswa(),
+        title: 'Kategori Beasiswa',
+        href: kategori.index(),
+        icon: Award,
+    },
+    {
+        title: 'Program Beasiswa',
+        href: program.index(),
         icon: Award,
     },
     {

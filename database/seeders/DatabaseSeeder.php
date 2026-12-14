@@ -26,7 +26,11 @@ class DatabaseSeeder extends Seeder
         $this->call([
             SiteSettingSeeder::class,
             FakultasSeeder::class,
-            ProdiSeeder::class
+            ProdiSeeder::class,
+            BeasiswaSeeder::class,
+            TahapRegistrasiSeeder::class,
+            JalurPendaftaranSeeder::class,
+            WaktuPendaftaranSeeder::class
         ]);
     }
 }

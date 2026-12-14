@@ -46,9 +46,7 @@ interface Props {
 // MAIN COMPONENT
 // ======================================================
 
-export default function ProgramProfesiPage({
-    programProfesi,
-}: Props) {
+export default function ProgramProfesiPage({ programProfesi }: Props) {
     return (
         <MotionConfig reducedMotion="user">
             <main>
@@ -117,9 +115,9 @@ export default function ProgramProfesiPage({
                             >
                                 Kembangkan keterampilan dan kompetensi
                                 profesional melalui pendidikan profesi
-                                Universitas Cendekia Abditama. Persiapkan
-                                dirimu untuk menghadapi tantangan dunia
-                                kerja dengan keahlian yang terarah.
+                                Universitas Cendekia Abditama. Persiapkan dirimu
+                                untuk menghadapi tantangan dunia kerja dengan
+                                keahlian yang terarah.
                             </motion.p>
 
                             <motion.div
@@ -232,10 +230,9 @@ export default function ProgramProfesiPage({
                                     variants={fadeUp}
                                     className="mt-3 max-w-xl text-sm leading-7 text-muted-foreground md:text-xl"
                                 >
-                                    Temukan program pendidikan profesi
-                                    untuk mengembangkan kompetensi,
-                                    keterampilan, dan kesiapan menghadapi
-                                    dunia profesional.
+                                    Temukan program pendidikan profesi untuk
+                                    mengembangkan kompetensi, keterampilan, dan
+                                    kesiapan menghadapi dunia profesional.
                                 </motion.p>
                             </div>
 
@@ -278,15 +275,15 @@ export default function ProgramProfesiPage({
                                         </h3>
 
                                         <p className="mt-2 text-sm text-white/80 md:text-base">
-                                            Pilihan program pendidikan
-                                            profesi Universitas Cendekia
-                                            Abditama.
+                                            Pilihan program pendidikan profesi
+                                            Universitas Cendekia Abditama.
                                         </p>
                                     </div>
 
                                     <div className="flex items-center gap-3">
                                         <span className="rounded-lg border border-white/20 bg-white/10 px-4 py-2 text-sm font-semibold text-white md:text-base">
-                                            {programProfesi.length} Program Studi
+                                            {programProfesi.length} Program
+                                            Studi
                                         </span>
                                     </div>
                                 </motion.div>
@@ -387,18 +384,26 @@ export default function ProgramProfesiPage({
                                                             <td className="border border-border px-6 py-6 text-center text-sm text-muted-foreground md:px-8 md:py-8 md:text-lg">
                                                                 {String(
                                                                     index + 1,
-                                                                ).padStart(2, '0')}
+                                                                ).padStart(
+                                                                    2,
+                                                                    '0',
+                                                                )}
                                                             </td>
 
                                                             <td className="border border-border px-6 py-5">
                                                                 <div className="flex items-center justify-center gap-3 text-center font-semibold text-primary md:text-lg">
-                                                                    {prodi.nm_prodi}
+                                                                    {
+                                                                        prodi.nm_prodi
+                                                                    }
                                                                 </div>
                                                             </td>
 
                                                             <td className="border border-border px-6 py-5">
                                                                 <div className="flex w-full justify-center text-center text-sm font-medium text-foreground md:text-base">
-                                                                    {prodi.fakultas?.nm_fakultas ?? 'Belum tersedia'}
+                                                                    {prodi
+                                                                        .fakultas
+                                                                        ?.nm_fakultas ??
+                                                                        'Belum tersedia'}
                                                                 </div>
                                                             </td>
 
@@ -410,7 +415,7 @@ export default function ProgramProfesiPage({
                                                             </td>
 
                                                             <td className="border border-border px-5 py-5 text-center">
-                                                                {prodi.tersedia_reguler ? (
+                                                                {prodi.tersedia_reguler_jalur_masuk ? (
                                                                     <Check className="mx-auto size-7 text-emerald-600" />
                                                                 ) : (
                                                                     <X className="mx-auto size-7 text-muted-foreground/40" />
@@ -418,7 +423,7 @@ export default function ProgramProfesiPage({
                                                             </td>
 
                                                             <td className="border border-border px-5 py-5 text-center">
-                                                                {prodi.tersedia_rpl ? (
+                                                                {prodi.tersedia_rpl_jalur_masuk ? (
                                                                     <Check className="mx-auto size-7 text-emerald-600" />
                                                                 ) : (
                                                                     <X className="mx-auto size-7 text-muted-foreground/40" />
@@ -426,7 +431,7 @@ export default function ProgramProfesiPage({
                                                             </td>
 
                                                             <td className="border border-border px-5 py-5 text-center">
-                                                                {prodi.tersedia_kelas_reguler ? (
+                                                                {prodi.tersedia_reguler_jenis_kelas ? (
                                                                     <Check className="mx-auto size-7 text-emerald-600" />
                                                                 ) : (
                                                                     <X className="mx-auto size-7 text-muted-foreground/40" />
@@ -434,7 +439,7 @@ export default function ProgramProfesiPage({
                                                             </td>
 
                                                             <td className="border border-border px-5 py-5 text-center">
-                                                                {prodi.tersedia_hybrid ? (
+                                                                {prodi.tersedia_hybrid_jenis_kelas ? (
                                                                     <Check className="mx-auto size-7 text-emerald-600" />
                                                                 ) : (
                                                                     <X className="mx-auto size-7 text-muted-foreground/40" />
@@ -452,13 +457,13 @@ export default function ProgramProfesiPage({
                             <div className="mt-10 rounded-2xl border border-dashed border-border bg-card px-6 py-16 text-center">
                                 <GraduationCap className="mx-auto size-12 text-muted-foreground/50" />
 
-                                <h3 className="font-display mt-4 text-xl md:text-2xl font-semibold text-foreground">
+                                <h3 className="font-display mt-4 text-xl font-semibold text-foreground md:text-2xl">
                                     Belum ada program profesi
                                 </h3>
 
-                                <p className="mt-2 text-sm md:text-xl text-muted-foreground">
-                                    Informasi program pendidikan profesi
-                                    akan segera ditampilkan di halaman ini.
+                                <p className="mt-2 text-sm text-muted-foreground md:text-xl">
+                                    Informasi program pendidikan profesi akan
+                                    segera ditampilkan di halaman ini.
                                 </p>
                             </div>
                         )}
@@ -511,16 +516,15 @@ export default function ProgramProfesiPage({
                                 </h2>
 
                                 <p className="mt-5 text-sm leading-7 text-white/70 md:text-xl">
-                                    Persiapkan dirimu menjadi tenaga
-                                    profesional yang kompeten dan
-                                    berdaya saing bersama Universitas
-                                    Cendekia Abditama.
+                                    Persiapkan dirimu menjadi tenaga profesional
+                                    yang kompeten dan berdaya saing bersama
+                                    Universitas Cendekia Abditama.
                                 </p>
 
                                 <div className="mt-8 flex flex-wrap justify-center gap-3">
                                     <Link
                                         href="/panduan"
-                                        className="inline-flex items-center gap-2 rounded-md bg-[#D8B66A] px-6 py-3 text-sm md:text-xl font-bold text-[#073D20] transition-colors hover:bg-[#E9CF91]"
+                                        className="inline-flex items-center gap-2 rounded-md bg-[#D8B66A] px-6 py-3 text-sm font-bold text-[#073D20] transition-colors hover:bg-[#E9CF91] md:text-xl"
                                     >
                                         Mulai Pendaftaran
                                         <ArrowRight className="size-6" />
@@ -528,7 +532,7 @@ export default function ProgramProfesiPage({
 
                                     <Link
                                         href="/kontak"
-                                        className="inline-flex items-center rounded-md border border-white/25 px-6 py-3 text-sm md:text-xl font-semibold transition-colors hover:bg-white/10"
+                                        className="inline-flex items-center rounded-md border border-white/25 px-6 py-3 text-sm font-semibold transition-colors hover:bg-white/10 md:text-xl"
                                     >
                                         Hubungi Kami
                                     </Link>

@@ -41,16 +41,20 @@ class ProdiController extends Controller
             'nm_prodi' => 'required',
             'jenjang' => 'required',
             'akreditasi' => 'required',
-            'tersedia_reguler' => 'required',
-            'tersedia_rpl' => 'required',
+            'tersedia_reguler_jalur_masuk' => 'required',
+            'tersedia_rpl_jalur_masuk' => 'required',
+            'tersedia_reguler_jenis_kelas' => 'required',
+            'tersedia_hybrid_jenis_kelas' => 'required',
         ], [
             'fakultas_id.required' => 'Pilih salah satu fakultas',
             'nm_prodi.required' => 'Nama prodi wajib diisi',
             'jenjang.required' => 'Pilih salah satu jenjang',
             'deskripsi.required' => 'Deskripsi wajib diisi',
             'akreditasi.required' => 'Akreditasi wajib diisi',
-            'tersedia_reguler.required' => 'Pilih salah satu',
-            'tersedia_rpl.required' => 'Pilih salah satu',
+            'tersedia_reguler_jalur_masuk.required' => 'Pilih salah satu',
+            'tersedia_rpl_jalur_masuk.required' => 'Pilih salah satu',
+            'tersedia_reguler_jenis_kelas.required' => 'Pilih salah satu',
+            'tersedia_hybrid_jenis_kelas.required' => 'Pilih salah satu',
         ]);
 
         try {
@@ -73,16 +77,20 @@ class ProdiController extends Controller
             'nm_prodi' => 'required',
             'jenjang' => 'required',
             'akreditasi' => 'required',
-            'tersedia_reguler' => 'required',
-            'tersedia_rpl' => 'required',
+            'tersedia_reguler_jalur_masuk' => 'required',
+            'tersedia_rpl_jalur_masuk' => 'required',
+            'tersedia_reguler_jenis_kelas' => 'required',
+            'tersedia_hybrid_jenis_kelas' => 'required',
         ], [
             'fakultas_id.required' => 'Pilih salah satu fakultas',
             'nm_prodi.required' => 'Nama prodi wajib diisi',
             'jenjang.required' => 'Pilih salah satu jenjang',
             'deskripsi.required' => 'Deskripsi wajib diisi',
             'akreditasi.required' => 'Akreditasi wajib diisi',
-            'tersedia_reguler.required' => 'Pilih salah satu',
-            'tersedia_rpl.required' => 'Pilih salah satu',
+            'tersedia_reguler_jalur_masuk.required' => 'Pilih salah satu',
+            'tersedia_rpl_jalur_masuk.required' => 'Pilih salah satu',
+            'tersedia_reguler_jenis_kelas.required' => 'Pilih salah satu',
+            'tersedia_hybrid_jenis_kelas.required' => 'Pilih salah satu',
         ]);
 
         try {

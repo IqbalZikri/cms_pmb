@@ -7,8 +7,8 @@ export interface Prodi {
     nm_prodi: string;
     jenjang: string;
     akreditasi: string;
-    tersedia_reguler: boolean;
-    tersedia_rpl: boolean;
-    tersedia_kelas_reguler: boolean;
-    tersedia_hybrid: boolean;
+    tersedia_reguler_jalur_masuk: boolean;
+    tersedia_rpl_jalur_masuk: boolean;
+    tersedia_reguler_jenis_kelas: boolean;
+    tersedia_hybrid_jenis_kelas: boolean;
 }

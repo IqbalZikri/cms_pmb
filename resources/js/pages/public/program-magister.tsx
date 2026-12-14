@@ -46,9 +46,7 @@ interface Props {
 // MAIN COMPONENT
 // ======================================================
 
-export default function ProgramMagisterPage({
-    programMagister,
-}: Props) {
+export default function ProgramMagisterPage({ programMagister }: Props) {
     return (
         <MotionConfig reducedMotion="user">
             <main>
@@ -115,11 +113,11 @@ export default function ProgramMagisterPage({
                                 variants={fadeUp}
                                 className="mt-6 max-w-xl text-sm leading-7 text-white/70 md:text-xl"
                             >
-                                Kembangkan kompetensi profesional dan
-                                perdalam keilmuan melalui program pendidikan
-                                Magister (S2) Universitas Cendekia Abditama.
-                                Persiapkan dirimu menjadi tenaga ahli,
-                                akademisi, dan pemimpin masa depan.
+                                Kembangkan kompetensi profesional dan perdalam
+                                keilmuan melalui program pendidikan Magister
+                                (S2) Universitas Cendekia Abditama. Persiapkan
+                                dirimu menjadi tenaga ahli, akademisi, dan
+                                pemimpin masa depan.
                             </motion.p>
 
                             <motion.div
@@ -232,9 +230,9 @@ export default function ProgramMagisterPage({
                                     variants={fadeUp}
                                     className="mt-3 max-w-xl text-sm leading-7 text-muted-foreground md:text-xl"
                                 >
-                                    Temukan pilihan program pendidikan
-                                    Magister (S2) untuk memperdalam keilmuan
-                                    dan meningkatkan kompetensi profesional.
+                                    Temukan pilihan program pendidikan Magister
+                                    (S2) untuk memperdalam keilmuan dan
+                                    meningkatkan kompetensi profesional.
                                 </motion.p>
                             </div>
 
@@ -277,14 +275,15 @@ export default function ProgramMagisterPage({
                                         </h3>
 
                                         <p className="mt-2 text-sm text-white/80 md:text-base">
-                                            Pilihan program studi
-                                            Universitas Cendekia Abditama.
+                                            Pilihan program studi Universitas
+                                            Cendekia Abditama.
                                         </p>
                                     </div>
 
                                     <div className="flex items-center gap-3">
                                         <span className="rounded-lg border border-white/20 bg-white/10 px-4 py-2 text-sm font-semibold text-white md:text-base">
-                                            {programMagister.length} Program Studi
+                                            {programMagister.length} Program
+                                            Studi
                                         </span>
                                     </div>
                                 </motion.div>
@@ -385,18 +384,26 @@ export default function ProgramMagisterPage({
                                                             <td className="border border-border px-6 py-6 text-center text-sm text-muted-foreground md:px-8 md:py-8 md:text-lg">
                                                                 {String(
                                                                     index + 1,
-                                                                ).padStart(2, '0')}
+                                                                ).padStart(
+                                                                    2,
+                                                                    '0',
+                                                                )}
                                                             </td>
 
                                                             <td className="border border-border px-6 py-5">
                                                                 <div className="flex items-center justify-center gap-3 text-center font-semibold text-primary md:text-lg">
-                                                                    {prodi.nm_prodi}
+                                                                    {
+                                                                        prodi.nm_prodi
+                                                                    }
                                                                 </div>
                                                             </td>
 
                                                             <td className="border border-border px-6 py-5">
                                                                 <div className="flex w-full justify-center text-center text-sm font-medium text-foreground md:text-base">
-                                                                    {prodi.fakultas?.nm_fakultas ?? 'Belum tersedia'}
+                                                                    {prodi
+                                                                        .fakultas
+                                                                        ?.nm_fakultas ??
+                                                                        'Belum tersedia'}
                                                                 </div>
                                                             </td>
 
@@ -408,7 +415,7 @@ export default function ProgramMagisterPage({
                                                             </td>
 
                                                             <td className="border border-border px-5 py-5 text-center">
-                                                                {prodi.tersedia_reguler ? (
+                                                                {prodi.tersedia_reguler_jalur_masuk ? (
                                                                     <Check className="mx-auto size-7 text-emerald-600" />
                                                                 ) : (
                                                                     <X className="mx-auto size-7 text-muted-foreground/40" />
@@ -416,7 +423,7 @@ export default function ProgramMagisterPage({
                                                             </td>
 
                                                             <td className="border border-border px-5 py-5 text-center">
-                                                                {prodi.tersedia_rpl ? (
+                                                                {prodi.tersedia_rpl_jalur_masuk ? (
                                                                     <Check className="mx-auto size-7 text-emerald-600" />
                                                                 ) : (
                                                                     <X className="mx-auto size-7 text-muted-foreground/40" />
@@ -424,7 +431,7 @@ export default function ProgramMagisterPage({
                                                             </td>
 
                                                             <td className="border border-border px-5 py-5 text-center">
-                                                                {prodi.tersedia_kelas_reguler ? (
+                                                                {prodi.tersedia_reguler_jenis_kelas ? (
                                                                     <Check className="mx-auto size-7 text-emerald-600" />
                                                                 ) : (
                                                                     <X className="mx-auto size-7 text-muted-foreground/40" />
@@ -432,7 +439,7 @@ export default function ProgramMagisterPage({
                                                             </td>
 
                                                             <td className="border border-border px-5 py-5 text-center">
-                                                                {prodi.tersedia_hybrid ? (
+                                                                {prodi.tersedia_hybrid_jenis_kelas ? (
                                                                     <Check className="mx-auto size-7 text-emerald-600" />
                                                                 ) : (
                                                                     <X className="mx-auto size-7 text-muted-foreground/40" />
@@ -455,8 +462,8 @@ export default function ProgramMagisterPage({
                                 </h3>
 
                                 <p className="mt-2 text-sm text-muted-foreground">
-                                    Informasi program studi Magister (S2)
-                                    akan segera ditampilkan di halaman ini.
+                                    Informasi program studi Magister (S2) akan
+                                    segera ditampilkan di halaman ini.
                                 </p>
                             </div>
                         )}
@@ -510,15 +517,14 @@ export default function ProgramMagisterPage({
 
                                 <p className="mt-5 text-sm leading-7 text-white/70 md:text-xl">
                                     Lanjutkan perjalanan akademik dan
-                                    profesionalmu melalui pendidikan
-                                    Magister bersama Universitas Cendekia
-                                    Abditama.
+                                    profesionalmu melalui pendidikan Magister
+                                    bersama Universitas Cendekia Abditama.
                                 </p>
 
                                 <div className="mt-8 flex flex-wrap justify-center gap-3">
                                     <Link
                                         href="/panduan"
-                                        className="inline-flex items-center gap-2 rounded-md bg-[#D8B66A] px-6 py-3 text-sm md:text-lg font-bold text-[#073D20] transition-colors hover:bg-[#E9CF91]"
+                                        className="inline-flex items-center gap-2 rounded-md bg-[#D8B66A] px-6 py-3 text-sm font-bold text-[#073D20] transition-colors hover:bg-[#E9CF91] md:text-lg"
                                     >
                                         Mulai Pendaftaran
                                         <ArrowRight className="size-6" />
@@ -526,7 +532,7 @@ export default function ProgramMagisterPage({
 
                                     <Link
                                         href="/kontak"
-                                        className="inline-flex items-center rounded-md border border-white/25 px-6 py-3 text-sm md:text-lg font-semibold transition-colors hover:bg-white/10"
+                                        className="inline-flex items-center rounded-md border border-white/25 px-6 py-3 text-sm font-semibold transition-colors hover:bg-white/10 md:text-lg"
                                     >
                                         Hubungi Kami
                                     </Link>
