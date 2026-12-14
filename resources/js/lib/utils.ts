@@ -40,3 +40,8 @@ export function formatAngka(value: number | string | null | undefined): string {
         maximumFractionDigits: 2,
     }).format(angka);
 }
+
+export function capitalizeFirst(text: string) {
+    if (!text) return '';
+    return text.charAt(0).toUpperCase() + text.slice(1);
+}

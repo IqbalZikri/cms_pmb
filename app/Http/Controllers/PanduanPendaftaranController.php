@@ -4,67 +4,64 @@ namespace App\Http\Controllers;
 
 use App\Models\PanduanPendaftaran;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 use Inertia\Inertia;
 
 class PanduanPendaftaranController extends Controller
 {
     public function public()
     {
-        return Inertia::render('public/panduan');
+        $panduan = PanduanPendaftaran::latest()->first();
+
+        return Inertia::render('public/panduan', [
+            'panduan' => $panduan ? ['url' => $panduan->url] : null,
+        ]);
     }
     /**
      * Display a listing of the resource.
      */
     public function index()
     {
-        //
+        $panduan = PanduanPendaftaran::latest()->first();
+
+        return Inertia::render('admin/panduan-pendaftaran', [
+            'panduan' => $panduan ? [
+                'id' => $panduan->id,
+                'url' => $panduan->url,
+                'nama_file' => basename($panduan->file),
+                'updated_at' => $panduan->updated_at->translatedFormat('d F Y H:i'),
+            ] : null,
+        ]);
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
-    {
-        //
-    }
-
-    /**
-     * Store a newly created resource in storage.
-     */
     public function store(Request $request)
     {
-        //
+        $request->validate([
+            'file' => ['required', 'file', 'mimes:pdf', 'max:10240'], // maks 10 MB
+        ]);
+
+        $path = $request->file('file')->store('panduan-pendaftaran', 'public');
+        $panduan = PanduanPendaftaran::latest()->first();
+
+        if ($panduan) {
+            Storage::disk('public')->delete($panduan->file); // hapus file lama
+            $panduan->update(['file' => $path]);
+        } else {
+            PanduanPendaftaran::create(['file' => $path]);
+        }
+
+        return back()->with('success', 'Panduan pendaftaran berhasil disimpan.');
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(PanduanPendaftaran $panduanPendaftaran)
+    public function destroy()
     {
-        //
-    }
+        $panduan = PanduanPendaftaran::latest()->first();
 
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(PanduanPendaftaran $panduanPendaftaran)
-    {
-        //
-    }
+        if ($panduan) {
+            Storage::disk('public')->delete($panduan->file);
+            $panduan->delete();
+        }
 
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, PanduanPendaftaran $panduanPendaftaran)
-    {
-        //
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(PanduanPendaftaran $panduanPendaftaran)
-    {
-        //
+        return back()->with('success', 'Panduan pendaftaran berhasil dihapus.');
     }
 }

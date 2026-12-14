@@ -108,4 +108,10 @@ class ProdiController extends Controller
             return back()->with('error', 'Terjadi Kesalahan');
         }
     }
+
+    public function filterProdi(string $id)
+    {
+        $prodi = Prodi::where('fakultas_id', $id)->get();
+        return $prodi;
+    }
 }

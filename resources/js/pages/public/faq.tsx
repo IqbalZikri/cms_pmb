@@ -14,6 +14,7 @@ import {
     X,
 } from 'lucide-react';
 import { AnimatePresence, motion, MotionConfig } from 'motion/react';
+import { FaqItem } from '@/types/faq';
 
 const kategori = [
     { id: 'semua', label: 'Semua Pertanyaan', icon: CircleHelp },
@@ -24,137 +25,17 @@ const kategori = [
     { id: 'umum', label: 'Informasi Umum', icon: MessageCircle },
 ];
 
-const daftarFaq = [
-    {
-        id: 1,
-        kategori: 'pendaftaran',
-        pertanyaan: 'Bagaimana cara mendaftar sebagai mahasiswa baru?',
-        jawaban:
-            'Calon mahasiswa dapat memulai pendaftaran melalui halaman PMB. Ikuti petunjuk yang tersedia, lengkapi informasi diri, pilih program studi, dan ikuti tahapan pendaftaran sesuai ketentuan kampus.',
-    },
-    {
-        id: 2,
-        kategori: 'pendaftaran',
-        pertanyaan: 'Kapan pendaftaran mahasiswa baru dibuka?',
-        jawaban:
-            'Jadwal penerimaan mahasiswa baru mengikuti kalender PMB yang ditetapkan kampus. Pantau halaman informasi PMB untuk mengetahui periode pendaftaran dan pengumuman terbaru.',
-    },
-    {
-        id: 3,
-        kategori: 'pendaftaran',
-        pertanyaan: 'Apa saja persyaratan untuk mendaftar?',
-        jawaban:
-            'Persyaratan umumnya mencakup identitas diri, Kartu Keluarga, ijazah atau Surat Keterangan Lulus, pas foto, serta dokumen tambahan sesuai jalur pendaftaran yang dipilih.',
-    },
-    {
-        id: 4,
-        kategori: 'pendaftaran',
-        pertanyaan: 'Apakah pendaftaran dapat dilakukan secara online?',
-        jawaban:
-            'Informasi mengenai mekanisme pendaftaran dapat dilihat melalui halaman PMB. Silakan ikuti kanal pendaftaran resmi yang disediakan kampus.',
-    },
-    {
-        id: 5,
-        kategori: 'pendaftaran',
-        pertanyaan: 'Bagaimana jika saya salah mengisi data pendaftaran?',
-        jawaban:
-            'Jika masih tersedia fitur perubahan data, calon mahasiswa dapat memperbaikinya melalui akun pendaftaran. Apabila data sudah terkunci, silakan hubungi panitia PMB.',
-    },
-    {
-        id: 6,
-        kategori: 'akademik',
-        pertanyaan: 'Program studi apa saja yang tersedia?',
-        jawaban:
-            'Informasi mengenai program studi, profil, kurikulum, dan prospek karier dapat ditemukan pada halaman Program Studi.',
-    },
-    {
-        id: 7,
-        kategori: 'akademik',
-        pertanyaan: 'Berapa lama masa studi yang harus ditempuh?',
-        jawaban:
-            'Masa studi mengikuti ketentuan kurikulum dan jenjang pendidikan masing-masing program studi. Informasi lebih lengkap dapat diperoleh dari halaman program studi atau bagian akademik.',
-    },
-    {
-        id: 8,
-        kategori: 'akademik',
-        pertanyaan: 'Apakah tersedia kegiatan organisasi mahasiswa?',
-        jawaban:
-            'Informasi mengenai organisasi, kegiatan kemahasiswaan, dan aktivitas kampus dapat diperoleh melalui bagian kemahasiswaan.',
-    },
-    {
-        id: 9,
-        kategori: 'biaya',
-        pertanyaan: 'Berapa biaya kuliah yang harus dibayarkan?',
-        jawaban:
-            'Informasi biaya pendidikan dapat berbeda berdasarkan program studi dan ketentuan tahun akademik. Silakan kunjungi halaman Biaya Kuliah untuk melihat informasi yang tersedia.',
-    },
-    {
-        id: 10,
-        kategori: 'biaya',
-        pertanyaan: 'Apakah biaya kuliah dapat dibayarkan secara bertahap?',
-        jawaban:
-            'Ketentuan pembayaran, termasuk kemungkinan pembayaran secara bertahap, mengikuti kebijakan kampus. Silakan konfirmasi kepada bagian PMB atau administrasi keuangan.',
-    },
-    {
-        id: 11,
-        kategori: 'biaya',
-        pertanyaan: 'Apakah ada biaya tambahan selain biaya kuliah?',
-        jawaban:
-            'Komponen biaya pendidikan dapat mencakup beberapa kebutuhan akademik dan administrasi. Periksa rincian pada halaman Biaya Kuliah atau hubungi bagian PMB.',
-    },
-    {
-        id: 12,
-        kategori: 'beasiswa',
-        pertanyaan: 'Apakah kampus menyediakan program beasiswa?',
-        jawaban:
-            'Informasi mengenai peluang beasiswa dan dukungan pendidikan dapat dilihat pada halaman Beasiswa. Ketersediaan program mengikuti kebijakan dan ketentuan yang berlaku.',
-    },
-    {
-        id: 13,
-        kategori: 'beasiswa',
-        pertanyaan: 'Siapa yang dapat mengajukan beasiswa?',
-        jawaban:
-            'Calon mahasiswa dapat mengajukan beasiswa sesuai persyaratan masing-masing program. Kriteria penerima dapat mencakup prestasi akademik, nonakademik, maupun kondisi ekonomi.',
-    },
-    {
-        id: 14,
-        kategori: 'beasiswa',
-        pertanyaan: 'Bagaimana cara mengajukan beasiswa?',
-        jawaban:
-            'Pelajari jenis beasiswa yang tersedia, siapkan dokumen persyaratan, kemudian ikuti mekanisme pengajuan yang ditentukan oleh kampus.',
-    },
-    {
-        id: 15,
-        kategori: 'umum',
-        pertanyaan: 'Di mana lokasi kampus?',
-        jawaban:
-            'Informasi alamat, petunjuk lokasi, dan kontak kampus dapat ditemukan melalui halaman Kontak.',
-    },
-    {
-        id: 16,
-        kategori: 'umum',
-        pertanyaan: 'Bagaimana cara menghubungi pihak kampus?',
-        jawaban:
-            'Silakan kunjungi halaman Kontak untuk mendapatkan informasi saluran komunikasi resmi kampus dan bagian yang dapat dihubungi.',
-    },
-    {
-        id: 17,
-        kategori: 'umum',
-        pertanyaan: 'Apakah tersedia informasi kegiatan kampus?',
-        jawaban:
-            'Informasi kegiatan, berita, pengumuman, dan aktivitas kampus dapat dilihat melalui halaman Berita dan Publikasi.',
-    },
-];
-
-export default function FAQ() {
+export default function FAQ({ faqs }: { faqs: FaqItem[] }) {
     const [kategoriAktif, setKategoriAktif] = useState('semua');
     const [kataKunci, setKataKunci] = useState('');
-    const [faqAktif, setFaqAktif] = useState<number | null>(1);
+    const [faqAktif, setFaqAktif] = useState<number | null>(
+        faqs[0]?.id ?? null,
+    );
 
     const faqTersaring = useMemo(() => {
         const keyword = kataKunci.toLowerCase().trim();
 
-        return daftarFaq.filter((item) => {
+        return faqs.filter((item: any) => {
             const sesuaiKategori =
                 kategoriAktif === 'semua' || item.kategori === kategoriAktif;
 
@@ -165,12 +46,12 @@ export default function FAQ() {
 
             return sesuaiKategori && sesuaiPencarian;
         });
-    }, [kategoriAktif, kataKunci]);
+    }, [faqs, kategoriAktif, kataKunci]);
 
     const hitungKategori = (id: string) => {
-        if (id === 'semua') return daftarFaq.length;
+        if (id === 'semua') return faqs.length;
 
-        return daftarFaq.filter((item) => item.kategori === id).length;
+        return faqs.filter((item: any) => item.kategori === id).length;
     };
 
     const pilihKategori = (id: string) => {
@@ -326,7 +207,7 @@ export default function FAQ() {
                                                             : ''
                                                     }
                                                 />
-                                                <span className="flex-1 text-sm md:text-base font-semibold">
+                                                <span className="flex-1 text-sm font-semibold md:text-base">
                                                     {item.label}
                                                 </span>
                                                 <span
@@ -370,100 +251,107 @@ export default function FAQ() {
 
                                 <div className="divide-y divide-border border-y border-border">
                                     <AnimatePresence mode="popLayout">
-                                        {faqTersaring.map((item, index) => (
-                                            <motion.div
-                                                key={item.id}
-                                                layout
-                                                initial={{
-                                                    opacity: 0,
-                                                    y: 12,
-                                                }}
-                                                animate={{
-                                                    opacity: 1,
-                                                    y: 0,
-                                                }}
-                                                exit={{
-                                                    opacity: 0,
-                                                    y: -8,
-                                                }}
-                                                transition={{
-                                                    duration: 0.2,
-                                                }}
-                                                className="py-2"
-                                            >
-                                                <button
-                                                    type="button"
-                                                    onClick={() =>
-                                                        setFaqAktif(
-                                                            faqAktif === item.id
-                                                                ? null
-                                                                : item.id,
-                                                        )
-                                                    }
-                                                    className="flex w-full items-center gap-4 py-5 text-left"
-                                                    aria-expanded={
-                                                        faqAktif === item.id
-                                                    }
+                                        {faqTersaring.map(
+                                            (item: any, index: any) => (
+                                                <motion.div
+                                                    key={item.id}
+                                                    layout
+                                                    initial={{
+                                                        opacity: 0,
+                                                        y: 12,
+                                                    }}
+                                                    animate={{
+                                                        opacity: 1,
+                                                        y: 0,
+                                                    }}
+                                                    exit={{
+                                                        opacity: 0,
+                                                        y: -8,
+                                                    }}
+                                                    transition={{
+                                                        duration: 0.2,
+                                                    }}
+                                                    className="py-2"
                                                 >
-                                                    <span className="hidden text-lg font-[var(--font-display)] text-[var(--gold)] italic sm:block">
-                                                        {String(
-                                                            index + 1,
-                                                        ).padStart(2, '0')}
-                                                    </span>
-
-                                                    <span className="flex-1 text-sm leading-7 font-semibold sm:text-base md:text-xl">
-                                                        {item.pertanyaan}
-                                                    </span>
-
-                                                    <span
-                                                        className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition ${
+                                                    <button
+                                                        type="button"
+                                                        onClick={() =>
+                                                            setFaqAktif(
+                                                                faqAktif ===
+                                                                    item.id
+                                                                    ? null
+                                                                    : item.id,
+                                                            )
+                                                        }
+                                                        className="flex w-full items-center gap-4 py-5 text-left"
+                                                        aria-expanded={
                                                             faqAktif === item.id
-                                                                ? 'bg-[var(--forest)] text-white'
-                                                                : 'bg-[var(--surface)] text-[var(--forest)]'
-                                                        }`}
+                                                        }
                                                     >
-                                                        <ChevronDown
-                                                            size={18}
-                                                            className={`transition-transform duration-300 ${
+                                                        <span className="hidden text-lg font-[var(--font-display)] text-[var(--gold)] italic sm:block">
+                                                            {String(
+                                                                index + 1,
+                                                            ).padStart(2, '0')}
+                                                        </span>
+
+                                                        <span className="flex-1 text-sm leading-7 font-semibold sm:text-base md:text-xl">
+                                                            {item.pertanyaan}
+                                                        </span>
+
+                                                        <span
+                                                            className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition ${
                                                                 faqAktif ===
                                                                 item.id
-                                                                    ? 'rotate-180'
-                                                                    : ''
+                                                                    ? 'bg-[var(--forest)] text-white'
+                                                                    : 'bg-[var(--surface)] text-[var(--forest)]'
                                                             }`}
-                                                        />
-                                                    </span>
-                                                </button>
-
-                                                <AnimatePresence
-                                                    initial={false}
-                                                >
-                                                    {faqAktif === item.id && (
-                                                        <motion.div
-                                                            initial={{
-                                                                height: 0,
-                                                                opacity: 0,
-                                                            }}
-                                                            animate={{
-                                                                height: 'auto',
-                                                                opacity: 1,
-                                                            }}
-                                                            exit={{
-                                                                height: 0,
-                                                                opacity: 0,
-                                                            }}
-                                                            transition={{
-                                                                duration: 0.25,
-                                                            }}
-                                                            className="overflow-hidden"
                                                         >
-                                                            <p className="max-w-3xl pb-6 pl-0 text-sm leading-8 text-muted-foreground sm:pl-10 md:text-lg">
-                                                                {item.jawaban}
-                                                            </p>
-                                                        </motion.div>
-                                                    )}
-                                                </AnimatePresence>
-                                            </motion.div>
-                                        ))}
+                                                            <ChevronDown
+                                                                size={18}
+                                                                className={`transition-transform duration-300 ${
+                                                                    faqAktif ===
+                                                                    item.id
+                                                                        ? 'rotate-180'
+                                                                        : ''
+                                                                }`}
+                                                            />
+                                                        </span>
+                                                    </button>
+
+                                                    <AnimatePresence
+                                                        initial={false}
+                                                    >
+                                                        {faqAktif ===
+                                                            item.id && (
+                                                            <motion.div
+                                                                initial={{
+                                                                    height: 0,
+                                                                    opacity: 0,
+                                                                }}
+                                                                animate={{
+                                                                    height: 'auto',
+                                                                    opacity: 1,
+                                                                }}
+                                                                exit={{
+                                                                    height: 0,
+                                                                    opacity: 0,
+                                                                }}
+                                                                transition={{
+                                                                    duration: 0.25,
+                                                                }}
+                                                                className="overflow-hidden"
+                                                            >
+                                                                <p className="max-w-3xl pb-6 pl-0 text-sm leading-8 text-muted-foreground sm:pl-10 md:text-lg">
+                                                                    {
+                                                                        item.jawaban
+                                                                    }
+                                                                </p>
+                                                            </motion.div>
+                                                        )}
+                                                    </AnimatePresence>
+                                                </motion.div>
+                                            ),
+                                        )}
                                     </AnimatePresence>
                                 </div>
 
@@ -486,7 +374,9 @@ export default function FAQ() {
                                             onClick={() => {
                                                 setKataKunci('');
                                                 setKategoriAktif('semua');
-                                                setFaqAktif(1);
+                                                setFaqAktif(
+                                                    faqs[0]?.id ?? null,
+                                                );
                                             }}
                                             className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-[var(--forest)]"
                                         >

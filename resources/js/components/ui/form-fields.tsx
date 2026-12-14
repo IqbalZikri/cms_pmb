@@ -19,6 +19,9 @@ export interface FormFieldConfig {
     placeholder?: string;
     accept?: string; // khusus type "file", contoh: "image/*"
     small?: string;
+
+    value?: string;
+    onChange?: (value: string) => void;
 }
 
 interface FormFieldsProps {
@@ -68,7 +71,11 @@ export default function FormFields({ fields, errors, defaults = {} }: FormFields
                                     <>
                                     <Select
                                         name={item.name}
-                                        defaultValue={defaultValue}
+                                        value={item.value}
+                                        defaultValue={
+                                            item.value === undefined ? defaultValue : undefined
+                                        }
+                                        onValueChange={item.onChange}
                                         required={item.required}
                                         disabled={!hasOptions}
                                     >

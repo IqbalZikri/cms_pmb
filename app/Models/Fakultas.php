@@ -12,7 +12,7 @@ class Fakultas extends Model
         'link_web',
     ];
 
-    public function prodis()
+    public function prodi()
     {
         return $this->hasMany(Prodi::class);
     }

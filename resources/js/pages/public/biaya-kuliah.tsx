@@ -19,8 +19,8 @@ import {
 } from 'lucide-react';
 import { AnimatePresence, motion, MotionConfig } from 'motion/react';
 import kontak from '@/routes/kontak';
-import { biayaPendaftaran, komponenBiaya } from '@/types/biaya-kuliah';
-import { formatAngka } from '@/lib/utils';
+import { biayaPendaftaran, dpp, komponenBiaya } from '@/types/biaya-kuliah';
+import { capitalizeFirst, formatAngka } from '@/lib/utils';
 
 const metodePembayaran = [
     {
@@ -83,11 +83,13 @@ const reveal = {
 interface Props {
     komponenBiaya: komponenBiaya[];
     biayaPendaftaran: biayaPendaftaran[];
+    dpp: dpp[];
 }
 
 export default function BiayaKuliah({
     komponenBiaya,
     biayaPendaftaran,
+    dpp,
 }: Props) {
     const [openFaq, setOpenFaq] = useState<number | null>(0);
 
@@ -382,8 +384,6 @@ export default function BiayaKuliah({
                             </div>
 
                             {/* TABLE */}
-
-                            {/* TABLE */}
                             <div className="overflow-x-auto">
                                 {biayaPendaftaran.length > 0 ? (
                                     <table className="w-full min-w-[1000px] border-collapse text-sm">
@@ -453,31 +453,47 @@ export default function BiayaKuliah({
                                                         </td>
 
                                                         <td className="border border-border px-5 py-4 text-center font-semibold text-foreground md:text-lg">
-                                                            {item.prodi.jenjang} {item.prodi.nm_prodi}
+                                                            {item.prodi.jenjang}{' '}
+                                                            {
+                                                                item.prodi
+                                                                    .nm_prodi
+                                                            }
                                                         </td>
 
                                                         <td className="border border-border px-4 py-4 text-center text-muted-foreground md:text-lg">
-                                                            {formatAngka(item.tes)}
+                                                            {formatAngka(
+                                                                item.tes,
+                                                            )}
                                                         </td>
 
                                                         <td className="border border-border px-4 py-4 text-center text-muted-foreground md:text-lg">
-                                                            {formatAngka(item.rapor)}
+                                                            {formatAngka(
+                                                                item.rapor,
+                                                            )}
                                                         </td>
 
                                                         <td className="border border-border px-4 py-4 text-center text-muted-foreground md:text-lg">
-                                                            {formatAngka(item.beasiswa)}
+                                                            {formatAngka(
+                                                                item.beasiswa,
+                                                            )}
                                                         </td>
 
                                                         <td className="border border-border px-4 py-4 text-center text-muted-foreground md:text-lg">
-                                                            {formatAngka(item.pindahan)}
+                                                            {formatAngka(
+                                                                item.pindahan,
+                                                            )}
                                                         </td>
 
                                                         <td className="border border-border px-4 py-4 text-center text-muted-foreground md:text-lg">
-                                                            {formatAngka(item.rpl_tk)}
+                                                            {formatAngka(
+                                                                item.rpl_tk,
+                                                            )}
                                                         </td>
 
                                                         <td className="border border-border px-4 py-4 text-center text-muted-foreground md:text-lg">
-                                                            {formatAngka(item.rpl_tk)}
+                                                            {formatAngka(
+                                                                item.rpl_tk,
+                                                            )}
                                                         </td>
                                                     </tr>
                                                 ),
@@ -527,13 +543,14 @@ export default function BiayaKuliah({
                             className="mx-auto max-w-3xl text-center"
                         >
                             <h2 className="mt-5 text-3xl font-[var(--font-display)] font-semibold sm:text-4xl">
-                                INFORMASI RINCIAN BIAYA KULIAH
+                                INFORMASI RINCIAN DANA PENUNJANG PENDIDIKAN
+                                (DPP)
                             </h2>
 
                             <p className="mt-5 leading-8 text-muted-foreground md:text-xl">
-                                Berikut merupakan rincian biaya pendaftaran
-                                mahasiswa baru berdasarkan program studi dan
-                                jalur masuk yang tersedia di Universitas
+                                Berikut merupakan rincian dana penunjang
+                                pendidikan (DPP) berdasarkan program studi dan
+                                jenis kelas yang tersedia di Universitas
                                 Cendekia Abditama.
                             </p>
                         </motion.div>
@@ -561,7 +578,7 @@ export default function BiayaKuliah({
 
                                     <div>
                                         <h3 className="font-semibold md:text-2xl">
-                                            Biaya Kuliah
+                                            Dana Penunjang Pendidikan
                                         </h3>
 
                                         <p className="mt-1 text-xs text-white/60 md:text-xl">
@@ -573,24 +590,144 @@ export default function BiayaKuliah({
                             </div>
 
                             {/* TABLE */}
-                            <div className="my-[30px] overflow-x-auto">
-                                <div className="flex flex-col items-center justify-center">
-                                    <div className="flex size-14 items-center justify-center rounded-full bg-[var(--surface)]">
-                                        <BookOpen className="size-10 text-muted-foreground/50" />
+                            <div className="overflow-x-auto">
+                                {dpp.length > 0 ? (
+                                    <table className="w-full min-w-[1000px] border-collapse text-sm">
+                                        <thead>
+                                            <tr className="bg-[var(--surface)] text-foreground">
+                                                <th
+                                                    rowSpan={2}
+                                                    className="border border-border px-5 py-4 text-left font-bold md:text-lg"
+                                                >
+                                                    No.
+                                                </th>
+                                                <th
+                                                    rowSpan={2}
+                                                    className="border border-border px-5 py-4 text-center font-bold md:text-lg"
+                                                >
+                                                    Program Studi
+                                                </th>
+
+                                                <th
+                                                    colSpan={6}
+                                                    className="border border-border px-5 py-4 text-center font-bold md:text-lg"
+                                                >
+                                                    Dana Penunjang Pendidikan
+                                                    (DPP)
+                                                </th>
+                                            </tr>
+
+                                            <tr className="bg-[var(--forest)] text-white">
+                                                <th className="border border-white/10 px-4 py-4 text-center md:text-lg">
+                                                    Jenis Kelas
+                                                </th>
+
+                                                <th className="border border-white/10 px-4 py-4 text-center md:text-lg">
+                                                    SPP / Bulan
+                                                </th>
+
+                                                <th className="border border-white/10 px-4 py-4 text-center md:text-lg">
+                                                    Dana Pengembangan
+                                                </th>
+
+                                                <th className="border border-white/10 px-4 py-4 text-center md:text-lg">
+                                                    Kegiatan*
+                                                </th>
+
+                                                <th className="border border-white/10 px-4 py-4 text-center md:text-lg">
+                                                    Kebutuhan
+                                                </th>
+
+                                                <th className="border border-white/10 px-4 py-4 text-center md:text-lg">
+                                                    Total
+                                                </th>
+                                            </tr>
+                                        </thead>
+
+                                        <tbody>
+                                            {dpp.map((item, index) => {
+                                                const total =
+                                                    Number(item.spp_bulan) +
+                                                    Number(item.dana_pengembangan) +
+                                                    Number(item.kegiatan) +
+                                                    Number(item.kebutuhan);
+                                                    
+                                                return (
+                                                    <tr
+                                                        key={item.id}
+                                                        className={`transition-colors hover:bg-[var(--forest)]/5 ${
+                                                            index % 2 === 0
+                                                                ? 'bg-card'
+                                                                : 'bg-[var(--surface)]/50'
+                                                        }`}
+                                                    >
+                                                        <td className="border border-border px-5 py-4 font-semibold text-foreground md:text-lg">
+                                                            {index + 1}
+                                                        </td>
+
+                                                        <td className="border border-border px-5 py-4 text-center font-semibold text-foreground md:text-lg">
+                                                            {item.prodi.jenjang}{' '}
+                                                            {
+                                                                item.prodi
+                                                                    .nm_prodi
+                                                            }
+                                                        </td>
+
+                                                        <td className="border border-border px-4 py-4 text-center text-muted-foreground md:text-lg">
+                                                            {capitalizeFirst(item.jenis_kelas)}
+                                                        </td>
+
+                                                        <td className="border border-border px-4 py-4 text-center text-muted-foreground md:text-lg">
+                                                            {formatAngka(
+                                                                item.spp_bulan,
+                                                            )}
+                                                        </td>
+
+                                                        <td className="border border-border px-4 py-4 text-center text-muted-foreground md:text-lg">
+                                                            {formatAngka(
+                                                                item.dana_pengembangan,
+                                                            )}
+                                                        </td>
+
+                                                        <td className="border border-border px-4 py-4 text-center text-muted-foreground md:text-lg">
+                                                            {formatAngka(
+                                                                item.kegiatan,
+                                                            )}
+                                                        </td>
+
+                                                        <td className="border border-border px-4 py-4 text-center text-muted-foreground md:text-lg">
+                                                            {formatAngka(
+                                                                item.kebutuhan,
+                                                            )}
+                                                        </td>
+
+                                                        <td className="border border-border px-4 py-4 text-center text-muted-foreground md:text-lg">
+                                                            {formatAngka(total)}
+                                                        </td>
+                                                    </tr>
+                                                );
+                                            })}
+                                        </tbody>
+                                    </table>
+                                ) : (
+                                    <div className="flex flex-col items-center justify-center">
+                                        <div className="flex size-14 items-center justify-center rounded-full bg-[var(--surface)]">
+                                            <BookOpen className="size-10 text-muted-foreground/50" />
+                                        </div>
+
+                                        <h3 className="mt-4 font-semibold text-foreground md:text-xl">
+                                            Data Biaya Belum Tersedia
+                                        </h3>
+
+                                        <p className="mt-2 max-w-md text-sm leading-6 text-muted-foreground md:text-lg">
+                                            Informasi biaya pendaftaran
+                                            berdasarkan program studi dan jalur
+                                            masuk belum tersedia. Silakan
+                                            kunjungi kembali halaman ini untuk
+                                            mendapatkan informasi terbaru.
+                                        </p>
                                     </div>
-
-                                    <h3 className="mt-4 font-semibold text-foreground md:text-xl">
-                                        Data Biaya Belum Tersedia
-                                    </h3>
-
-                                    <p className="mt-2 max-w-md text-sm leading-6 text-muted-foreground md:text-lg">
-                                        Informasi biaya pendaftaran berdasarkan
-                                        program studi dan jalur masuk belum
-                                        tersedia. Silakan kunjungi kembali
-                                        halaman ini untuk mendapatkan informasi
-                                        terbaru.
-                                    </p>
-                                </div>
+                                )}
                             </div>
                         </motion.div>
                     </div>

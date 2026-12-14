@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Models\BiayaKuliah;
 use App\Models\BiayaPendaftaran;
+use App\Models\Dpp;
+use App\Models\Fakultas;
 use App\Models\KomponenBiaya;
 use App\Models\Prodi;
 use Illuminate\Http\Request;
@@ -19,11 +21,15 @@ class BiayaKuliahController extends Controller
     {
         $komponenBiaya = KomponenBiaya::latest()->paginate(10);
         $biayaPendaftaran = BiayaPendaftaran::with('prodi')->latest()->paginate(10);
-        $prodi = Prodi::select('id', 'nm_prodi', 'jenjang')->get();
+        $prodi = Prodi::select('id', 'fakultas_id', 'nm_prodi', 'jenjang')->get();
+        $dpp = Dpp::with('fakultas', 'prodi')->latest()->paginate(10);
+        $fakultas = Fakultas::with('prodi')->select('id', 'nm_fakultas')->get();
         return Inertia::render('admin/biaya_kuliah/index', [
             'komponenBiaya' => $komponenBiaya,
             'biayaPendaftaran' => $biayaPendaftaran,
             'prodi' => $prodi,
+            'dpp' => $dpp,
+            'fakultas' => $fakultas,
         ]);
     }
 
@@ -31,9 +37,11 @@ class BiayaKuliahController extends Controller
     {
         $komponenBiaya = KomponenBiaya::get();
         $biayaPendaftaran = BiayaPendaftaran::with('prodi')->get();
+        $dpp = Dpp::with('fakultas', 'prodi')->get();
         return Inertia::render('public/biaya-kuliah', [
             'komponenBiaya' => $komponenBiaya,
             'biayaPendaftaran' => $biayaPendaftaran,
+            'dpp' => $dpp,
         ]);
     }
 
@@ -81,6 +89,67 @@ class BiayaKuliahController extends Controller
             BiayaPendaftaran::create($validated);
 
             return back()->with('success', 'Berhasil menambahkan biaya pendaftaran');
+        } catch (\Throwable $th) {
+            Log::info($th->getMessage());
+            return back()->with('error', 'Terjadi Kesalahan');
+        }
+    }
+
+    public function storeDpp(Request $request)
+    {
+        $validated = $request->validate([
+            'fakultas_id' => 'required',
+            'prodi_id' => 'required',
+            'jenis_kelas' => 'required',
+            'spp_bulan' => 'required',
+            'dana_pengembangan' => 'required',
+            'kegiatan' => 'required',
+            'kebutuhan' => 'required',
+        ], [
+            'fakultas_id.required' => 'Pilih salah satu fakultas',
+            'prodi_id.required' => 'Pilih salah satu prodi',
+            'jenis_kelas.required' => 'Pilih salah satu jenis kelas',
+            'spp_bulan.required' => 'Nominal SPP / Bulan wajib diisi',
+            'dana_pengembangan.required' => 'Nominal Dana pengembangan wajib diisi',
+            'kegiatan.required' => 'Nominal kegiatan wajib diisi',
+            'kebutuhan.required' => 'Nominal kebutuhan wajib diisi',
+        ]);
+
+        try {
+            Dpp::create($validated);
+
+            return back()->with('success', 'Berhasil menambahkan DPP');
+        } catch (\Throwable $th) {
+            Log::info($th->getMessage());
+            return back()->with('error', 'Terjadi Kesalahan');
+        }
+    }
+    public function updateDpp(Request $request, string $id)
+    {
+        $validated = $request->validate([
+            'fakultas_id' => 'required',
+            'prodi_id' => 'required',
+            'jenis_kelas' => 'required',
+            'spp_bulan' => 'required',
+            'dana_pengembangan' => 'required',
+            'kegiatan' => 'required',
+            'kebutuhan' => 'required',
+        ], [
+            'fakultas_id.required' => 'Pilih salah satu fakultas',
+            'prodi_id.required' => 'Pilih salah satu prodi',
+            'jenis_kelas.required' => 'Pilih salah satu jenis kelas',
+            'spp_bulan.required' => 'Nominal SPP / Bulan wajib diisi',
+            'dana_pengembangan.required' => 'Nominal Dana pengembangan wajib diisi',
+            'kegiatan.required' => 'Nominal kegiatan wajib diisi',
+            'kebutuhan.required' => 'Nominal kebutuhan wajib diisi',
+        ]);
+
+        $dpp = Dpp::findOrFail($id);
+
+        try {
+            $dpp->update($validated);
+
+            return back()->with('success', 'Berhasil mengupdate menambahkan DPP');
         } catch (\Throwable $th) {
             Log::info($th->getMessage());
             return back()->with('error', 'Terjadi Kesalahan');
@@ -158,6 +227,19 @@ class BiayaKuliahController extends Controller
     {
         try {
             $data = BiayaPendaftaran::findOrFail($id);
+            $data->delete();
+
+            return back()->with('success', 'Berhasil menghapus biaya pendaftaran');
+        } catch (\Throwable $th) {
+            Log::info($th);
+            return back()->with('error', 'Terjadi Kesalahan');
+        }
+    }
+
+    public function destroyDpp(string $id)
+    {
+        try {
+            $data = Dpp::findOrFail($id);
             $data->delete();
 
             return back()->with('success', 'Berhasil menghapus biaya pendaftaran');

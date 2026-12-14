@@ -5,6 +5,7 @@ use App\Http\Controllers\BerandaController;
 use App\Http\Controllers\BiayaKuliahController;
 use App\Http\Controllers\BrosurController;
 use App\Http\Controllers\FakultasController;
+use App\Http\Controllers\FaqController;
 use App\Http\Controllers\JalurPendaftaranController;
 use App\Http\Controllers\KontakController;
 use App\Http\Controllers\PanduanPendaftaranController;
@@ -27,7 +28,7 @@ Route::get('/jalur-pendaftaran', [JalurPendaftaranController::class, 'public'])-
 Route::get('/biaya_kuliah', [BiayaKuliahController::class, 'public'])->name('biayaKuliah.public');
 Route::get('/beasiswa', [BeasiswaController::class, 'public'])->name('beasiswa.public');
 Route::get('/panduan', [PanduanPendaftaranController::class, 'public'])->name('panduan.public');
-Route::inertia('/faq', 'public/faq')->name('faq.public');
+Route::get('/faq', [FaqController::class, 'public'])->name('faq.public');
 Route::get('/brosur', [BrosurController::class, 'public'])->name('brosur.public');
 Route::get('/kontak', [KontakController::class, 'index'])->name('kontak.public');
 
@@ -42,6 +43,7 @@ Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
 
     Route::resource('periode-akademik', PeriodeAkademikController::class);
 
+    Route::get('filter-prodi', [ProdiController::class, 'filterProdi'])->name('prodi.filterProdi');
     Route::resource('prodi', ProdiController::class);
 
     Route::resource('jalur-pendaftaran', JalurPendaftaranController::class);
@@ -51,16 +53,23 @@ Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
     Route::get('biaya_kuliah', [BiayaKuliahController::class, 'index'])->name('biayaKuliah.index');
     Route::post('biaya_kuliah/komponen-biaya', [BiayaKuliahController::class, 'storeKomponenBiaya'])->name('biayaKuliah.storeKomponenBiaya');
     Route::post('biaya_kuliah/biaya-pendaftaran', [BiayaKuliahController::class, 'storeBiayaPendaftaran'])->name('biayaKuliah.storeBiayaPendaftaran');
+    Route::post('biaya_kuliah/dpp', [BiayaKuliahController::class, 'storeDpp'])->name('biayaKuliah.storeDpp');
+    Route::put('biaya_kuliah/dpp/{id}', [BiayaKuliahController::class, 'updateDpp'])->name('biayaKuliah.updateDpp');
     Route::put('biaya_kuliah/komponen-biaya/{id}', [BiayaKuliahController::class, 'updateKomponenBiaya'])->name('biayaKuliah.updateKomponenBiaya');
     Route::put('biaya_kuliah/biaya-pendaftaran/{id}', [BiayaKuliahController::class, 'updateBiayaPendaftaran'])->name('biayaKuliah.updateBiayaPendaftaran');
     Route::delete('biaya_kuliah/komponen-biaya/{id}', [BiayaKuliahController::class, 'destroyKomponenBiaya'])->name('biayaKuliah.destroyKomponenBiaya');
     Route::delete('biaya_kuliah/biaya-pendaftaran/{id}', [BiayaKuliahController::class, 'destroyBiayaPendaftaran'])->name('biayaKuliah.destroyBiayaPendaftaran');
+    Route::delete('biaya_kuliah/dpp/{id}', [BiayaKuliahController::class, 'destroyDpp'])->name('biayaKuliah.destroyDpp');
 
     Route::resource('beasiswa', BeasiswaController::class);
 
+    Route::resource('panduan-pendaftaran', PanduanPendaftaranController::class)->only('index','store','destroy');
     Route::resource('brosur', BrosurController::class);
 
     Route::resource('tahap-registrasi', TahapRegistrasiController::class)->only('index', 'store');
+
+    Route::resource('faq', FaqController::class)->only(['index', 'store', 'update', 'destroy']);
+    Route::patch('faq/{faq}/toggle', [FaqController::class, 'toggle'])->name('faq.toggle');
 
     Route::resource('/site-settings', SiteSettingsController::class)->only('index', 'update');
 });

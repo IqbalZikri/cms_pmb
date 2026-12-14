@@ -22,21 +22,33 @@ import {
 } from '@/components/ui/table';
 import { formatAngka } from '@/lib/utils';
 import biayaKuliah, { storeKomponenBiaya } from '@/routes/admin/biayaKuliah';
-import { biayaPendaftaran, komponenBiaya } from '@/types/biaya-kuliah';
+import { biayaPendaftaran, dpp, komponenBiaya } from '@/types/biaya-kuliah';
+import { Fakultas } from '@/types/fakultas';
 import { Prodi } from '@/types/prodi';
 import { Head, Link } from '@inertiajs/react';
+import { useState } from 'react';
 
 interface Props {
     komponenBiaya: PaginatedData<komponenBiaya>;
     biayaPendaftaran: PaginatedData<biayaPendaftaran>;
+    dpp: PaginatedData<dpp>;
     prodi: Prodi[];
+    fakultas: Fakultas[];
 }
 
 export default function Index({
     komponenBiaya,
     biayaPendaftaran,
+    dpp,
     prodi,
+    fakultas,
 }: Props) {
+    const [selectedFakultas, setSelectedFakultas] = useState('');
+    const [selectedProdi, setSelectedProdi] = useState('');
+    const filteredProdi = prodi.filter(
+        (item) => String(item.fakultas_id) === selectedFakultas,
+    );
+
     const formKomponenBiaya: FormFieldConfig[] = [
         {
             label: 'Nama Komponen',
@@ -100,16 +112,94 @@ export default function Index({
         },
     ];
 
+    const jenisKelas = [
+        {
+            key: 'reguler',
+            label: 'Reguler',
+        },
+        {
+            key: 'hybrid',
+            label: 'Hybrid',
+        },
+        {
+            key: 'rpl',
+            label: 'Rpl',
+        },
+    ];
+
+    const formDpp: FormFieldConfig[] = [
+        {
+            label: 'Fakultas',
+            name: 'fakultas_id',
+            type: 'select',
+            value: selectedFakultas,
+            options: fakultas.map((item) => ({
+                label: item.nm_fakultas,
+                value: String(item.id),
+            })),
+            onChange: (value) => {
+                setSelectedFakultas(value);
+                setSelectedProdi('');
+            },
+        },
+        {
+            label: 'Prodi',
+            name: 'prodi_id',
+            type: 'select',
+            value: selectedProdi,
+            options: filteredProdi.map((item) => ({
+                label: `${item.jenjang} ${item.nm_prodi}`,
+                value: String(item.id),
+            })),
+            onChange: setSelectedProdi,
+            placeholder: 'Pilih Program Studi',
+        },
+        {
+            label: 'Jenis Kelas',
+            name: 'jenis_kelas',
+            type: 'select',
+            options: jenisKelas.map((item) => ({
+                label: item.label,
+                value: item.key,
+            })),
+            placeholder: 'Jenis Kelas',
+        },
+        {
+            label: 'SPP / Bulan',
+            name: 'spp_bulan',
+            type: 'number',
+            placeholder: 'SPP / Bulan',
+        },
+        {
+            label: 'Dana Pengembangan',
+            name: 'dana_pengembangan',
+            type: 'number',
+            placeholder: 'Dana Pengembangan',
+        },
+        {
+            label: 'Kegiatan',
+            name: 'kegiatan',
+            type: 'number',
+            placeholder: 'Kegiatan',
+        },
+        {
+            label: 'Kebutuhan',
+            name: 'kebutuhan',
+            type: 'number',
+            placeholder: 'Kebutuhan',
+        },
+    ];
+
     return (
         <>
             <Head title="Biaya Kuliah" />
             <div className="flex h-full flex-1 flex-col gap-4 overflow-x-auto rounded-xl p-4">
-                <div className="flex justify-between flex-wrap">
+                <div className="flex flex-wrap justify-between">
                     <Heading
                         title="Biaya Kuliah"
                         description="Biaya kuliah masing-masing program studi"
                     />
-                    <div className="flex gap-2 flex-wrap">
+                    <div className="flex flex-wrap gap-2">
                         <DialogCreate
                             title="Tambah Komponen Biaya"
                             form={formKomponenBiaya}
@@ -121,6 +211,12 @@ export default function Index({
                             form={formBiayaPendaftaran}
                             actionUrl={biayaKuliah.storeBiayaPendaftaran().url}
                             deskripsi="Biaya Pendaftaran"
+                        />
+                        <DialogCreate
+                            title="Dana Penunjang Pendidikan"
+                            form={formDpp}
+                            actionUrl={biayaKuliah.storeDpp().url}
+                            deskripsi="Dana Penunjang Pendidikan"
                         />
                     </div>
                 </div>
@@ -232,7 +328,7 @@ export default function Index({
                                 {biayaPendaftaran.data.length === 0 ? (
                                     <TableRow>
                                         <TableCell
-                                            colSpan={8}
+                                            colSpan={9}
                                             className="text-center"
                                         >
                                             Biaya pendaftaran belum ditambahkan.
@@ -303,6 +399,153 @@ export default function Index({
                                                 </TableRow>
                                             ),
                                         )}
+                                    </>
+                                )}
+                            </TableBody>
+                        </Table>
+                    </CardContent>
+                </Card>
+
+                <Card>
+                    <CardHeader>
+                        <CardTitle>Dana Penunjang Pendidikan (DPP)</CardTitle>
+                        <CardDescription>Data DPP</CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                        <Table>
+                            <TableHeader>
+                                <TableRow>
+                                    <TableHead>No.</TableHead>
+                                    <TableHead>Program Studi</TableHead>
+                                    <TableHead>Jenis Kelas</TableHead>
+                                    <TableHead>SPP / Bulan</TableHead>
+                                    <TableHead>Dana Pengembangan</TableHead>
+                                    <TableHead>Kegiatan</TableHead>
+                                    <TableHead>Kebutuhan</TableHead>
+                                    <TableHead>Total</TableHead>
+                                    <TableHead>Aksi</TableHead>
+                                </TableRow>
+                            </TableHeader>
+                            <TableBody>
+                                {dpp.data.length === 0 ? (
+                                    <TableRow>
+                                        <TableCell
+                                            colSpan={8}
+                                            className="text-center"
+                                        >
+                                            Belum ada data DPP.
+                                        </TableCell>
+                                    </TableRow>
+                                ) : (
+                                    <>
+                                        {fakultas.map((item) => (
+                                            <>
+                                                <TableRow key={item.id}>
+                                                    <TableCell
+                                                        colSpan={9}
+                                                        className="text-center bg-green-500"
+                                                    >
+                                                        {item.nm_fakultas}
+                                                    </TableCell>
+                                                </TableRow>
+                                                {dpp.data
+                                                    .filter(
+                                                        (itemDpp) =>
+                                                            itemDpp.fakultas_id ===
+                                                            item.id,
+                                                    )
+                                                    .map((itemDpp, index) => {
+                                                        const total =
+                                                            Number(
+                                                                itemDpp.spp_bulan,
+                                                            ) +
+                                                            Number(
+                                                                itemDpp.dana_pengembangan,
+                                                            ) +
+                                                            Number(
+                                                                itemDpp.kegiatan,
+                                                            ) +
+                                                            Number(
+                                                                itemDpp.kebutuhan,
+                                                            );
+
+                                                        return (
+                                                            <TableRow
+                                                                key={itemDpp.id}
+                                                            >
+                                                                <TableCell>
+                                                                    {index + 1}
+                                                                </TableCell>
+                                                                <TableCell>
+                                                                    {
+                                                                        itemDpp
+                                                                            .prodi
+                                                                            .nm_prodi
+                                                                    }
+                                                                </TableCell>
+                                                                <TableCell>
+                                                                    {
+                                                                        itemDpp.jenis_kelas
+                                                                    }
+                                                                </TableCell>
+                                                                <TableCell>
+                                                                    {formatAngka(
+                                                                        itemDpp.spp_bulan,
+                                                                    )}
+                                                                </TableCell>
+                                                                <TableCell>
+                                                                    {formatAngka(
+                                                                        itemDpp.dana_pengembangan,
+                                                                    )}
+                                                                </TableCell>
+                                                                <TableCell>
+                                                                    {formatAngka(
+                                                                        itemDpp.kegiatan,
+                                                                    )}
+                                                                </TableCell>
+                                                                <TableCell>
+                                                                    {formatAngka(
+                                                                        itemDpp.kebutuhan,
+                                                                    )}
+                                                                </TableCell>
+                                                                <TableCell>
+                                                                    {formatAngka(
+                                                                        total,
+                                                                    )}
+                                                                </TableCell>
+                                                                <TableCell>
+                                                                    <div className="flex flex-wrap gap-3">
+                                                                        <DialogEdit
+                                                                            form={
+                                                                                formDpp
+                                                                            }
+                                                                            title="Dana Penunjang Pendidikan"
+                                                                            initialData={
+                                                                                itemDpp
+                                                                            }
+                                                                            actionUrl={
+                                                                                biayaKuliah.updateDpp(
+                                                                                    itemDpp.id,
+                                                                                )
+                                                                                    .url
+                                                                            }
+                                                                        />
+                                                                        <DialogDelete
+                                                                            title="Dana Penunjang Pendidikan"
+                                                                            actionUrl={
+                                                                                biayaKuliah.destroyDpp(
+                                                                                    itemDpp.id,
+                                                                                )
+                                                                                    .url
+                                                                            }
+                                                                        />
+                                                                    </div>
+                                                                </TableCell>
+                                                            </TableRow>
+                                                        );
+                                                    })}
+                                            </>
+                                        ))}
                                     </>
                                 )}
                             </TableBody>

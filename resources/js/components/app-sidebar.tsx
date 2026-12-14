@@ -4,6 +4,7 @@ import {
     Bookmark,
     BookOpen,
     CalendarRange,
+    CircleHelp,
     ClipboardList,
     Cog,
     FileText,
@@ -11,6 +12,7 @@ import {
     LayoutGrid,
     ListCheck,
     Newspaper,
+    NotebookText,
     Timer,
     University,
     WalletCards,
@@ -41,6 +43,8 @@ import programAkademik from '@/routes/admin/program-akademik';
 import periodeAkademik from '@/routes/admin/periode-akademik';
 import biayaKuliah from '@/routes/admin/biayaKuliah';
 import waktuPendaftaran from '@/routes/admin/waktu-pendaftaran';
+import faq from '@/routes/admin/faq';
+import panduanPendaftaran from '@/routes/admin/panduan-pendaftaran';
 
 const mainNavItems: NavItem[] = [
     {
@@ -97,6 +101,16 @@ const mainNavItems: NavItem[] = [
         title: 'Brosur',
         href: brosur(),
         icon: FileText,
+    },
+    {
+        title: 'Panduan Pendaftaran',
+        href: panduanPendaftaran.index(),
+        icon: NotebookText,
+    },
+    {
+        title: 'FAQ',
+        href: faq.index(),
+        icon: CircleHelp,
     },
 ];
 
