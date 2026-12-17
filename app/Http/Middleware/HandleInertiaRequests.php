@@ -63,6 +63,9 @@ class HandleInertiaRequests extends Middleware
                     'twitter' => $s['twitter_url'] ?? null,
                     'tiktok' => $s['tiktok_url'] ?? null,
                     'daftar_url' => $s['daftar_url'] ?? null,
+                    'gambar_banner_1' => $s['gambar_banner_1'] ?? null,
+                    'gambar_banner_2' => $s['gambar_banner_2'] ?? null,
+                    'gambar_banner_3' => $s['gambar_banner_3'] ?? null,
                 ];
             }),
             'periodeAkademik' => fn() => [

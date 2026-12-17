@@ -25,6 +25,9 @@ class SiteSettingSeeder extends Seeder
             ['setting_key' => 'alamat', 'setting_value' => 'Komplek Islamic Village, Jl. Islamic Raya No. 1, Kelurahan/Kecamatan Kelapa Dua, Kabupaten Tangerang, Banten 1581'],
             ['setting_key' => 'whatsapp_number', 'setting_value' => '6285810279040'],
             ['setting_key' => 'daftar_url', 'setting_value' => 'https://uca.ecampuz.com/eadmisi/'],
+            ['setting_key' => 'gambar_banner_1', 'setting_value' => '-'],
+            ['setting_key' => 'gambar_banner_2', 'setting_value' => '-'],
+            ['setting_key' => 'gambar_banner_3', 'setting_value' => '-'],
         ];
 
         foreach ($settings as $setting) {

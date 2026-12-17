@@ -10,6 +10,9 @@ export interface SiteData {
     twitter: string | null;
     tiktok: string | null;
     daftar_url: string | null;
+    gambar_banner_1: string;
+    gambar_banner_2: string | null;
+    gambar_banner_3: string | null;
 }
 
 export interface PeriodeAkademikAktif {

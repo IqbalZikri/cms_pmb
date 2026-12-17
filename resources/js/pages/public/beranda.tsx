@@ -44,7 +44,7 @@ interface Props {
     waktuPendaftaran: WaktuPendaftaran[];
 }
 
-const slides = ['/hero/hero1.jpeg', '/hero/hero2.jpeg', '/hero/hero3.jpeg'];
+// const slides = ['/hero/hero1.jpeg', '/hero/hero2.jpeg', '/hero/hero3.jpeg'];
 
 const faq = [
     {
@@ -397,11 +397,17 @@ export default function Beranda({
         (item) => item.nm_jalur_pendaftaran !== 'RPL-PK (Perolehan Kredit)',
     );
 
+    console.log(site);
+    
+
     const [index, setIndex] = useState(0);
     const [direction, setDirection] = useState(1);
 
     const [videoReady, setVideoReady] = useState(false);
     const reduceMotion = useReducedMotion();
+    const slides = [
+        `${site.gambar_banner_1}`, `${site.gambar_banner_2}`, `${site.gambar_banner_3}`
+    ]
 
     const next = useCallback(
         () => setIndex((i) => (i + 1) % slides.length),
@@ -447,7 +453,7 @@ export default function Beranda({
                 <section className="relative isolate flex min-h-[calc(100dvh-4rem)] w-full items-center overflow-hidden bg-[#07381a] text-white">
                     {/* Gambar cadangan (tampil saat video loading / reduce motion) */}
                     <img
-                        src={slides[0]}
+                        src={site.gambar_banner_1}
                         alt=""
                         aria-hidden="true"
                         className="absolute inset-0 h-full w-full object-cover"
@@ -457,7 +463,7 @@ export default function Beranda({
                     {!reduceMotion && (
                         <video
                             src={VIDEO_SRC}
-                            poster={slides[0]}
+                            poster={VIDEO_SRC}
                             autoPlay
                             muted
                             loop
@@ -550,7 +556,7 @@ export default function Beranda({
                                         onDragEnd={onDragEnd}
                                     >
                                         <a
-                                            href="https://uca.ecampuz.com/eadmisi/"
+                                            href={site.daftar_url ?? '#'}
                                             target="__blank"
                                         >
                                             <img
@@ -670,7 +676,7 @@ export default function Beranda({
 
                         <section className="px-4 py-10 sm:px-6 md:px-10 lg:px-16 lg:py-20">
                             <div className="">
-                                <div className="justify-items-center gap-6 flex flex-wrap items-center justify-center mx-auto lg:gap-8">
+                                <div className="mx-auto flex flex-wrap items-center justify-center justify-items-center gap-6 lg:gap-8">
                                     {jalurDitampilkan.map((item, index) => (
                                         <motion.div
                                             key={item.id}

@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Controllers\Controller;
 use App\Models\SiteSettings;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
 use Inertia\Inertia;
 use Storage;
 
@@ -36,24 +37,41 @@ class SiteSettingsController extends Controller
             'email' => ['nullable', 'email'],
             'alamat' => ['nullable', 'string'],
             'whatsapp_number' => ['nullable', 'string', 'max:20'],
-            'daftar_url' => ['nullable', 'string', 'max:20'],
+            'daftar_url' => ['nullable', 'string', 'max:255'],
+            'gambar_banner_1' => ['nullable', 'image', 'max:2048'],
+            'gambar_banner_2' => ['nullable', 'image', 'max:2048'],
+            'gambar_banner_3' => ['nullable', 'image', 'max:2048'],
         ]);
 
-        if ($request->hasFile('logo_url')) {
-            $path = $request->file('logo_url')->store('site', 'public');
-            $validated['logo_url'] = Storage::url($path);
-        } else {
-            unset($validated['logo_url']); // jangan timpa logo lama dengan null
-        }
+        $image = [
+            'logo_url',
+            'gambar_banner_1',
+            'gambar_banner_2',
+            'gambar_banner_3'
+        ];
 
-        foreach ($validated as $key => $value) {
-            SiteSettings::updateOrCreate(
-                ['setting_key' => $key],
-                ['setting_value' => $value]
-            );
-        }
+        try {
+            foreach ($image as $item) {
+                if ($request->hasFile($item)) {
+                    $path = $request->file($item)->store('site', 'public');
+                    $validated[$item] = Storage::url($path);
+                } else {
+                    unset($validated[$item]); // jangan timpa logo lama dengan null
+                }
+            }
 
-        return back()->with('success', 'Pengaturan berhasil disimpan.');
+            foreach ($validated as $key => $value) {
+                SiteSettings::updateOrCreate(
+                    ['setting_key' => $key],
+                    ['setting_value' => $value]
+                );
+            }
+
+            return back()->with('success', 'Pengaturan berhasil disimpan.');
+        } catch (\Throwable $th) {
+            Log::info($th->getMessage());
+            return back()->with('error', 'Terjadi Kesalahan');
+        }
     }
 
 }

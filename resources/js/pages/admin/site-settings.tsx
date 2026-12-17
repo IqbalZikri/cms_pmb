@@ -22,6 +22,7 @@ interface Props {
 
 type TextKey =
     | 'nama_website'
+    | 'deskripsi_website'
     | 'facebook_url'
     | 'instagram_url'
     | 'twitter_url'
@@ -31,8 +32,36 @@ type TextKey =
     | 'whatsapp_number'
     | 'daftar_url';
 
+type ImageKey =
+    'logo_url' | 'gambar_banner_1' | 'gambar_banner_2' | 'gambar_banner_3';
+
+const bannerKeys = [
+    'gambar_banner_1',
+    'gambar_banner_2',
+    'gambar_banner_3',
+] as const;
+
 export default function SiteSettingsPage({ site_setting: s }: Props) {
-    const [preview, setPreview] = useState<string | null>(s.logo_url ?? null);
+    const [previews, setPreviews] = useState<Record<ImageKey, string | null>>({
+        logo_url: s.logo_url ?? null,
+        gambar_banner_1: s.gambar_banner_1 ?? null,
+        gambar_banner_2: s.gambar_banner_2 ?? null,
+        gambar_banner_3: s.gambar_banner_3 ?? null,
+    });
+
+    const handleImageChange =
+        (key: ImageKey) => (e: React.ChangeEvent<HTMLInputElement>) => {
+            const file = e.target.files?.[0] ?? null;
+            setData(key, file);
+
+            const old = previews[key];
+            if (old?.startsWith('blob:')) URL.revokeObjectURL(old);
+
+            setPreviews((prev) => ({
+                ...prev,
+                [key]: file ? URL.createObjectURL(file) : (s[key] ?? null),
+            }));
+        };
 
     const { data, setData, post, processing, errors } = useForm({
         _method: 'put', // method spoofing: route tetap PUT
@@ -47,6 +76,9 @@ export default function SiteSettingsPage({ site_setting: s }: Props) {
         alamat: s.alamat ?? '',
         whatsapp_number: s.whatsapp_number ?? '',
         daftar_url: s.daftar_url ?? '',
+        gambar_banner_1: null as File | null,
+        gambar_banner_2: null as File | null,
+        gambar_banner_3: null as File | null,
     });
 
     // helper supaya tidak menulis value/onChange berulang
@@ -59,14 +91,6 @@ export default function SiteSettingsPage({ site_setting: s }: Props) {
         ) => setData(key, e.target.value),
         'aria-invalid': !!errors[key],
     });
-
-    const handleLogoChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-        const file = e.target.files?.[0] ?? null;
-        setData('logo_url', file);
-
-        if (preview?.startsWith('blob:')) URL.revokeObjectURL(preview);
-        setPreview(file ? URL.createObjectURL(file) : (s.logo_url ?? null));
-    };
 
     const submit: FormEventHandler = (e) => {
         e.preventDefault();
@@ -98,6 +122,9 @@ export default function SiteSettingsPage({ site_setting: s }: Props) {
                                 Kontak & Alamat
                             </TabsTrigger>
                             <TabsTrigger value="daftar">Daftar URL</TabsTrigger>
+                            <TabsTrigger value="gambar_banner">
+                                Gambar Banner
+                            </TabsTrigger>
                         </TabsList>
 
                         <TabsContent value="informasi">
@@ -125,12 +152,26 @@ export default function SiteSettingsPage({ site_setting: s }: Props) {
                                             )}
                                         </Field>
                                         <Field>
+                                            <FieldLabel htmlFor="deskripsi_website">
+                                                Deskripsi Website
+                                            </FieldLabel>
+                                            <Textarea
+                                                {...bind('deskripsi_website')}
+                                                placeholder="Deskripsi website"
+                                            />
+                                            {errors.deskripsi_website && (
+                                                <p className="text-sm text-destructive">
+                                                    {errors.deskripsi_website}
+                                                </p>
+                                            )}
+                                        </Field>
+                                        <Field>
                                             <FieldLabel htmlFor="logo_url">
                                                 Logo Website
                                             </FieldLabel>
-                                            {preview && (
+                                            {previews.logo_url && (
                                                 <img
-                                                    src={preview}
+                                                    src={previews.logo_url}
                                                     alt="Logo"
                                                     className="h-16 w-16 object-contain"
                                                 />
@@ -139,7 +180,9 @@ export default function SiteSettingsPage({ site_setting: s }: Props) {
                                                 id="logo_url"
                                                 type="file"
                                                 accept="image/*"
-                                                onChange={handleLogoChange}
+                                                onChange={handleImageChange(
+                                                    'logo_url',
+                                                )}
                                             />
                                             {errors.logo_url && (
                                                 <p className="text-sm text-destructive">
@@ -270,7 +313,60 @@ export default function SiteSettingsPage({ site_setting: s }: Props) {
                                 </CardContent>
                             </Card>
                         </TabsContent>
+
+                        <TabsContent value="gambar_banner">
+                            <Card>
+                                <CardHeader>
+                                    <CardTitle>Gambar Banner</CardTitle>
+                                    <CardDescription>
+                                        Gambar Banner untuk di beranda
+                                    </CardDescription>
+                                </CardHeader>
+                                <CardContent>
+                                    <FieldGroup>
+                                        {bannerKeys.map((key, i) => (
+                                            <Field key={key}>
+                                                <FieldLabel htmlFor={key}>
+                                                    Gambar Banner {i + 1}
+                                                </FieldLabel>
+                                                {previews[key] && (
+                                                    <img
+                                                        src={previews[key]!}
+                                                        alt={key}
+                                                        className="h-24 w-auto rounded object-contain"
+                                                    />
+                                                )}
+                                                <Input
+                                                    id={key}
+                                                    type="file"
+                                                    accept="image/*"
+                                                    onChange={handleImageChange(
+                                                        key,
+                                                    )}
+                                                />
+                                                {errors[key] && (
+                                                    <p className="text-sm text-destructive">
+                                                        {errors[key]}
+                                                    </p>
+                                                )}
+                                            </Field>
+                                        ))}
+                                    </FieldGroup>
+                                </CardContent>
+                            </Card>
+                        </TabsContent>
                     </Tabs>
+
+                    {Object.keys(errors).length > 0 && (
+                        <div className="rounded-md border border-destructive p-3 text-sm text-destructive">
+                            <p className="font-medium">Data belum tersimpan:</p>
+                            <ul className="list-disc pl-5">
+                                {Object.entries(errors).map(([key, msg]) => (
+                                    <li key={key}>{msg}</li>
+                                ))}
+                            </ul>
+                        </div>
+                    )}
 
                     <Button type="submit" disabled={processing}>
                         {processing ? 'Menyimpan...' : 'Simpan Perubahan'}
