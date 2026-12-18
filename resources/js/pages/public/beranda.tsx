@@ -34,6 +34,7 @@ import JadwalPendaftaran from '@/components/jadwal-pendaftaran';
 import { WaktuPendaftaran } from '@/types/waktu-pendaftaran';
 import { ProgramBeasiswa } from '@/types/program-beasiswa';
 import JalurPendaftaranController from '@/actions/App/Http/Controllers/JalurPendaftaranController';
+import PopupPromo from '@/components/popup-promo';
 
 interface Props {
     fakultas: Fakultas[];
@@ -398,7 +399,6 @@ export default function Beranda({
     );
 
     console.log(site);
-    
 
     const [index, setIndex] = useState(0);
     const [direction, setDirection] = useState(1);
@@ -406,8 +406,10 @@ export default function Beranda({
     const [videoReady, setVideoReady] = useState(false);
     const reduceMotion = useReducedMotion();
     const slides = [
-        `${site.gambar_banner_1}`, `${site.gambar_banner_2}`, `${site.gambar_banner_3}`
-    ]
+        `${site.gambar_banner_1}`,
+        `${site.gambar_banner_2}`,
+        `${site.gambar_banner_3}`,
+    ];
 
     const next = useCallback(
         () => setIndex((i) => (i + 1) % slides.length),
@@ -449,6 +451,12 @@ export default function Beranda({
             <Head title="Penerimaan Mahasiswa Baru" />
 
             <PageBackground>
+                <PopupPromo
+                    aktif={site.popup_aktif}
+                    gambar={site.popup_gambar}
+                    judul={site.popup_judul}
+                    link={site.popup_link}
+                />
                 {/* ============ HERO / JUMBOTRON ============ */}
                 <section className="relative isolate flex min-h-[calc(100dvh-4rem)] w-full items-center overflow-hidden bg-[#07381a] text-white">
                     {/* Gambar cadangan (tampil saat video loading / reduce motion) */}

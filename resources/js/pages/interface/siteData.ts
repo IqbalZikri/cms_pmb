@@ -13,6 +13,10 @@ export interface SiteData {
     gambar_banner_1: string;
     gambar_banner_2: string | null;
     gambar_banner_3: string | null;
+    popup_aktif?: string | null;
+    popup_judul?: string | null;
+    popup_link?: string | null;
+    popup_gambar?: string | null;
 }
 
 export interface PeriodeAkademikAktif {

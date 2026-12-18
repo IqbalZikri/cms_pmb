@@ -30,10 +30,16 @@ type TextKey =
     | 'email'
     | 'alamat'
     | 'whatsapp_number'
-    | 'daftar_url';
+    | 'daftar_url'
+    | 'popup_judul'
+    | 'popup_link';
 
 type ImageKey =
-    'logo_url' | 'gambar_banner_1' | 'gambar_banner_2' | 'gambar_banner_3';
+    | 'logo_url'
+    | 'gambar_banner_1'
+    | 'gambar_banner_2'
+    | 'gambar_banner_3'
+    | 'popup_gambar';
 
 const bannerKeys = [
     'gambar_banner_1',
@@ -47,6 +53,7 @@ export default function SiteSettingsPage({ site_setting: s }: Props) {
         gambar_banner_1: s.gambar_banner_1 ?? null,
         gambar_banner_2: s.gambar_banner_2 ?? null,
         gambar_banner_3: s.gambar_banner_3 ?? null,
+        popup_gambar: s.popup_gambar ?? null,
     });
 
     const handleImageChange =
@@ -79,6 +86,10 @@ export default function SiteSettingsPage({ site_setting: s }: Props) {
         gambar_banner_1: null as File | null,
         gambar_banner_2: null as File | null,
         gambar_banner_3: null as File | null,
+        popup_aktif: s.popup_aktif === '1' ? '1' : '0',
+        popup_judul: s.popup_judul ?? '',
+        popup_link: s.popup_link ?? '',
+        popup_gambar: null as File | null,
     });
 
     // helper supaya tidak menulis value/onChange berulang
@@ -125,6 +136,7 @@ export default function SiteSettingsPage({ site_setting: s }: Props) {
                             <TabsTrigger value="gambar_banner">
                                 Gambar Banner
                             </TabsTrigger>
+                            <TabsTrigger value="popup">Popup</TabsTrigger>
                         </TabsList>
 
                         <TabsContent value="informasi">
@@ -351,6 +363,95 @@ export default function SiteSettingsPage({ site_setting: s }: Props) {
                                                 )}
                                             </Field>
                                         ))}
+                                    </FieldGroup>
+                                </CardContent>
+                            </Card>
+                        </TabsContent>
+
+                        <TabsContent value="popup">
+                            <Card>
+                                <CardHeader>
+                                    <CardTitle>Popup Beranda</CardTitle>
+                                    <CardDescription>
+                                        Gambar pengumuman yang muncul saat
+                                        pengunjung membuka beranda
+                                    </CardDescription>
+                                </CardHeader>
+                                <CardContent>
+                                    <FieldGroup>
+                                        <Field>
+                                            <label className="flex items-center gap-2 text-sm font-medium">
+                                                <input
+                                                    type="checkbox"
+                                                    checked={
+                                                        data.popup_aktif === '1'
+                                                    }
+                                                    onChange={(e) =>
+                                                        setData(
+                                                            'popup_aktif',
+                                                            e.target.checked
+                                                                ? '1'
+                                                                : '0',
+                                                        )
+                                                    }
+                                                    className="h-4 w-4"
+                                                />
+                                                Tampilkan popup di beranda
+                                            </label>
+                                        </Field>
+                                        <Field>
+                                            <FieldLabel htmlFor="popup_judul">
+                                                Judul (untuk aksesibilitas)
+                                            </FieldLabel>
+                                            <Input
+                                                {...bind('popup_judul')}
+                                                placeholder="Pengumuman PMB 2026"
+                                            />
+                                            {errors.popup_judul && (
+                                                <p className="text-sm text-destructive">
+                                                    {errors.popup_judul}
+                                                </p>
+                                            )}
+                                        </Field>
+                                        <Field>
+                                            <FieldLabel htmlFor="popup_link">
+                                                Link tujuan (opsional)
+                                            </FieldLabel>
+                                            <Input
+                                                {...bind('popup_link')}
+                                                placeholder="https://..."
+                                            />
+                                            {errors.popup_link && (
+                                                <p className="text-sm text-destructive">
+                                                    {errors.popup_link}
+                                                </p>
+                                            )}
+                                        </Field>
+                                        <Field>
+                                            <FieldLabel htmlFor="popup_gambar">
+                                                Gambar Popup
+                                            </FieldLabel>
+                                            {previews.popup_gambar && (
+                                                <img
+                                                    src={previews.popup_gambar}
+                                                    alt="Popup"
+                                                    className="h-40 w-auto rounded object-contain"
+                                                />
+                                            )}
+                                            <Input
+                                                id="popup_gambar"
+                                                type="file"
+                                                accept="image/*"
+                                                onChange={handleImageChange(
+                                                    'popup_gambar',
+                                                )}
+                                            />
+                                            {errors.popup_gambar && (
+                                                <p className="text-sm text-destructive">
+                                                    {errors.popup_gambar}
+                                                </p>
+                                            )}
+                                        </Field>
                                     </FieldGroup>
                                 </CardContent>
                             </Card>

@@ -66,6 +66,10 @@ class HandleInertiaRequests extends Middleware
                     'gambar_banner_1' => $s['gambar_banner_1'] ?? null,
                     'gambar_banner_2' => $s['gambar_banner_2'] ?? null,
                     'gambar_banner_3' => $s['gambar_banner_3'] ?? null,
+                    'popup_aktif' => $s['popup_aktif'] ?? null,
+                    'popup_judul' => $s['popup_judul'] ?? null,
+                    'popup_link' => $s['popup_link'] ?? null,
+                    'popup_gambar' => $s['popup_gambar'] ?? null,
                 ];
             }),
             'periodeAkademik' => fn() => [

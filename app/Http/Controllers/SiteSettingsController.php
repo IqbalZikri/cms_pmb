@@ -41,13 +41,18 @@ class SiteSettingsController extends Controller
             'gambar_banner_1' => ['nullable', 'image', 'max:2048'],
             'gambar_banner_2' => ['nullable', 'image', 'max:2048'],
             'gambar_banner_3' => ['nullable', 'image', 'max:2048'],
+            'popup_aktif' => ['nullable', 'in:0,1'],
+            'popup_judul' => ['nullable', 'string', 'max:255'],
+            'popup_link' => ['nullable', 'url', 'max:255'],
+            'popup_gambar' => ['nullable', 'image', 'max:2048'],
         ]);
 
         $image = [
             'logo_url',
             'gambar_banner_1',
             'gambar_banner_2',
-            'gambar_banner_3'
+            'gambar_banner_3',
+            'popup_gambar',
         ];
 
         try {
