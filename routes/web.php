@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\KategoriBeasiswaController;
 use App\Http\Controllers\ProgramBeasiswaController;
 use App\Http\Controllers\BeasiswaController;
@@ -16,6 +17,7 @@ use App\Http\Controllers\ProdiController;
 use App\Http\Controllers\ProgramAkademikController;
 use App\Http\Controllers\SiteSettingsController;
 use App\Http\Controllers\TahapRegistrasiController;
+use App\Http\Controllers\TrackingController;
 use App\Http\Controllers\WaktuPendaftaranController;
 use Illuminate\Support\Facades\Route;
 
@@ -33,9 +35,11 @@ Route::get('/panduan', [PanduanPendaftaranController::class, 'public'])->name('p
 Route::get('/faq', [FaqController::class, 'public'])->name('faq.public');
 Route::get('/brosur', [BrosurController::class, 'public'])->name('brosur.public');
 Route::get('/kontak', [KontakController::class, 'index'])->name('kontak.public');
+Route::post('/track/pageview', [TrackingController::class, 'pageview'])->middleware('throttle:120,1');
+Route::post('/track/click', [TrackingController::class, 'click'])->middleware('throttle:120,1');
 
 Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
-    Route::inertia('dashboard', 'admin/dashboard')->name('dashboard');
+    Route::get('dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
     Route::resource('program-akademik', ProgramAkademikController::class)->only('index', 'store', 'update', 'destroy');
 

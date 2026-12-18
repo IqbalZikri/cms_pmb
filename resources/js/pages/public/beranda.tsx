@@ -543,6 +543,7 @@ export default function Beranda({
                                     initial={false}
                                     custom={direction}
                                 >
+                                    {slide.length >= 1 ? (
                                     <motion.div
                                         key={index}
                                         custom={direction}
@@ -575,6 +576,7 @@ export default function Beranda({
                                             />
                                         </a>
                                     </motion.div>
+                                    ) : ('')}
                                 </AnimatePresence>
                             </div>
                         </motion.div>
