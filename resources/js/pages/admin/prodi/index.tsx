@@ -109,6 +109,26 @@ export default function Index({ prodi, fakultas }: Props) {
                 { label: 'Tidak Tersedia', value: '0' },
             ],
         },
+        {
+            label: 'Tersedia Jenis Kelas Reguler',
+            name: 'tersedia_reguler_jenis_kelas',
+            required: true,
+            type: 'select',
+            options: [
+                { label: 'Tersedia', value: '1' },
+                { label: 'Tidak Tersedia', value: '0' },
+            ],
+        },
+        {
+            label: 'Tersedia Jenis Kelas Hybrid',
+            name: 'tersedia_hybrid_jenis_kelas',
+            required: true,
+            type: 'select',
+            options: [
+                { label: 'Tersedia', value: '1' },
+                { label: 'Tidak Tersedia', value: '0' },
+            ],
+        },
     ];
 
     return (
@@ -120,12 +140,12 @@ export default function Index({ prodi, fakultas }: Props) {
                         title="Program Studi"
                         description="Semua data program studi"
                     />
-                    <Link href={create()} viewTransition>
-                        <Button>
-                            <Plus />
-                            Tambah
-                        </Button>
-                    </Link>
+                    <DialogCreate
+                        actionUrl={store().url}
+                        form={form}
+                        title="Program Studi"
+                        deskripsi='Program Studi'
+                    />
                 </div>
                 <Card>
                     <CardHeader>
@@ -273,7 +293,7 @@ export default function Index({ prodi, fakultas }: Props) {
                                                                         <Input
                                                                             value={
                                                                                 String(
-                                                                                    item.tersedia_reguler,
+                                                                                    item.tersedia_reguler_jalur_masuk,
                                                                                 ) ===
                                                                                 '1'
                                                                                     ? 'Tersedia'
@@ -291,7 +311,7 @@ export default function Index({ prodi, fakultas }: Props) {
                                                                         <Input
                                                                             value={
                                                                                 String(
-                                                                                    item.tersedia_rpl,
+                                                                                    item.tersedia_rpl_jalur_masuk,
                                                                                 ) ===
                                                                                 '1'
                                                                                     ? 'Tersedia'

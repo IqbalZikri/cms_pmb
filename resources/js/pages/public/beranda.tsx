@@ -398,8 +398,6 @@ export default function Beranda({
         (item) => item.nm_jalur_pendaftaran !== 'RPL-PK (Perolehan Kredit)',
     );
 
-    console.log(site);
-
     const [index, setIndex] = useState(0);
     const [direction, setDirection] = useState(1);
 

@@ -1,4 +1,5 @@
 import Heading from '@/components/heading';
+import Pagination from '@/components/pagination';
 import { Button } from '@/components/ui/button';
 import {
     Card,
@@ -443,7 +444,7 @@ export default function Index({
                                                 <TableRow key={item.id}>
                                                     <TableCell
                                                         colSpan={9}
-                                                        className="text-center bg-green-500"
+                                                        className="bg-green-500 text-center"
                                                     >
                                                         {item.nm_fakultas}
                                                     </TableCell>
@@ -550,6 +551,12 @@ export default function Index({
                                 )}
                             </TableBody>
                         </Table>
+                        <Pagination
+                            links={dpp.links}
+                            from={dpp.from}
+                            to={dpp.to}
+                            total={dpp.total}
+                        />
                     </CardContent>
                 </Card>
             </div>
